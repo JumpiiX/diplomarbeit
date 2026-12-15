@@ -1,0 +1,8 @@
+.DS_Store
+
+# Welches Dokument zuletzt hochgeladen wurde. Zustand eines Durchlaufs,
+# nicht Teil der Vorführung — jeder Lauf schreibt sie neu.
+demo/*/.letztes-dokument
+
+# Vom Formatierer beim Lauf erzeugt.
+__pycache__/

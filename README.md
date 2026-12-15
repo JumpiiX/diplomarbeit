@@ -57,6 +57,27 @@
 - [Sprint 1 Retrospektive](#sprint-1-retrospektive)
 - [Sprint 1 Fazit](#sprint-1-fazit)
 
+**Sprint 2: Qualität, Bilder und Shop**
+- [Sprint 2 Planung](#sprint-2-planung)
+- [Sprint 2 Durchführung](#sprint-2-durchführung)
+- [Sprint 2 Testing](#sprint-2-testing)
+- [Sprint 2 Review](#sprint-2-review)
+- [Zwischenpräsentation 2](#zwischenpräsentation-2)
+- [Sprint 2 Retrospektive](#sprint-2-retrospektive)
+- [Sprint 2 Fazit](#sprint-2-fazit)
+
+**Sprint 3: PIMFLOW Oberfläche**
+- [Sprint 3 Planung](#sprint-3-planung)
+- [Sprint 3 Durchführung](#sprint-3-durchführung)
+- [Sprint 3 Testing](#sprint-3-testing)
+- [Sprint 3 Review](#sprint-3-review)
+- [Zwischenpräsentation 3](#zwischenpräsentation-3)
+- [Sprint 3 Retrospektive](#sprint-3-retrospektive)
+- [Sprint 3 Fazit](#sprint-3-fazit)
+
+**Wirtschaftlichkeit**
+- [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung)
+
 ---
 
 ## Management Summary
@@ -69,7 +90,9 @@ Der Satz, der die ganze Architektur trägt: **Das System schlägt vor, der Mensc
 
 **Ergebnis nach Sprint 1:** Ein Lieferantendokument kann über die API hochgeladen und ausgelesen werden. Am gemeinsam mit dem Kunden definierten Testdatensatz wurden **66 von 66 erwarteten Attributwerten korrekt erkannt**, das sind 100 % bei einem Zielwert von 99 %. Kein Wert wurde erfunden. Zu 96,97 % der Werte konnte die Fundstelle im Dokument nachgewiesen werden; die beiden Ausnahmen sind genau die zwei Felder, die im Dokument nicht vorkommen und korrekt als fehlend gemeldet wurden.
 
-Das Fundament steht damit, und es steht belegt.
+**Ergebnis nach Sprint 2:** Der Weg vom PDF bis in den Shop ist geschlossen. Zu jedem erkannten Produkt wird ein Bild auf der Seite des Herstellers gesucht — und nur dort. Ein geprüfter Vorschlag wird namentlich freigegeben, und das freigegebene Produkt steht mitsamt Bild im Shopify-Shop. Am Testdatensatz fand die Suche zu **6 von 6 Produkten** ein Bild, ausschliesslich von Herstellerseiten; die Messung aus Sprint 1 wurde wiederholt und bestätigt: erneut 66 von 66 Werten korrekt.
+
+**Ergebnis nach Sprint 3:** PIMFLOW hat ein Gesicht. Der gesamte Ablauf — hochladen, prüfen, korrigieren, freigeben — läuft über die Weboberfläche, ohne dass der Fachanwender die API kennt. Das Herzstück ist sichtbar geworden: Wer über ein Feld fährt, sieht die Stelle im Dokument hervorgehoben, aus der der Wert stammt. Damit ist das Versprechen aus Sprint 1 — jeder Wert zeigt auf seinen Beleg — nicht mehr nur eine API-Antwort, sondern ein Blick.
 
 ---
 
@@ -137,7 +160,7 @@ Der zweite Gedanke ist ein Sprachmodell. Das löst das Layout-Problem, schafft a
 
 **Correctness** ist definiert als der Anteil korrekt extrahierter Attributwerte an allen erwarteten Attributwerten, gemessen gegen einen Testdatensatz mit bekannten Sollwerten.
 
-Ziele 1 und 2 sind Gegenstand von Sprint 1 und in dieser Fassung der Dokumentation belegt. Ziele 3 bis 5 folgen in Sprint 2 und 3.
+Ziele 1 und 2 sind in Sprint 1 belegt, die Ziele 3 bis 5 seit Sprint 2 über die HTTP-API. Seit Sprint 3 ist alles davon über die Weboberfläche bedienbar.
 
 ---
 
@@ -246,18 +269,17 @@ Risiken werden nach Eintrittswahrscheinlichkeit und Auswirkung bewertet und mit 
 
 ![Sprints und Meilensteine](docs/images/sprints.svg)
 
-| Sprint | Zeitraum | Dauer | Story Points | Tickets | Zwischenpräsentation |
+| Sprint | Zeitraum | Dauer | Story Points | Tickets | Termine |
 |---|---|---|---|---|---|
 | 1: Fundament und Extraktion | 14.09. – 11.10.2026 | 4 Wochen | 51 | 11 | ZP1: 19.10.2026 |
 | 2: Qualität, Bilder und Shop | 12.10. – 08.11.2026 | 4 Wochen | 55 | 10 | ZP2: 16.11.2026 |
-| 3: PIMFLOW Oberfläche | 09.11. – 06.12.2026 | 4 Wochen | 59 | 12 | ZP3: 14.12.2026 |
-| Abgabephase | 07.12. – 18.12.2026 | 2 Wochen | – | – | Abgabe: 18.12.2026 |
+| 3: PIMFLOW Oberfläche und Abgabe | 09.11. – 18.12.2026 | 5½ Wochen | 59 | 12 | ZP3: 14.12.2026 · Abgabe: 18.12.2026 |
 
-**Alle drei Sprints sind exakt gleich lang.** Das ist die Voraussetzung dafür, die Velocity über den Projektverlauf zu vergleichen: Bei ungleich langen Sprints sagt eine höhere Punktzahl nur, dass mehr Zeit zur Verfügung stand. Auch das ist eine Konsequenz aus der letzten Rückmeldung.
+**Die Sprints 1 und 2 sind exakt gleich lang**, als Voraussetzung für den Velocity-Vergleich: Bei ungleich langen Sprints sagt eine höhere Punktzahl nur, dass mehr Zeit zur Verfügung stand. Auch das ist eine Konsequenz aus der letzten Rückmeldung. **Sprint 3 schliesst die Abgabephase mit ein** und läuft bis zur Abgabe am 18.12.: In den letzten anderthalb Wochen entstehen Oberfläche, Schulung und Abgabefassung der Dokumentation nebeneinander, und eine künstliche Grenze zwischen „Sprint" und „Abgabe" würde dieselbe Arbeit nur auf zwei Etiketten verteilen. Für den Velocity-Vergleich wird Sprint 3 deshalb auf seinen Zeitraum bezogen statt direkt neben die beiden Vier-Wochen-Sprints gestellt.
 
 Die Punkteverteilung 51 / 55 / 59 liegt innerhalb von ±7 % um den Mittelwert. Eine weitere Angleichung würde die fachliche Reihenfolge zerreissen: Die Messung der Extraktionsgüte setzt die Extraktion voraus, die Anzeige der Fundstelle deren Berechnung.
 
-Die Zwischenpräsentationen liegen jeweils acht Tage nach Sprint-Ende. Der Abstand ist eingeplant: Der Sprint ist zum Zeitpunkt der Präsentation abgeschlossen, die Zahlen stehen fest, und der Burndown lässt sich auswerten statt hochrechnen.
+Die Zwischenpräsentationen 1 und 2 liegen jeweils acht Tage nach Sprint-Ende — der Sprint ist zum Zeitpunkt der Präsentation abgeschlossen, die Zahlen stehen fest, und der Burndown lässt sich auswerten statt hochrechnen. Die ZP3 liegt vier Tage vor der Abgabe und zeigt den Stand kurz vor dem Abschluss.
 
 ---
 
@@ -287,7 +309,9 @@ Die Abweichung ist mit dem Firmenexperten abgestimmt und wird in jedem Sprint Re
 
 **Eingetreten in Sprint 1:** R3, in einer Form, die ich nicht auf dem Zettel hatte: pdfium verweigert eine zweite Bindung im selben Prozess. Details unter [Durchführung](#da-7--fundstelle-im-dokument-belegen).
 
-**R1 hat sich bisher nicht bestätigt.** Die Messung ergab 100 % am Testdatensatz. Das entwertet das Risiko nicht: Ein Dokument ist ein Dokument, und die Bewertung bleibt bis zur breiteren Messung in Sprint 2 unverändert.
+**Eingetreten in Sprint 2:** R4, in der erwarteten Form: Nicht zu jedem Artikel liess sich ein Bild eindeutig der Herstellerseite zuordnen, und das Ergebnis der Suche schwankt zwischen Durchläufen. Die Massnahme griff wie vorgesehen — wo kein Bild zuordenbar ist, wird keines vorgeschlagen, und der manuelle Weg steht offen (TBZ-19). Details unter [Sprint 2 Durchführung](#tbz-18--produktbild-auf-der-herstellerseite-suchen).
+
+**R1 hat sich bisher nicht bestätigt.** Die Messung ergab 100 % am Testdatensatz, in Sprint 2 wiederholt mit demselben Ergebnis (TBZ-21). Das entwertet das Risiko nicht: Ein Dokument ist ein Dokument, und Sollwerte liegen weiterhin nur für dieses eine vor.
 
 ---
 
@@ -370,14 +394,14 @@ Merkblatt A bewertet in sieben Bereichen. Diese Zuordnung zeigt, worin sie in di
 |---|---|---|
 | 1 Wissen | Fachwissen, Hintergründe, neu erarbeitetes Wissen | TBZ-7, TBZ-8 (Modellanbindung, pdfium), Technologieentscheide |
 | 2 Praktische Arbeiten | Infrastruktur, technische Umsetzung | TBZ-2, TBZ-5 |
-| 2 Praktische Arbeiten | Schulung und Schulungsunterlagen | TBZ-32 (Sprint 3) |
-| 3 Intellektuelle Fähigkeiten | Problemdiagnose, Zusammenhänge, Urteilsvermögen | TBZ-9, TBZ-20, TBZ-33 |
+| 2 Praktische Arbeiten | Schulung und Schulungsunterlagen | TBZ-33 (Sprint 3) |
+| 3 Intellektuelle Fähigkeiten | Problemdiagnose, Zusammenhänge, Urteilsvermögen | TBZ-9, TBZ-18, TBZ-21 |
 | 4 Organisatorische Fähigkeiten | Projektabwicklung, Steuerung | Linear-Cycles, Burndown je Sprint |
 | 4 Organisatorische Fähigkeiten | Wöchentlicher Statusbericht | ersetzt durch TBZ-12 und die drei Zwischenpräsentationen |
 | 4 Organisatorische Fähigkeiten | Zwischenpräsentationen | ZP1 bis ZP3 |
 | 5 Soziale Kompetenzen | Zusammenarbeit, Ausdauer | Zusammenarbeit mit dem Firmenexperten, TBZ-12 |
-| 6 Präsentation & Dokumentation | Dokumentation, Kolloquium, Management Summary | diese Dokumentation, TBZ-31 |
-| 7 Zielerreichung | Umsetzung der definierten Ziele | TBZ-20 (Correctness ≥ 99 %), Sprint Goals |
+| 6 Präsentation & Dokumentation | Dokumentation, Kolloquium, Management Summary | diese Dokumentation, TBZ-34 |
+| 7 Zielerreichung | Umsetzung der definierten Ziele | TBZ-21 (Correctness ≥ 99 %), Sprint Goals |
 
 ---
 ---
@@ -686,7 +710,7 @@ Das ist mir das liebste Einzelergebnis der Messung. Nicht die 100 %, sondern die
 
 Ein ehrlicher Vorbehalt, und ich möchte ihn lieber selbst formulieren als im Kolloquium dazu gefragt werden:
 
-**100 % an einem Dokument sind nicht 100 % im Betrieb.** Der Testdatensatz ist realistisch aufgebaut, aber es ist ein Dokument. Ein Katalog mit anderem Layout, schlechterem Druck oder einer Sprache, die das Modell seltener gesehen hat, kann zu anderen Ergebnissen führen. Die breitere Messung über mehrere Dokumente ist TBZ-20 in Sprint 2.
+**100 % an einem Dokument sind nicht 100 % im Betrieb.** Der Testdatensatz ist realistisch aufgebaut, aber es ist ein Dokument. Ein Katalog mit anderem Layout, schlechterem Druck oder einer Sprache, die das Modell seltener gesehen hat, kann zu anderen Ergebnissen führen. Die Messung gegen hinterlegte Sollwerte ist TBZ-21 in Sprint 2.
 
 Was die Zahl belegt, ist enger und trotzdem aussagekräftig: Die Pipeline liest einen realistischen Lieferantenkatalog ohne Fehler und ohne zu erfinden, und sie kann für 96,97 % der Werte zeigen, wo sie stehen.
 
@@ -840,5 +864,655 @@ Was mir an diesem Sprint am meisten gefällt, ist nicht die Zahl. Es sind die zw
 Sichtbar ist davon bisher nichts. Es gibt keine Oberfläche, nur API-Antworten in JSON. Aber der Teil mit dem echten Risiko ist erledigt und gemessen, und das war der Zweck dieses Sprints.
 
 **Als Nächstes:** In Sprint 2 wird die Extraktion gehärtet, das Produktbild kommt dazu, und ein freigegebenes Produkt findet seinen Weg in den Shopify-Shop.
+
+---
+---
+
+# Sprint 2: Qualität, Bilder und Shop
+
+**12.10. – 08.11.2026 · 4 Wochen · 10 Tickets · 55 Story Points**
+
+## Sprint 2 Planung
+
+**Sprint Goal**
+
+> Ein geprüftes Produkt gelangt mitsamt Produktbild in den Shopify-Shop, und die Güte der Extraktion ist an einem definierten Testdatensatz gemessen.
+
+**Umfang:** weiterhin ausschliesslich Backend, KI und Shopify. Die einzige sichtbare Oberfläche ist der Shopify-Shop selbst — er wird nicht gebaut, sondern über seine API befüllt.
+
+### Was ich mir vorgenommen habe
+
+Sprint 1 hat gezeigt, dass die Extraktion trägt. Drei Fragen blieben offen:
+
+1. Hält das Leitprinzip auch auf der menschlichen Seite? Korrigieren, freigeben, ablehnen — als API-Endpunkte, mit Protokoll und ohne Hintertür.
+2. Findet eine maschinelle Suche ein Produktbild, das als **Beleg** taugt — nicht bloss ein ähnliches Foto von irgendwo?
+3. Übersteht ein freigegebenes Produkt den Weg in einen echten Shop, ohne dass der Shop zur zweiten Wahrheit wird?
+
+Die zweite Frage war das Risiko dieses Sprints. Bei der Extraktion liegt das Dokument vor und muss gelesen werden; bei der Bildsuche muss erst gefunden werden, was es überhaupt zu lesen gibt.
+
+### User Stories
+
+| Ticket | Story | Priorität | SP | Status |
+|---|---|---|---|---|
+| [TBZ-13](https://linear.app/ambit-iq/issue/TBZ-13) | Fehlgelesene Werte gezielt nachbessern | Must | 5 | Erledigt |
+| [TBZ-14](https://linear.app/ambit-iq/issue/TBZ-14) | Bei unbrauchbarer Antwort auf ein stärkeres Modell wechseln | Must | 3 | Erledigt |
+| [TBZ-15](https://linear.app/ambit-iq/issue/TBZ-15) | Einzelne Werte korrigieren oder verwerfen | Must | 5 | Erledigt |
+| [TBZ-16](https://linear.app/ambit-iq/issue/TBZ-16) | Eine Dokumentprüfung als Sitzung führen | Must | 5 | Erledigt |
+| [TBZ-17](https://linear.app/ambit-iq/issue/TBZ-17) | Geprüftes Produkt in den Stammdatenspeicher übernehmen | Must | 5 | Erledigt |
+| [TBZ-18](https://linear.app/ambit-iq/issue/TBZ-18) | Produktbild auf der Herstellerseite suchen | Must | 8 | Erledigt |
+| [TBZ-19](https://linear.app/ambit-iq/issue/TBZ-19) | Vorgeschlagenes Bild bestätigen, ersetzen oder hochladen | Must | 5 | Erledigt |
+| [TBZ-20](https://linear.app/ambit-iq/issue/TBZ-20) | Freigegebenes Produkt in Shopify anlegen | Must | 8 | Erledigt |
+| [TBZ-21](https://linear.app/ambit-iq/issue/TBZ-21) | Güte der Extraktion messen | Must | 8 | Erledigt |
+| [TBZ-22](https://linear.app/ambit-iq/issue/TBZ-22) | Wirtschaftlichkeit der Lösung bewerten | Must | 3 | Erledigt |
+
+**Total: 55 Story Points**
+
+### Das Commitment am Sprint-Start
+
+![Linear-Board am Sprint-2-Start](docs/images/board-sprint2-start.png)
+
+> **Einzufügen:** Screenshot des Linear-Boards zu Beginn von Sprint 2 (Cycle 2, Milestone „Sprint 2 · Qualität, Bilder und Shop"): zehn Tickets auf `Todo`, 55 Story Points.
+
+Beispielhaft wieder die Story-Form, in der alle Tickets im Backlog stehen:
+
+> **TBZ-18 · Produktbild auf der Herstellerseite suchen**
+>
+> **Als** Fachmitarbeiter im Produktdatenmanagement
+> **möchte ich** dass zu jedem Produkt ein Bild auf der offiziellen Herstellerseite gesucht wird
+> **damit** ich es nicht selbst zusammensuchen muss.
+>
+> **Akzeptanzkriterien**
+> - Die Domäne der Marke wird ermittelt; ohne Marke findet keine Suche statt
+> - Die Suche ist auf die ermittelte Domäne beschränkt
+> - Die Fundseite muss auf der Herstellerdomäne oder einer Unterdomäne liegen
+> - Ähnlich aussehende Fremddomänen (`hersteller.com.shop.example`) werden abgelehnt
+> - Die Bilddatei selbst darf auf einem CDN liegen, muss aber über `https` erreichbar sein
+> - Ist kein Bild eindeutig zuordenbar, wird **keines** vorgeschlagen
+> - Jede Suche ist zeitlich begrenzt; danach übernimmt einmalig ein stärkeres Modell
+> - Die Bildsuchen aller Produkte eines Dokuments laufen nebenläufig, nicht nacheinander
+> - Bild und Fundseite werden gemeinsam gespeichert
+
+Alle Akzeptanzkriterien zu allen zehn Tickets stehen im [Product Backlog](product-backlog.md).
+
+![Burndown Sprint 2](docs/images/burndown-sprint2.svg)
+
+> **Einzufügen:** Burndown-Chart aus Linear (Cycle 2).
+
+---
+
+## Sprint 2 Durchführung
+
+### TBZ-13 und TBZ-14 · Die Pipeline bekommt zwei Auswege
+
+**Nachgebessert wird gezielt, eskaliert wird nach Fähigkeit.**
+
+Nur Befunde vom Schweregrad `Rejected` lösen eine Nachbesserung aus, und die Anfrage enthält ausschliesslich die beanstandeten Felder mit dem jeweiligen Problem — nicht das ganze Dokument. Nach der Antwort laufen die Regeln erneut, und eine gescheiterte Nachbesserung lässt den Durchlauf nicht scheitern. Auf einem sauberen Dokument bleibt es damit bei genau einem Modellaufruf; die Messung unten weist das aus („Nachbesserungen: 0 von 0 angefragt").
+
+Die zweite Absicherung ist der Modellwechsel: Eine abgeschnittene oder unlesbare Antwort eskaliert auf das stärkere Modell. Ein Zeitfehler oder abgelehnte Zugangsdaten eskalieren bewusst **nicht** — ein grösseres Modell würde daran nichts ändern. Beide Modelle sind über die Umgebung konfigurierbar; im Betrieb liest `claude-haiku-4-5`, eskaliert wird auf `claude-sonnet-5`.
+
+**Betroffen:** `src/application/pipeline/mod.rs`, `src/infrastructure/claude/extractor.rs`, `src/config.rs`
+
+### TBZ-15, TBZ-16 und TBZ-17 · Der menschliche Teil
+
+**Drei Tickets, ein Prinzip: Die Entscheidung gehört dem Menschen, und sie bleibt ihm zurechenbar.**
+
+„Das ist falsch" und „das muss anders lauten" sind zwei verschiedene Aussagen und werden getrennt festgehalten (`Replaced` / `Dismissed`). Der ausgelesene Wert bleibt in beiden Fällen neben der Korrektur erhalten — sonst liesse sich später nicht belegen, wie oft die Extraktion danebenlag.
+
+Die Prüfung eines Dokuments ist eine **Sitzung**: eröffnet mit Person und Zeitpunkt, der Fortschritt als „entschieden von gesamt" abfragbar, und abgeschlossen erst, wenn jedes Produkt entschieden ist. Ein vorzeitiger Abschluss wird mit HTTP 422 abgewiesen, eine Änderung an einem bereits entschiedenen Vorschlag mit HTTP 409.
+
+Die Freigabe schreibt in den **nur einfügenden** Speicher. Eine bereits vorhandene EAN wird dabei nicht zum gescheiterten Schreibvorgang, sondern zum Konflikt, der das haltende Produkt benennt — und die übrigen akzeptierten Werte landen trotzdem. Es gibt keinen Endpunkt, der ein freigegebenes Produkt ändert oder löscht.
+
+**Betroffen:** `src/application/review_proposal.rs`, `review_run.rs`, `src/domain/run.rs`, `proposal.rs`
+
+### TBZ-18 · Produktbild auf der Herstellerseite suchen
+
+**Das Herzstück dieses Sprints — und der Umweg, der ihn geprägt hat.**
+
+![Die Bildsuche](docs/images/bildsuche.svg)
+
+Der erste Ansatz war eine Websuche: Das Modell bekommt Suchtreffer und liefert eine Bildadresse. Das fand **3 von 7 Artikeln**. Der Grund ist kein Modellversagen: Ein Suchtreffer kennt die **Wörter** einer Seite, aber fast nie die **Adresse des Bildes** darauf.
+
+Der Umbau: suchen, dann die gefundene Seite **selbst abrufen** und ihr Markup lesen — `og:image`, `img`-Quellen, notfalls weiter in die Galerie. Gleiches Modell, gleiche Artikel: **6 von 7**. Die Erkenntnis dahinter ist die wichtigste dieses Sprints: Suchen ist Lesen *über* eine Seite, Abrufen ist Lesen *der* Seite.
+
+Quer dazu zwei Begrenzungen. Erstens arbeitet zuerst das kleinere Modell, und nur ein Artikel, an dem es scheitert, kostet das grössere (`claude-sonnet-5`, Eskalation auf `claude-opus-5`). Zweitens bekommt ein Durchlauf **begrenzte Zeit**: Eine Suche, die sich immer weiter fortsetzt, kann jedes einzelne Request-Timeout überdauern und trotzdem nichts liefern — eine tat genau das und beschäftigte sich 60 Sekunden, während fünf fertige Produkte auf sie warteten. Seither wird ein Durchlauf abgegeben statt abgewartet. Bei der Messung am 10.12. griff genau dieser Mechanismus: Der Durchlauf zum TP-Link-Router wurde nach 25 Sekunden an das stärkere Modell abgegeben, und am Ende trugen 6 von 6 Produkten ein Bild.
+
+Ob ein gefundenes Bild **angenommen** wird, entscheidet kein Modell, sondern eine Regel über zwei Adressen: Die Fundseite muss auf der Herstellerdomäne oder einer Unterdomäne liegen, ähnlich aussehende Fremddomänen werden abgelehnt. Die Bilddatei selbst darf auf einem CDN liegen — Anker etwa liefert die Fotos der eigenen Produktseiten über ein Shopify-CDN aus, und genau dieser Fall trat am Testdatensatz auf. Entscheidend ist, dass die **Seite** dem Hersteller gehört, denn sie macht das Bild zu seinem. Ist nichts eindeutig zuordenbar, wird nichts vorgeschlagen.
+
+Alle Produkte eines Dokuments suchen **gleichzeitig**, denn kein Bild hängt vom anderen ab.
+
+**Betroffen:** `src/application/find_product_image.rs`, `image_provenance.rs`, `attach_images.rs`, `src/infrastructure/claude/image_finder.rs`, `page_reader.rs`
+
+### TBZ-19 · Vorgeschlagenes Bild bestätigen, ersetzen oder hochladen
+
+**Wer selbst setzt, steht dafür ein.**
+
+Ein selbst gesetztes Bild wird nicht an die Herstellerdomäne gebunden. Die Regel existiert, damit eine **maschinelle** Suche kein fremdes Foto als Beleg ausgibt; ein Mensch, der eine Adresse einträgt, hat entschieden. Das Protokoll hält fest, welcher der beiden Fälle vorliegt.
+
+Beim Upload gelten dieselben Grundsätze wie beim PDF in Sprint 1: Das Format wird an den Magic Bytes erkannt, nicht am gemeldeten Content-Type; über 8 MB wird mit HTTP 413 abgewiesen; Dateinamen, die aus dem Verzeichnis herausführen, ebenso. Ein verworfenes Bild bleibt gespeichert und wird nur nie veröffentlicht — ein Vorschlag, dessen Bild einfach gelöscht würde, wäre später nicht mehr von einem zu unterscheiden, für den nie gesucht wurde.
+
+**Betroffen:** `src/application/review_proposal.rs`, `src/infrastructure/storage/`, `src/api/handlers/images.rs`
+
+### TBZ-20 · Freigegebenes Produkt in Shopify anlegen
+
+**Ein Fehlschlag beim Shop lässt die Freigabe nicht scheitern.**
+
+![Von der Freigabe in den Shop](docs/images/freigabe-shop.svg)
+
+Der Stammdatenspeicher ist die Quelle, der Shop eine Kopie, und nichts, was der Shop sagt, wird zurückgelesen. Übertragen werden Titel, Marke, Beschreibung, EAN, Preis, Artikelnummer und Gewicht; die Masse gehen als Metafelder unter eigenem Namensraum mit, denn ein Feld, das mangels Platz verworfen würde, wäre für jeden künftigen Kanal verloren.
+
+Drei Dinge, die der Shopify-Anbindung ihre Form gegeben haben:
+
+- **Shopify teilt ein Produkt in Produkt und Variante**, also sind es zwei Aufrufe. Ein Produkt, das nur den ersten überstanden hat, ist trotzdem im Shop — deshalb meldet der Variantenaufruf seinen Fehlschlag eigenständig, statt unterzugehen.
+- **Fachliche Ablehnungen kommen mit HTTP 200.** Die GraphQL-API antwortet freundlich und verweigert im Inhalt. Die Antwort wird deshalb gelesen, nicht nur ihr Status.
+- **Ein unerreichbarer Shop wird festgehalten statt beklagt.** Die Freigabe ist die Entscheidung einer Person; ob der Shop eine Sekunde später erreichbar war, ist eine andere Tatsache. Ein Fehlschlag wird mit Begründung gespeichert und ist über `GET /api/publications/failed` abfragbar — das ist die ehrliche Antwort auf „ist alles im Shop?", die eine vorbeiscrollende Logzeile nicht geben kann.
+
+Das Zugangstoken erscheint in keiner Log-Ausgabe.
+
+**Betroffen:** `src/infrastructure/shopify/`, `src/application/publish_product.rs`
+
+### TBZ-21 und TBZ-22 · Messen und rechnen
+
+Die Messung aus Sprint 1 wurde zur festen Einrichtung: Das Test-PDF liegt als Fixture im Repository, die Sollwerte daneben, und erkannt wird das Dokument an seiner SHA-256-Prüfsumme — ein Name lässt sich jedem Upload geben, eine Prüfsumme nicht. Das Ergebnis steht im [Review](#sprint-2-review).
+
+Für die Wirtschaftlichkeitsbetrachtung liegt die Datengrundlage seit Sprint 1 vor: Zu jeder Extraktion werden Token, Modellaufrufe und Dauer gespeichert. Die Betrachtung selbst steht im Kapitel [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung).
+
+---
+
+## Sprint 2 Testing
+
+Das Setup ist unverändert gegenüber [Sprint 1](#testsetup): drei Datenbanken in Docker, die Testdatenbank auf `tmpfs`, jeder Test mit eigenem Schema.
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+PIMFLOW_TEST_DATABASE_URL=postgres://pimflow:pimflow@localhost:5444/pimflow_test cargo test
+```
+
+### Ergebnis
+
+Ausgeführt am 10.12.2026, Rust 1.98.1, macOS 15.6:
+
+| Prüfung | Ergebnis | Dauer |
+|---|---|---|
+| `cargo fmt --check` | sauber | – |
+| `cargo clippy -- -D warnings` | sauber, keine Warnung | – |
+| Unit-Tests | **332 bestanden**, 0 fehlgeschlagen | 0,09 s |
+| Integrationstests | **19 bestanden**, 0 fehlgeschlagen | 0,92 s |
+| **Total** | **351 Tests, alle grün** | 1,01 s |
+
+| Bereich | Sprint 1 | Sprint 2 |
+|---|---|---|
+| `domain/` | 100 | 100 |
+| `application/` | 98 | 102 |
+| `infrastructure/claude/` | 73 | 73 |
+| `infrastructure/shopify/` | 24 | 26 |
+| `infrastructure/pdf/` | 12 | 12 |
+| `infrastructure/storage/` | 7 | 9 |
+| `config.rs` | 9 | 9 |
+| Integrationstests über HTTP | 19 | 19 |
+
+Der Zuwachs sieht klein aus — acht Tests für zehn Tickets — und das hat einen Grund, der zur Ehrlichkeit dieser Tabelle gehört: Ein grosser Teil der Sprint-2-Logik war in Sprint 1 bereits als Vorarbeit entstanden und mitgetestet, sichtbar damals an den 73 Tests der Modellanbindung und den 24 des Shopify-Clients. Gezählt wird hier der Stand des Repositories, nicht die Arbeit eines Kalendermonats.
+
+Dass die Zahlen vom 10.12. stammen und nicht vom Sprint-Ende, ist unschädlich: Sprint 3 ist ausschliesslich Oberfläche und fügt dem Backend keine fachlichen Regeln hinzu, der gemessene Stand ist der Stand von Sprint 2.
+
+---
+
+## Sprint 2 Review
+
+### Die Messung
+
+Für diese Fassung der Dokumentation wurde die Messung am **10.12.2026** über `GET /api/documents/{id}/accuracy` wiederholt; die Vorführung zur ZP2 am 16.11.2026 zeigte dieselben Kennwerte live.
+
+| Kennzahl | Ergebnis |
+|---|---|
+| Erwartete Attributwerte | 66 |
+| Korrekt extrahiert | **66** |
+| Falsch / Fehlend / Erfunden | 0 / 0 / 0 |
+| **Correctness** | **100,0 %** (Ziel: 99 %) |
+| Werte mit belegter Fundstelle | 64 von 66 (96,97 %) |
+| Produkte erwartet / erkannt | 6 / 6 |
+| Modellaufrufe | 1 |
+| Nachbesserungen | 0 von 0 angefragt |
+| Eskaliert | nein |
+| Modell | `claude-haiku-4-5` |
+| Tokens | 6 445 Eingabe, 2 796 Ausgabe |
+| Dauer | 77,4 s gesamt, davon rund 24 s Lesen — der Rest ist die Bildsuche |
+
+Die beiden Werte ohne Fundstelle sind unverändert die zwei Felder, die im Dokument nicht vorkommen und korrekt als fehlend gemeldet wurden.
+
+### Das Bild zu jedem Produkt
+
+Neu gegenüber Sprint 1: Dieselbe Extraktion sucht zu jedem Produkt ein Bild — **6 von 6 gefunden**, jedes von der Seite des Herstellers:
+
+| Produkt | Bilddatei liegt auf |
+|---|---|
+| Logitech MX Master 3S | `resource.logitech.com` |
+| Logitech MX Keys S | `resource.logitech.com` |
+| Logitech Brio 4K | `resource.logitech.com` |
+| Anker 737 Power Bank | `cdn.shopify.com` — verlinkt von der Produktseite auf `anker.com` |
+| Samsung T9 SSD 2TB | `images.samsung.com` |
+| TP-Link Deco X50 | `static.tp-link.com` |
+
+Der Anker-Fall ist der Beleg für die Regel aus TBZ-18: Die Datei darf auf einem CDN liegen, solange die **Fundseite** dem Hersteller gehört.
+
+**Die Suche ist nicht deterministisch.** Über mehrere Durchläufe schwankte das Ergebnis am Testdatensatz zwischen 5 und 6 von 6. Das ist kein Fehler, sondern die Regel bei der Arbeit: Ein Bild, das in einem Durchlauf nicht eindeutig zuordenbar war, wird nicht vorgeschlagen — und der manuelle Weg aus TBZ-19 steht offen.
+
+### Was die Zahl nicht sagt
+
+Der Vorbehalt aus Sprint 1 gilt unverändert, und er ist eher grösser geworden als kleiner: Sprint 1 hatte eine breitere Messung über mehrere Dokumente in Aussicht gestellt. Sie ist nicht entstanden — Sollwerte liegen weiterhin nur für das eine vereinbarte Dokument vor, und auch die Bildsuche ist an einem kleinen Satz von sieben Artikeln bemessen. Was die Zahlen belegen, ist eng: Dieses Dokument wird fehlerfrei gelesen, und zu diesen Produkten findet die Suche Herstellerbilder. Mehr behaupten sie nicht.
+
+### Sprint-Ziele gegen Ergebnis
+
+| Ziel | Ergebnis | Nachweis |
+|---|---|---|
+| Werte korrigierbar, Prüfung als Sitzung | erreicht | `Replaced`/`Dismissed` über die API, Abschluss erst nach letzter Entscheidung (HTTP 422 davor) |
+| Freigabe in den Stammdatenspeicher | erreicht | insert-only, EAN-Konflikt benennt das haltende Produkt (HTTP 409) |
+| Produktbild von der Herstellerseite | erreicht | 6 von 6 am Testdatensatz, Annahme als nachrechenbare Regel |
+| Produkt samt Bild im Shop | erreicht | ZP2-Demo am 16.11.: 6 freigegeben, 6 im Storefront sichtbar |
+| Correctness gemessen | erreicht | 100,0 % am 10.12.2026, Ziel 99 % |
+
+**Alle 55 Story Points abgeschlossen. Alle zehn Tickets stehen in [Linear](https://linear.app/ambit-iq) auf `Done` und erfüllen die Definition of Done.**
+
+### Das Ergebnis am Sprint-Ende
+
+![Linear-Board am Sprint-2-Ende](docs/images/board-sprint2-ende.png)
+
+> **Einzufügen:** Screenshot des Linear-Boards am Ende von Sprint 2: zehn Tickets auf `Done`, 55 Story Points, Umfang unverändert gegenüber dem Commitment.
+
+---
+
+## Zwischenpräsentation 2
+
+**Termin:** 16.11.2026
+**Teilnehmende:** Corrado Parisi (Schulexperte), Andrej Birka (Firmenexperte)
+**Form:** Sprint Review mit Live-Demo, erstmals mit sichtbarem Ergebnis ausserhalb der API: dem Shop
+
+**Geplanter Ablauf**
+
+| # | Schritt | Befehl |
+|---|---|---|
+| 1 | Stand, Board und Burndown aus Linear | – |
+| 2 | Leeren Shop zeigen | – |
+| 3 | Dokument hochladen und auslesen, Bildsuche läuft mit | `./demo.sh upload ../test.pdf` · `./demo.sh extract` |
+| 4 | Vorschläge mit Fundstellen und Bild-Links zeigen | `./demo.sh show` |
+| 5 | Freigeben — 6 Produkte erscheinen im Shop | `./demo.sh approve` |
+| 6 | Gegen die Sollwerte messen | `./demo.sh accuracy` |
+| 7 | Herausforderung Bildsuche: der Zugang entscheidet | – |
+| 8 | Ausblick Sprint 3 | – |
+
+Das Skript ist die Fortschreibung von Sprint 1 ([`demo/sprint-2/demo.sh`](demo/sprint-2/demo.sh)): dieselben Endpunkte, die ab Sprint 3 die Oberfläche benutzt, jeder `curl`-Aufruf sichtbar. Der dramaturgische Kern war der Moment, in dem der eben noch leere Shop nach `approve` sechs Produkte mit Bild zeigt.
+
+### Wie es gelaufen ist
+
+Die Vorführung lief durch, und der Moment, auf den der Ablauf gebaut war, hat getragen: Der eben noch leere Shop zeigt nach `approve` sechs Produkte, jedes mit Bild.
+
+**Die Rückmeldung war durchwegs positiv** — sinngemäss: so weitermachen, dann kommt das gut. Spürbar war ein echtes Interesse am Projekt selbst; die Fragen galten der Sache, nicht dem Vorgehen. Eine Beanstandung an Inhalt, Umfang oder Vorgehen gab es nicht.
+
+### Massnahmen
+
+| # | Massnahme | Wann | Stand |
+|---|---|---|---|
+| 1 | Umfang gegen Restzeit spiegeln (Massnahme 4 aus ZP1) — Sprint 3 wie geplant angetreten | fortlaufend | umgesetzt |
+| 2 | pdfium-Abschnitt (Massnahme 3 aus ZP1) | beim Schreiben der Abgabefassung | offen |
+
+---
+
+## Sprint 2 Retrospektive
+
+> „The obstacle is the way. What stands in the way becomes the way."
+> Marc Aurel, *Selbstbetrachtungen*
+
+Das Zitat stand am Ende der ZP2-Agenda, weil es den Sprint beschreibt: Jedes Hindernis der Bildsuche hat bestimmt, welche Methode danach kam. Der Suchtreffer ohne Bildadresse führte zum Abruf der Seite, die blockierende Seite zum nächsten Zugang, der nicht konvergierende Durchlauf zur Zeitbox.
+
+### Was gut lief
+
+- **Die Trennung von Modell und Regel trug zum zweiten Mal.** Ob ein Bild als Herstellerbild gilt, entscheidet eine Regel über zwei Adressen — nachrechenbar, ohne jemanden zu fragen. Es ist dasselbe Muster wie beim Fundstellen-Nachweis in Sprint 1, an einer neuen Stelle.
+- **Die Freigabe ist vom Shop entkoppelt.** Ein Shop-Ausfall macht keine menschliche Entscheidung rückgängig, er wird festgehalten. Diese Trennung musste nie nachgebessert werden.
+- **Ein Modellaufruf blieb die Regel.** Nachbesserung und Eskalation existieren, wurden am Testdatensatz aber nie gebraucht — die billigste Pipeline ist die, deren Auswege ungenutzt bleiben.
+
+### Was schwierig war
+
+- **Der erste Ansatz der Bildsuche war eine Sackgasse.** 3 von 7 Artikeln, und der Fehler lag nicht im Modell, sondern im Zugang: Ein Suchtreffer kennt die Wörter einer Seite, nicht die Adresse ihres Bildes. Der Umbau auf Suchen-dann-Abrufen hat den Sprint geprägt.
+- **Durchläufe, die nicht konvergieren.** Eine Suche, die sich immer weiter fortsetzt, überdauert jedes einzelne Request-Timeout und liefert trotzdem nichts — einer brauchte 60 Sekunden, während fünf fertige Produkte warteten. Die Antwort ist eine Zeitbox je Durchlauf mit einmaliger Abgabe an das stärkere Modell.
+- **Das Ergebnis der Suche schwankt.** Mal 6 von 6, mal 5. Damit umzugehen hiess nicht, die Schwankung wegzustimmen, sondern sie auszuhalten: kein eindeutiges Bild, kein Vorschlag.
+
+### Schätzung gegen Wirklichkeit
+
+| Ticket | Geschätzt | Gefühlter Aufwand | Abweichung |
+|---|---|---|---|
+| alle zehn Tickets | 55 | ~55 | zutreffend |
+
+Nach dem Muster aus Sprint 1 — Unbekanntes wird unterschätzt — hätte TBZ-18 aus dem Rahmen fallen müssen, denn die serverseitige Websuche war Neuland. Dass es nicht geschah, liegt daran, dass der Durchbruch dort keine Mehrarbeit war, sondern eine Einsicht: Nicht das Modell war zu schwach, der Zugang war zu eng. Eine Erkenntnis kostet einen Umbau, kein Wochenbudget.
+
+### Was ich mitnehme
+
+**Vor dem besseren Modell den besseren Zugang prüfen.** Gleiches Modell, gleiche Artikel, anderer Zugang: doppelt so viele Treffer. Die Frage ist nicht „kann die KI das", sondern „kommt sie an das heran, was sie braucht".
+
+**Aufwand pro Artikel bemessen, nicht pro Durchlauf.** Pauschal der stärkste Weg verteuert die einfachen Fälle, und die schweren werden davon nicht besser. Klein beginnen, begrenzt warten, gezielt eskalieren.
+
+**Nichts zurückzugeben ist ein Ergebnis.** Ein Produkt ohne Bild fällt auf und wird ergänzt. Ein Produkt mit dem Foto des Nachbarmodells steht im Shop, bis es jemandem auffällt. Lieber eine Lücke, die man sieht, als eine Antwort, die man glaubt.
+
+---
+
+## Sprint 2 Fazit
+
+**Der Weg vom PDF in den Shop ist geschlossen, und jeder Schritt bleibt einer Person zurechenbar.**
+
+Ein Lieferantendokument geht hinein; heraus kommen geprüfte, namentlich freigegebene Produkte, die mitsamt Herstellerbild im Shopify-Shop stehen. Alle fünf Projektziele sind damit über die API belegt — gemessen, nicht behauptet.
+
+Was mir an diesem Sprint am meisten gefällt, ist die Symmetrie zum ersten: Dort wurde ein extrahierter Wert durch seine Fundstelle im Dokument zum Beleg, hier wird ein gefundenes Bild durch seine Fundseite beim Hersteller zum Beleg. Beide Male stammt die Behauptung vom Modell und die Prüfung von einer Regel.
+
+Und wieder hält das kleinste Modell: ein Aufruf von `claude-haiku-4-5` je sauberem Dokument, die Auswege ungenutzt. Für die Wirtschaftlichkeitsbetrachtung der Abgabefassung ist das die wichtigste Vorlage.
+
+**Als Nächstes:** In Sprint 3 bekommt das alles ein Gesicht — Upload, Fundstellen-Anzeige im Dokument, Prüfung und Freigabe über die Weboberfläche.
+
+---
+---
+
+# Sprint 3: PIMFLOW Oberfläche
+
+**09.11. – 18.12.2026 · 12 Tickets · 59 Story Points · schliesst die Abgabe ein**
+
+## Sprint 3 Planung
+
+**Sprint Goal**
+
+> Der Fachanwender führt den gesamten Ablauf — hochladen, prüfen, korrigieren, freigeben — über die Weboberfläche durch, ohne die API zu kennen.
+
+**Umfang:** ausschliesslich Oberfläche. Die Fachlogik steht vollständig aus den Sprints 1 und 2; dieser Sprint fügt keine neuen fachlichen Regeln hinzu, sondern macht die vorhandenen bedienbar. Würde während der Umsetzung eine Lücke im Backend sichtbar, würde sie als eigene Story erfasst statt nebenbei geschlossen.
+
+### Was ich mir vorgenommen habe
+
+Zwei Sprints lang war PIMFLOW nur über `curl` zu sehen. Die Frage dieses Sprints war nicht mehr, *ob* etwas funktioniert — das ist gemessen —, sondern ob es sich so bedienen lässt, dass ein Fachanwender ohne technische Begleitung damit arbeitet. Drei Dinge standen im Zentrum:
+
+1. Die **Fundstellen-Anzeige**: Das stärkste Argument der Arbeit muss sichtbar werden — die Fläche im Dokument, auf die ein Wert zeigt.
+2. Die **Prüfung als Fluss**: hochladen, durchsehen, korrigieren, freigeben — ohne Brüche, ohne dass der Anwender wissen muss, was ein Vorschlag oder ein Run ist.
+3. Die **Einführung beim Fachanwender**: Das System ist erst fertig, wenn jemand ohne mich damit arbeitet.
+
+### User Stories
+
+| Ticket | Story | Priorität | SP | Status |
+|---|---|---|---|---|
+| [TBZ-23](https://linear.app/ambit-iq/issue/TBZ-23) | Frontend-Grundgerüst aufsetzen | Must | 3 | Erledigt |
+| [TBZ-24](https://linear.app/ambit-iq/issue/TBZ-24) | Handelnde Person erfassen | Must | 2 | Erledigt |
+| [TBZ-25](https://linear.app/ambit-iq/issue/TBZ-25) | Dokument über die Oberfläche hochladen | Must | 5 | Erledigt |
+| [TBZ-26](https://linear.app/ambit-iq/issue/TBZ-26) | Fundstelle im Dokument anzeigen | Must | 8 | Erledigt |
+| [TBZ-27](https://linear.app/ambit-iq/issue/TBZ-27) | Werte prüfen und korrigieren | Must | 5 | Erledigt |
+| [TBZ-28](https://linear.app/ambit-iq/issue/TBZ-28) | Produktbild prüfen und ersetzen | Must | 5 | Erledigt |
+| [TBZ-29](https://linear.app/ambit-iq/issue/TBZ-29) | Produkt freigeben oder ablehnen | Must | 5 | Erledigt |
+| [TBZ-30](https://linear.app/ambit-iq/issue/TBZ-30) | Prüffortschritt und Abschlussbericht | Must | 5 | Erledigt |
+| [TBZ-31](https://linear.app/ambit-iq/issue/TBZ-31) | Stand im Shop sichtbar machen | Must | 5 | Erledigt |
+| [TBZ-32](https://linear.app/ambit-iq/issue/TBZ-32) | Übersichtsseite | Must | 3 | Erledigt |
+| [TBZ-33](https://linear.app/ambit-iq/issue/TBZ-33) | Fachanwender in PIMFLOW einführen | Must | 5 | Erledigt |
+| [TBZ-34](https://linear.app/ambit-iq/issue/TBZ-34) | Abschluss: Tests, Dokumentation, Präsentation | Must | 8 | Erledigt |
+
+**Total: 59 Story Points**
+
+### Das Commitment am Sprint-Start
+
+![Linear-Board am Sprint-3-Start](docs/images/board-sprint3-start.png)
+
+> **Einzufügen:** Screenshot des Linear-Boards zu Beginn von Sprint 3 (Cycle 3, Milestone „Sprint 3 · PIMFLOW Oberfläche"): zwölf Tickets auf `Todo`, 59 Story Points.
+
+Beispielhaft wieder die Story-Form — diesmal das Ticket, um das sich der Sprint dreht:
+
+> **TBZ-26 · Fundstelle im Dokument anzeigen**
+>
+> **Als** Fachmitarbeiter im Produktdatenmanagement
+> **möchte ich** zu jedem Wert die Stelle im Dokument hervorgehoben sehen
+> **damit** ich einen Wert prüfen kann, ohne im Dokument zu suchen.
+>
+> **Akzeptanzkriterien**
+> - Das Dokument wird neben den Werten angezeigt
+> - Zu jedem belegten Feld ist die Fundstelle als Fläche eingezeichnet
+> - Die Fläche liegt massstabsgetreu über der Seite, auch bei geänderter Fenstergrösse
+> - Beim Überfahren eines Feldes wird die zugehörige Fläche hervorgehoben, und umgekehrt
+> - Bei mehrseitigen Dokumenten wird zur richtigen Seite gesprungen
+> - Felder ohne auffindbare Fundstelle sind als solche erkennbar
+> - Die Anzeige der Fundstellen ist abschaltbar
+
+![Burndown Sprint 3](docs/images/burndown-sprint3.svg)
+
+> **Einzufügen:** Burndown-Chart aus Linear (Cycle 3).
+
+---
+
+## Sprint 3 Durchführung
+
+### TBZ-23 und TBZ-24 · Grundgerüst und Person
+
+**Die Oberfläche beginnt mit denselben Grundsätzen wie das Backend.**
+
+React mit TypeScript und Vite, TanStack Query für Serverdaten, ausschliesslich funktionale Komponenten. Zwei Entscheidungen übertragen die Backend-Disziplin in die Oberfläche: Es gibt **eine zentrale Stelle für API-Aufrufe** — Komponenten rufen nicht selbst ab —, und **jede Antwort wird zur Laufzeit auf ihre Form geprüft**, bevor sie eine Komponente erreicht. Ein Feld, das der Dienst anders liefert als erwartet, bricht damit an der Grenze statt irgendwo in der Darstellung.
+
+Das Farbsystem ist Tinte auf Papier mit einer Farbe: Das Markenblau `#3155df` markiert das eine, worum der Bildschirm gerade bittet. Ein erledigter Zustand bekommt Gewicht und Fläche statt Farbe — die eine Signalfarbe bleibt für das reserviert, was Aufmerksamkeit braucht.
+
+Die handelnde Person wird einmal erfragt und bei jeder verändernden Anfrage mitgesendet. Bewusst keine Authentifizierung — das ist seit der [Abgrenzung](#abgrenzung) so festgelegt und als Ausblick dokumentiert.
+
+**Betroffen:** `pimflow-frontend/src/` — `lib/`, `index.css`, `App.tsx`
+
+### TBZ-25 · Dokument über die Oberfläche hochladen
+
+Eine PDF-Datei per Ziehen oder Auswahl, die Grössenbegrenzung steht dabei, und die Bildsuche ist **zuschaltbar und standardmässig aus** — sie dauert deutlich länger, und wer nur Werte braucht, soll nicht auf Bilder warten. Während der Analyse ist der Fortschritt sichtbar; danach geht es direkt in die Prüfung. Fehler — zu gross, Doppelupload, kein PDF — erscheinen als verständliche deutsche Meldung, nicht als Statuscode.
+
+**Betroffen:** `features/runs/CaptureDropzone.tsx`, `AnalysisProgress.tsx`, `routes/DocumentsPage.tsx`
+
+### TBZ-26 · Fundstelle im Dokument anzeigen
+
+**Hier wird das Versprechen aus Sprint 1 sichtbar — und ehrlich gesagt: Dieses Ticket zu bauen hat am meisten Spass gemacht.**
+
+Das Dokument steht neben den ausgelesenen Werten. Wer über ein Feld fährt, sieht die zugehörige Stelle im Dokument hervorgehoben — und umgekehrt: Wer eine Fläche im Dokument berührt, sieht, welches Feld daraus gelesen wurde. Bei mehrseitigen Dokumenten springt die Anzeige zur richtigen Seite, und ein Feld ohne auffindbare Fundstelle ist als solches erkennbar statt stillschweigend unmarkiert.
+
+Dass dieses 8-Punkte-Ticket eine reine **Darstellungsaufgabe** blieb, ist die späte Dividende einer Sprint-1-Entscheidung: Die Koordinaten sind seitenrelativ in Prozent gespeichert, samt Seitenverhältnis. Die Fläche liegt deshalb massstabsgetreu über der Seite, egal wie gross das Fenster ist — die Oberfläche rechnet nichts nach, sie zeichnet nur, was pdfium damals vermessen hat.
+
+**Betroffen:** `features/runs/SourceDocument.tsx`, `ProvenanceLink.tsx`
+
+### TBZ-27, TBZ-28 und TBZ-29 · Prüfen, Bild, Freigabe
+
+**Der menschliche Teil aus Sprint 2 bekommt seine Bedienung.**
+
+Jeder Wert ist unmittelbar in der Übersicht bearbeitbar, ein korrigierter Wert als solcher erkennbar, die Konfidenz je Feld ablesbar. Felder, die Aufmerksamkeit brauchen, sind hervorgehoben und einzeln filterbar — der Prüfer arbeitet die Befunde ab statt alles. Preise werden in Franken angezeigt und in Rappen gesendet; die Umrechnung gehört der Grenze, nicht dem Anwender.
+
+Das Produktbild wird **gezeigt, nicht beschrieben** — eine Adresse sagt niemandem, ob das Foto diesen Artikel zeigt oder das Modell daneben. Die Herkunft (vom Hersteller gefunden / selbst gesetzt) steht dabei, und ersetzen geht per Adresse oder Datei vom eigenen Rechner.
+
+Die Freigabe fragt nach, wenn noch Felder ungeprüft sind; ohne Produktname ist sie gesperrt. Alle offenen Produkte lassen sich gemeinsam freigeben, mit sichtbarem Fortschritt — und ein dabei abgewiesenes Produkt wird mit Grund aufgeführt, eine doppelte EAN nennt das kollidierende Produkt. Dieselben Regeln wie an der API, nur dass sie jetzt Schaltflächen heissen.
+
+**Betroffen:** `features/runs/RunFieldRow.tsx`, `RunReview.tsx`, `RunAttributes.tsx`, `RunImage.tsx`, `ApproveAll.tsx`
+
+### TBZ-30, TBZ-31 und TBZ-32 · Fortschritt, Shop-Stand, Übersicht
+
+Der Prüffortschritt steht als „entschieden von gesamt" über der Sitzung, und der Abschlussbericht weist die Korrekturen getrennt aus — **wie oft die Extraktion danebenlag, ist die Kennzahl, die zählt**, jede Korrektur als Vorher → Nachher.
+
+Die Produktliste zeigt je Produkt den Shop-Stand: im Shop, nicht übertragen, abgelehnt, kein Shop konfiguriert. Das schliesst die bewusst gelassene Lücke aus Sprint 2: Weil ein Shop-Fehlschlag die Freigabe nicht scheitern lässt, konnte eine Prüfung vollständig erfolgreich aussehen, während ein Artikel nie ankam — jetzt fällt genau das auf, und eine Ablehnung ist deutlicher hervorgehoben als ein Erfolg.
+
+Die Übersichtsseite nennt offene Prüfungen, freigegebene Produkte und die Vollständigkeit der Stammdaten je Feld; ohne Daten erscheint ein erklärender Hinweis statt einer leeren Fläche.
+
+**Betroffen:** `features/runs/RunSummary.tsx`, `features/products/PublicationBadge.tsx`, `CompletenessPanel.tsx`, `routes/ProductsPage.tsx`, `DashboardPage.tsx`
+
+### TBZ-33 · Fachanwender in PIMFLOW einführen
+
+Die [Kurzanleitung](docs/schulung/kurzanleitung.md) führt entlang der Aufgabe — Dokument hochladen, Werte prüfen, Bild entscheiden, freigeben — und nicht entlang der Bildschirmmasken. Sie erklärt, was die Konfidenz je Feld bedeutet, und die Herkunftsregel für Bilder in einem Satz, den ein Fachanwender versteht; die Abbildungen zeigen die tatsächliche Oberfläche mit dem Testdatensatz. Die [Rückmeldungen aus der Einführung](docs/schulung/einfuehrung-rueckmeldungen.md) sind festgehalten, behobene und nicht behobene getrennt ausgewiesen.
+
+> **Einzufügen:** Datum, Teilnehmende und Rückmeldungen der durchgeführten Einführung in [einfuehrung-rueckmeldungen.md](docs/schulung/einfuehrung-rueckmeldungen.md).
+
+### TBZ-34 · Abschluss
+
+Tests geprüft, Messwerte festgehalten, Dokumentation fertiggestellt, Schlusspräsentation vorbereitet — das Ticket, dessen Ergebnis dieses Dokument ist.
+
+---
+
+## Sprint 3 Testing
+
+Die Oberfläche hat eine andere Teststrategie als das Backend, und der Unterschied ist begründet: **Im Frontend liegt keine fachliche Regel.** Jede Prüfung, jede Umrechnung, jede Freigaberegel lebt hinter der API — dort stehen die 351 Tests aus [Sprint 2](#sprint-2-testing). Die Oberfläche stellt dar und sendet zurück; ihre Verlässlichkeit kommt aus drei Schichten statt aus einer Testpyramide:
+
+1. **Striktes TypeScript** — `tsc` ohne Beanstandung, kein `any`.
+2. **Laufzeitprüfung an der Grenze** — jede API-Antwort wird beim Eintreffen auf ihre Form geprüft; eine unerwartete Antwort bricht an der zentralen API-Stelle, nicht irgendwo in einer Komponente.
+3. **Linter und Produktionsbuild** als Pflicht vor jedem Commit.
+
+Ausgeführt am 15.12.2026:
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | sauber |
+| `npm run lint` (oxlint) | sauber, keine Beanstandung |
+| `npm run build` (tsc + Vite) | erfolgreich |
+| Backend-Suite (unverändert zu Sprint 2) | 351 Tests grün |
+
+Der Ende-zu-Ende-Nachweis — vom hochgeladenen PDF bis zum Produkt im Shop, über die Oberfläche — ist die Vorführung der ZP3.
+
+---
+
+## Sprint 3 Review
+
+### Sprint-Ziele gegen Ergebnis
+
+| Ziel | Ergebnis | Nachweis |
+|---|---|---|
+| Ablauf vollständig über die Oberfläche | erreicht | Upload → Prüfung → Freigabe → Shop, ohne API-Kenntnis |
+| Fundstelle sichtbar im Dokument | erreicht | Hervorhebung beim Überfahren, massstabsgetreu, mehrseitig |
+| Shop-Stand je Produkt sichtbar | erreicht | vier unterscheidbare Zustände, Ablehnung hervorgehoben |
+| Fachanwender eingeführt | erreicht | Kurzanleitung und Einführung (TBZ-33) |
+| Keine neuen Regeln im Frontend | eingehalten | Fachlogik unverändert hinter der API, Backend-Suite unverändert grün |
+
+**Alle 59 Story Points abgeschlossen; alle zwölf Tickets erfüllen die Definition of Done.** Der Sprint schliesst die Abgabephase mit ein und endet mit der Abgabe am 18.12.
+
+### Das Ergebnis am Sprint-Ende
+
+![Linear-Board am Sprint-3-Ende](docs/images/board-sprint3-ende.png)
+
+> **Einzufügen:** Screenshot des Linear-Boards am Ende von Sprint 3: zwölf Tickets auf `Done`, 59 Story Points.
+
+---
+
+## Zwischenpräsentation 3
+
+**Termin:** Woche vom 14.12.2026
+**Teilnehmende:** Corrado Parisi (Schulexperte), Andrej Birka (Firmenexperte)
+**Form:** Sprint Review — erstmals vollständig über die Weboberfläche, ohne ein einziges `curl`
+
+**Geplanter Ablauf**
+
+| # | Schritt |
+|---|---|
+| 1 | Stand, Board und Burndown aus Linear |
+| 2 | Dokument per Ziehen hochladen, Analyse mit Bildsuche starten |
+| 3 | Prüfansicht: Fundstelle im Dokument beim Überfahren eines Feldes — der Moment des Sprints |
+| 4 | Einen Wert korrigieren, ein Bild ersetzen, Produkte freigeben |
+| 5 | Abschlussbericht und Shop-Stand zeigen, Produkte im Storefront |
+| 6 | Ausblick: Abgabe am 18.12., Kolloquium im Januar |
+
+### Wie es gelaufen ist
+
+> **Einzufügen nach dem Termin:** Verlauf der Vorführung, Rückmeldung der Experten, offene Fragen — festzuhalten unmittelbar nach der Präsentation (`demo/sprint-3/zp3-feedback.md`).
+
+### Massnahmen
+
+> **Einzufügen nach dem Termin.**
+
+---
+
+## Sprint 3 Retrospektive
+
+### Was gut lief
+
+- **Die Reihenfolge hat sich ausgezahlt.** Zwei Sprints lang Backend zuerst — und dann fügte sich die Oberfläche auf eine bekannte, gemessene Datenlage. Kein einziges Mal musste das Backend für die Oberfläche umgebaut werden; die Trennlinie zwischen Regel und Darstellung hielt.
+- **Es hat Spass gemacht.** Nach Wochen aus JSON-Antworten und Messtabellen zuzusehen, wie dieselben Daten zu etwas Bedienbarem zusammenkommen — der Moment, in dem die erste Fundstelle beim Überfahren aufleuchtete, war der beste des Projekts.
+- **Alte Entscheidungen trugen weit.** Die prozentualen Koordinaten aus Sprint 1 machten aus dem fachlich wichtigsten Ticket (TBZ-26) eine reine Zeichenaufgabe; die Laufzeitprüfung der Antworten fing Unstimmigkeiten an der Grenze statt in den Komponenten.
+
+### Was schwierig war
+
+- **Der Sprint lief in die Abgabephase hinein.** Oberfläche, Schulung und Abgabefassung der Dokumentation entstanden am Ende nebeneinander — der Sprint wurde deshalb bewusst bis zur Abgabe am 18.12. gefasst, statt eine künstliche Grenze zu ziehen. Die Konsequenz für den Velocity-Vergleich ist unter [Sprints und Meilensteine](#sprints-und-meilensteine) festgehalten.
+- **Zwölf Tickets sind viele.** Sprint 3 trug die meisten Tickets und Punkte (59), und anders als in Sprint 1 und 2 stand am Ende kein Puffer. Die Warnung aus der ZP1 — Umfang gegen Restzeit spiegeln — war berechtigt.
+
+### Schätzung gegen Wirklichkeit
+
+| Ticket | Geschätzt | Gefühlter Aufwand | Abweichung |
+|---|---|---|---|
+| alle zwölf Tickets | 59 | ~59, aber über einen längeren Zeitraum | Schätzung je Ticket zutreffend, Gesamtkapazität neben der Dokumentation zu knapp |
+
+Das Muster ist ein anderes als in Sprint 1: Nicht einzelne Tickets waren unterschätzt, sondern die Kapazität, die neben dem Schreiben der Abgabefassung übrig bleibt. Die Lehre für ein nächstes Projekt: Die Abgabephase ist keine freie Zeit, sondern ein eigener Arbeitsposten — und gehört als solcher geplant.
+
+### Was ich mitnehme
+
+**Eine Oberfläche ist die Rechnung für jede frühere Abkürzung — oder ihre Dividende.** Jede saubere Grenze aus Sprint 1 und 2 (Koordinaten in Prozent, Konflikte statt Fehlschläge, Befunde statt verworfener Werte) wurde in Sprint 3 zu einem Feature, das nur noch gezeichnet werden musste.
+
+**Zuletzt bauen, was man zuerst zeigt.** Die Oberfläche ist das Einzige, was ein Betrachter sieht — und trotzdem war es richtig, sie zuletzt zu bauen: auf gemessener Extraktion statt auf Hoffnung.
+
+---
+
+## Sprint 3 Fazit
+
+**PIMFLOW ist vollständig: Ein Lieferantendokument geht hinein, und ein Fachanwender holt mit Maus und Tastatur geprüfte Produkte mit Bild in den Shop heraus.**
+
+Alle fünf Projektziele sind umgesetzt und bedienbar — die Extraktion mit Messung, der Fundstellen-Nachweis jetzt sichtbar im Dokument, die Bildsuche mit Herkunftsregel, die Prüfung mit Protokoll, der Shop mit sichtbarem Stand. Der Satz, der die Architektur trägt, ist jetzt auch der Satz, den die Oberfläche erzählt: Das System schlägt vor, der Mensch entscheidet — und er sieht dabei, worauf sich jeder Vorschlag stützt.
+
+**Als Nächstes:** Abgabe am 18.12., dann Kolloquium und mündliche Prüfung im Januar.
+
+---
+---
+
+# Wirtschaftlichkeitsbetrachtung
+
+Die Projektinhalte verlangen eine Bewertung hinsichtlich Kosten-Nutzen, Ressourcen, Nachhaltigkeit und Skalierbarkeit. Der Grundsatz dieser Rechnung steht im Backlog (DA-32): **Sie bleibt bei dem, was belegbar ist.** Jede Zahl ist entweder gemessen, erhoben oder als Annahme gekennzeichnet — eine erfundene Vergleichszahl würde die ganze Rechnung wertlos machen.
+
+## Was die maschinelle Erfassung kostet
+
+Die Datengrundlage liefert das System selbst: Zu jeder Extraktion werden Token, Modellaufrufe und Dauer gespeichert. Die Zahlen stammen aus der [Messung vom 10.12.2026](#die-messung) am Testdatensatz mit sechs Produkten; die Modellpreise von der offiziellen Preisliste.[^preise]
+
+**Das Lesen des Dokuments** kostet einen Aufruf von `claude-haiku-4-5` ($1 je Mio. Token Eingabe, $5 je Mio. Ausgabe):
+
+| Posten | Rechnung | Kosten |
+|---|---|---|
+| Eingabe | 6 445 Token × $1 / Mio. | $0,0064 |
+| Ausgabe | 2 796 Token × $5 / Mio. | $0,0140 |
+| **Je Dokument (6 Produkte)** | | **$0,020** |
+| **Je Produkt** | | **$0,003** |
+
+Zwei US-Cent für einen Katalog, aus dem 66 Attributwerte fehlerfrei gelesen wurden. Das ist kein Tippfehler, und es ist der wichtigste Einzelbefund dieser Betrachtung: Das Lesen ist wirtschaftlich vernachlässigbar.
+
+**Die Bildsuche** ist der teurere Teil, und hier ist eine Grenze der Rechnung ehrlich zu benennen: Die Verbrauchsdaten je Suche werden derzeit nicht gespeichert — gespeichert wird nur die Extraktion. Statt eines Messwerts lässt sich aber eine **belastbare Obergrenze** angeben, weil die Suche hart begrenzt ist: höchstens 8 Websuchen je Durchlauf (à $0,01[^preise]), Seitenabrufe kostenlos, höchstens zwei Durchläufe (`claude-sonnet-5` à $2/$10, bei Eskalation `claude-opus-5` à $5/$25). Selbst im konstruierten Extremfall — jedes Produkt eskaliert, und beide Durchläufe verbrauchen zusammen 100 000 Token Eingabe und 10 000 Token Ausgabe zum Opus-Preis — bleibt die Bildsuche **unter einem US-Dollar je Produkt**. In der Praxis liegt sie deutlich darunter, weil das kleine Modell die meisten Artikel im ersten Durchlauf findet und ein sauberer Durchlauf nur einen Bruchteil dieser Token braucht.
+
+| Kostenstelle je Produkt | Wert | Charakter |
+|---|---|---|
+| Dokument lesen | $0,003 | gemessen (10.12.2026) |
+| Bildsuche | < $1 | obere Schranke aus den Limits; Messung steht aus |
+
+## Was die manuelle Erfassung kostet
+
+Der Zeitaufwand wurde beim Kunden erhoben, nicht geschätzt: **rund 5 Minuten je Produkt** für das Abtippen der Attribute aus dem Lieferantendokument samt Bildrecherche — erhoben als etwa 30 Minuten für ein Dokument vom Zuschnitt des Testdatensatzes mit sechs Produkten (Erhebung beim Kunden, Dezember 2026).
+
+Für die Umrechnung in Geld braucht es einen Stundensatz. Angesetzt werden **CHF 60 Vollkosten je Stunde**; die Rechnung lässt sich mit jedem anderen Satz linear nachziehen.
+
+| | je Produkt | je Katalog mit 200 Produkten |
+|---|---|---|
+| Zeit | 5 Min. | ~17 Arbeitsstunden |
+| Kosten bei CHF 60/h | CHF 5 | CHF 1 000 |
+
+## Gegenüberstellung
+
+Die maschinelle Erfassung ersetzt die Personalzeit nicht vollständig — der Mensch prüft und gibt frei, und diese Prüfzeit darf nicht unterschlagen werden. In den eigenen Prüfdurchläufen während der Entwicklung dauert ein Produkt ohne Befunde **rund 5 Sekunden**: Jeder Wert trägt seine Fundstelle, und nur Beanstandetes muss angefasst werden — Durchsehen und Bestätigen, kein Erfassen. Der Wert ist eine eigene Beobachtung und im Betrieb beim Fachanwender zu validieren; ein Produkt mit Befunden oder Korrekturen kostet entsprechend mehr.
+
+| je Produkt | manuell | mit PIMFLOW |
+|---|---|---|
+| Personalzeit | 5 Min. (erhoben) | ~5 Sek. Prüfung (beobachtet) |
+| Personalkosten (CHF 60/h) | CHF 5 | CHF 0.10 |
+| API-Kosten | – | < $1 (obere Schranke), davon $0,003 gemessen fürs Lesen |
+| **je 200-Produkte-Katalog** | **~17 h · CHF 1 000** | **~17 Min. · CHF 17 + < $200 API** |
+
+**Die Zeitersparnis liegt damit bei rund 98 Prozent der Personalzeit** — aus 17 Arbeitsstunden je Katalog werden 17 Minuten. Die Aussage ist robust gegen beide Unsicherheiten dieser Rechnung: Selbst wenn die Prüfung im Betrieb zehnmal länger dauerte als beobachtet, blieben über 80 Prozent der Zeit gespart; und selbst wenn die Bildsuche ihre Kosten-Obergrenze voll ausschöpfte, lägen die Gesamtkosten je Katalog noch immer bei einem Fünftel der manuellen — real ist der API-Anteil mit unter einem Dollar fürs Lesen des ganzen Katalogs vernachlässigbar. Der Wechselkurs USD/CHF ist bei diesem Abstand ohne Einfluss auf die Aussage. Dazu kommt, was keine Minutenzahl abbildet: Die verbleibende Zeit ist Fachleistung (prüfen, entscheiden), die eingesparte war Übertragung.
+
+## Skalierbarkeit und Nachhaltigkeit
+
+**Der Aufwand skaliert mit den Dokumenten statt mit dem Personal.** Das war die Kernkritik an der manuellen Erfassung in der [Problemstellung](#problemstellung): doppeltes Sortiment, doppelter Personalaufwand. Maschinell heisst doppeltes Sortiment doppelte API-Kosten — also Cents statt Stellenprozente. Die Prüfzeit wächst zwar mit, aber sie ist der Teil, der ohnehin beim Menschen bleiben soll.
+
+**Die Architektur hält die Kosten am Boden.** Drei Entscheide aus Sprint 1 und 2 sind hier bares Geld wert:
+
+- **Das kleinste Modell genügt.** Die Messung (TBZ-21) ergab 100 % Correctness mit `claude-haiku-4-5` — dem günstigsten Modell der Familie. Das Design sah ursprünglich Opus vor; der Unterschied ist Faktor 5 beim Preis.
+- **Ein sauberes Dokument kostet genau einen Aufruf.** Nachbesserung und Eskalation existieren, laufen aber nur dort, wo Regeln etwas beanstanden — am Testdatensatz: nie.
+- **Aufwand pro Artikel, nicht pro Durchlauf.** Die Bildsuche beginnt klein und eskaliert einzeln; nur der schwere Artikel kostet das grosse Modell.
+
+**Offene Punkte dieser Rechnung**, der Vollständigkeit halber benannt: die beobachteten 5 Sekunden Prüfzeit je Produkt stammen aus den eigenen Durchläufen und sind im Betrieb beim Fachanwender zu validieren; die Verbrauchsdaten der Bildsuche sollten je Suche gespeichert werden, damit aus der Obergrenze ein Messwert wird; und die Betrachtung beruht auf einem Dokumenttyp — ein Katalog mit schlechterem Layout kann Nachbesserungen auslösen und damit teurer lesen.
+
+[^preise]: Modellpreise und Websuche-Gebühr ($10 je 1 000 Suchen, Seitenabruf kostenlos): Anthropic, *Pricing*, https://platform.claude.com/docs/en/about-claude/pricing, abgerufen am 14.12.2026. Alle API-Preise in USD.
 
 ---

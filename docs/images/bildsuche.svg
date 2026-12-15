@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#9aa294"/>
+    </marker>
+  </defs>
+  <rect width="700" height="520" fill="#f1f2ea"/>
+
+  <text x="40" y="44" font-size="17" font-weight="600" fill="#14203a">Die Bildsuche: der Zugang entscheidet</text>
+  <text x="40" y="66" font-size="13" fill="#6b706e">Gleiches Modell, gleiche Artikel — mit besserem Zugang doppelt so viele Treffer.</text>
+
+  <!-- Erster Ansatz -->
+  <text x="40" y="108" font-size="12" font-weight="600" fill="#6b706e">ERSTER ANSATZ · NUR SUCHEN</text>
+
+  <rect x="40" y="122" width="130" height="56" rx="6" fill="#ffffff" stroke="#c5cbbc" stroke-width="1.5"/>
+  <text x="105" y="146" font-size="13" font-weight="600" fill="#14203a" text-anchor="middle">Suche</text>
+  <text x="105" y="163" font-size="11" fill="#6b706e" text-anchor="middle">liest Treffer-Auszüge</text>
+
+  <path d="M 174 150 L 206 150" stroke="#9aa294" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="210" y="122" width="190" height="56" rx="6" fill="#ffffff" stroke="#c5cbbc" stroke-width="1.5"/>
+  <text x="305" y="146" font-size="13" font-weight="600" fill="#14203a" text-anchor="middle">3 von 7 Artikeln</text>
+  <text x="305" y="163" font-size="11" fill="#6b706e" text-anchor="middle">ein Treffer kennt Wörter, kein Bild</text>
+
+  <!-- Umgesetzt -->
+  <text x="40" y="226" font-size="12" font-weight="600" fill="#3155df">UMGESETZT · SUCHEN, DANN DIE SEITE SELBST LESEN</text>
+
+  <rect x="40" y="240" width="130" height="56" rx="6" fill="#ffffff" stroke="#c5cbbc" stroke-width="1.5"/>
+  <text x="105" y="264" font-size="13" font-weight="600" fill="#14203a" text-anchor="middle">Suche</text>
+  <text x="105" y="281" font-size="11" fill="#6b706e" text-anchor="middle">findet die Produktseite</text>
+
+  <path d="M 174 268 L 206 268" stroke="#9aa294" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="210" y="240" width="150" height="56" rx="6" fill="#ffffff" stroke="#c5cbbc" stroke-width="1.5"/>
+  <text x="285" y="264" font-size="13" font-weight="600" fill="#14203a" text-anchor="middle">Seite abrufen</text>
+  <text x="285" y="281" font-size="11" fill="#6b706e" text-anchor="middle">og:image, img, Galerie</text>
+
+  <path d="M 364 268 L 396 268" stroke="#9aa294" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="400" y="240" width="160" height="56" rx="6" fill="#3155df"/>
+  <text x="480" y="264" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">6 von 7 Artikeln</text>
+  <text x="480" y="281" font-size="11" fill="#ffffff" opacity="0.8" text-anchor="middle">Bildadresse von der Seite</text>
+
+  <!-- Eskalation -->
+  <text x="40" y="354" font-size="12" font-weight="600" fill="#6b706e">QUER DAZU · ESKALATION NACH FÄHIGKEIT</text>
+
+  <rect x="40" y="368" width="170" height="56" rx="6" fill="#ffffff" stroke="#c5cbbc" stroke-width="1.5"/>
+  <text x="125" y="392" font-size="13" font-weight="600" fill="#14203a" text-anchor="middle">kleines Modell</text>
+  <text x="125" y="409" font-size="11" fill="#6b706e" text-anchor="middle">jeder Artikel, zeitlich begrenzt</text>
+
+  <path d="M 214 396 L 296 396" stroke="#9aa294" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="255" y="388" font-size="10" fill="#6b706e" text-anchor="middle">gibt auf</text>
+
+  <rect x="300" y="368" width="170" height="56" rx="6" fill="#ffffff" stroke="#c5cbbc" stroke-width="1.5"/>
+  <text x="385" y="392" font-size="13" font-weight="600" fill="#14203a" text-anchor="middle">grosses Modell</text>
+  <text x="385" y="409" font-size="11" fill="#6b706e" text-anchor="middle">nur der schwere Artikel</text>
+
+  <!-- Regel -->
+  <rect x="40" y="452" width="620" height="40" rx="6" fill="#ffffff" stroke="#c3cef6" stroke-width="1.5"/>
+  <text x="350" y="470" font-size="12" font-weight="600" fill="#3155df" text-anchor="middle">Kein eindeutiges Bild → kein Vorschlag.</text>
+  <text x="350" y="485" font-size="11" fill="#6b706e" text-anchor="middle">Lieber eine Lücke, die man sieht, als eine Antwort, die man glaubt.</text>
+</svg>
