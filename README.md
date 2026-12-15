@@ -476,7 +476,7 @@ Alle Akzeptanzkriterien zu allen elf Tickets stehen im [Product Backlog im Anhan
 
 ![Burndown Sprint 1](docs/images/burndown-sprint1.svg)
 
-> **Einzufügen:** Burndown-Chart aus Linear (Cycle 1). Die hier gezeigten Verlaufswerte sind aus dem Arbeitsfortschritt rekonstruiert und durch den Export aus Linear zu ersetzen.
+*Burndown aus den Linear-Daten zu Cycle 1: Die blaue Linie ist der offene Umfang im Cycle, gestrichelt der ideale Verlauf. Die Stufen entstehen, weil der Ticket-Status gebündelt gepflegt wurde; die 14 Punkte am Cycle-Ende sind die vier Tickets, deren Umstellung auf `Done` erst nach Sprint-Ende nachgetragen wurde. Fachlich war der Milestone am 8. Oktober abgeschlossen, drei Tage vor Sprint-Ende.*
 
 ---
 
@@ -914,7 +914,7 @@ Die zweite Frage war das Risiko dieses Sprints. Bei der Extraktion liegt das Dok
 
 ![Linear-Board am Sprint-2-Start](docs/images/board-sprint2-start.png)
 
-> **Einzufügen:** Screenshot des Linear-Boards zu Beginn von Sprint 2 (Cycle 2, Milestone „Sprint 2 · Qualität, Bilder und Shop"): zehn Tickets auf `Todo`, 55 Story Points.
+*Cycle 2 in Linear zu Beginn von Sprint 2: die zehn Sprint-2-Tickets TBZ-13 bis TBZ-22 mit zusammen 55 Story Points auf `Todo`. Zusätzlich im Cycle stehen die vier Sprint-1-Tickets TBZ-9 bis TBZ-12, deren Erledigt-Status zum Cycle-Wechsel noch nicht nachgetragen war und die deshalb mitwanderten; daher zeigt die Kopfzeile 69 Punkte.*
 
 Beispielhaft wieder die Story-Form, in der alle Tickets im Backlog stehen:
 
@@ -939,7 +939,7 @@ Alle Akzeptanzkriterien zu allen zehn Tickets stehen im [Product Backlog im Anha
 
 ![Burndown Sprint 2](docs/images/burndown-sprint2.svg)
 
-> **Einzufügen:** Burndown-Chart aus Linear (Cycle 2).
+*Burndown aus den Linear-Daten zu Cycle 2, Umfang 69 Punkte inklusive der vier mitgewanderten Sprint-1-Tickets: Sieben der zehn Sprint-2-Tickets schlossen innerhalb des Cycles; die 16 offenen Punkte am Ende sind TBZ-19, TBZ-21 und TBZ-22, die am Montag nach Cycle-Ende auf `Done` gingen.*
 
 ---
 
@@ -1120,7 +1120,7 @@ Der Vorbehalt aus Sprint 1 gilt unverändert, und er ist eher grösser geworden 
 
 ![Linear-Board am Sprint-2-Ende](docs/images/board-sprint2-ende.png)
 
-> **Einzufügen:** Screenshot des Linear-Boards am Ende von Sprint 2: zehn Tickets auf `Done`, 55 Story Points, Umfang unverändert gegenüber dem Commitment.
+*Cycle 2 am Ende von Sprint 2, rechts der Verlauf vom 12.10. bis 8.11.: 53 von 69 Punkten im Cycle abgeschlossen. Sieben der zehn Sprint-2-Tickets schlossen innerhalb des Cycles; die übrigen drei (TBZ-19, TBZ-21, TBZ-22) wurden am Montag nach Cycle-Ende auf `Done` gestellt und von Linear in den Folge-Cycle übertragen. Der Rest des Cycle-Umfangs sind die mitgewanderten Sprint-1-Tickets. Am Umfang der zehn committeten Tickets hat sich während des Sprints nichts geändert.*
 
 ---
 
@@ -1255,7 +1255,7 @@ Zwei Sprints lang war PIMFLOW nur über `curl` zu sehen. Die Frage dieses Sprint
 
 ![Linear-Board am Sprint-3-Start](docs/images/board-sprint3-start.png)
 
-> **Einzufügen:** Screenshot des Linear-Boards zu Beginn von Sprint 3 (Cycle 3, Milestone „Sprint 3 · PIMFLOW Oberfläche"): zwölf Tickets auf `Todo`, 59 Story Points.
+*Cycle 3 in Linear zu Beginn von Sprint 3: alle zwölf Tickets TBZ-23 bis TBZ-34 auf `Todo`, zusammen 59 Story Points.*
 
 Beispielhaft wieder die Story-Form, diesmal mit dem Ticket, um das sich der Sprint dreht:
 
@@ -1276,7 +1276,7 @@ Beispielhaft wieder die Story-Form, diesmal mit dem Ticket, um das sich der Spri
 
 ![Burndown Sprint 3](docs/images/burndown-sprint3.svg)
 
-> **Einzufügen:** Burndown-Chart aus Linear (Cycle 3).
+*Burndown aus den Linear-Daten zu Cycle 3, Umfang 75 Punkte inklusive der drei aus Sprint 2 übernommenen Tickets, die gleich zu Beginn schlossen: Fünf Sprint-3-Tickets schlossen im Cycle-Fenster bis zum 6.12.; die 36 offenen Punkte wurden in der Abgabewoche abgeschlossen, in der Sprint 3 weiterlief.*
 
 ---
 
@@ -1383,7 +1383,7 @@ Der Ende-zu-Ende-Nachweis, vom hochgeladenen PDF bis zum Produkt im Shop über d
 
 ![Linear-Board am Sprint-3-Ende](docs/images/board-sprint3-ende.png)
 
-> **Einzufügen:** Screenshot des Linear-Boards am Ende von Sprint 3: zwölf Tickets auf `Done`, 59 Story Points.
+*Cycle 3 am Ende: alle zwölf Sprint-3-Tickets auf `Done`, rechts der Verlauf. Fünf Tickets mit 23 Punkten schlossen innerhalb des ursprünglichen Cycle-Fensters bis zum 6.12., die übrigen sieben in der Abgabewoche; das ist genau die Verlängerung von Sprint 3 bis zur Abgabe, die unter [Sprints und Meilensteine](#sprints-und-meilensteine) begründet ist. Der Cycle-Umfang von 75 Punkten enthält zusätzlich die drei aus Sprint 2 übernommenen Tickets.*
 
 ---
 
