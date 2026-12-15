@@ -1,4 +1,4 @@
-# Einführung beim Fachanwender — Rückmeldungen
+# Einführung beim Fachanwender: Rückmeldungen
 
 **Durchgeführt am:** *Einzufügen: Datum*
 **Teilnehmende:** *Einzufügen: Name und Rolle der Person aus dem Fachbereich*
