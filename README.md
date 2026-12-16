@@ -427,20 +427,29 @@ Dieses Vorgehen ist in der Projektbeschreibung festgehalten und mit beiden Exper
 
 ## Abdeckung des Bewertungsrasters
 
-Merkblatt A bewertet in sieben Bereichen. Diese Zuordnung zeigt, worin sie in dieser Arbeit sichtbar werden.
+Merkblatt A bewertet in sieben Bereichen. Diese Zuordnung nennt zu jedem Kriterium die Stelle, an der es in dieser Arbeit nachprüfbar wird.
 
-| Bereich | Kriterium | Abgedeckt durch |
+| Bereich | Kriterium | Wo es in dieser Arbeit steht |
 |---|---|---|
-| 1 Wissen | Fachwissen, Hintergründe, neu erarbeitetes Wissen | TBZ-7, TBZ-8 (Modellanbindung, pdfium), Technologieentscheide |
-| 2 Praktische Arbeiten | Infrastruktur, technische Umsetzung | TBZ-2, TBZ-5 |
-| 2 Praktische Arbeiten | Schulung und Schulungsunterlagen | TBZ-33 (Sprint 3) |
-| 3 Intellektuelle Fähigkeiten | Problemdiagnose, Zusammenhänge, Urteilsvermögen | TBZ-9, TBZ-18, TBZ-21 |
-| 4 Organisatorische Fähigkeiten | Projektabwicklung, Steuerung | Linear-Cycles, Burndown je Sprint |
-| 4 Organisatorische Fähigkeiten | Wöchentlicher Statusbericht | ersetzt durch TBZ-12 und die drei Zwischenpräsentationen |
-| 4 Organisatorische Fähigkeiten | Zwischenpräsentationen | ZP1 bis ZP3 |
-| 5 Soziale Kompetenzen | Zusammenarbeit, Ausdauer | Zusammenarbeit mit dem Firmenexperten, TBZ-12 |
-| 6 Präsentation & Dokumentation | Dokumentation, Kolloquium, Management Summary | diese Dokumentation, TBZ-34 |
-| 7 Zielerreichung | Umsetzung der definierten Ziele | TBZ-21 (Correctness ≥ 99 %), Sprint Goals |
+| 1 Wissen | Fachwissen | [Architektur](#architektur), [Tech-Stack und Technologieentscheide](#tech-stack-und-technologieentscheide) mit fünf verworfenen Alternativen |
+| 1 Wissen | Hintergrundwissen | [Theoretische Grundlagen](#theoretische-grundlagen) mit Quellen, [Problemstellung](#problemstellung) |
+| 1 Wissen | Neu erarbeitetes Wissen | [pdfium im Detail](#von-der-textstelle-zum-rechteck-die-anbindung-von-pdfium-im-detail), [Bildsuche](#tbz-18--produktbild-auf-der-herstellerseite-suchen) |
+| 2 Praktische Arbeiten | Infrastruktur-Betrieb | [Inbetriebnahme](#inbetriebnahme) mit Plattformwahl, Konfiguration und Betrieb |
+| 2 Praktische Arbeiten | Technische Umsetzung | drei Sprint-Durchführungen, [Testing](#sprint-2-testing) mit 351 Tests |
+| 2 Praktische Arbeiten | Schulung und Schulungsunterlagen | [Kurzanleitung](docs/schulung/kurzanleitung.md) mit Abbildungen, [Einführung](#tbz-33--fachanwender-in-pimflow-einführen) mit drei Fachanwendern |
+| 3 Intellektuelle Fähigkeiten | Problemdiagnose | [pdfium-Absturz](#von-der-textstelle-zum-rechteck-die-anbindung-von-pdfium-im-detail), [Bildsuche 3 von 7](#tbz-18--produktbild-auf-der-herstellerseite-suchen) |
+| 3 Intellektuelle Fähigkeiten | Zusammenhänge erkennen | [Das grösste Learning](#das-grösste-learning-ich-habe-am-falschen-ende-optimiert), [Architektur-Alternativen](#architektur-alternativen-im-vergleich) |
+| 3 Intellektuelle Fähigkeiten | Urteilsvermögen | [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung) mit benannten Grenzen, [Was die Zahl nicht sagt](#sprint-2-review) |
+| 4 Organisatorische Fähigkeiten | Projektabwicklung | [Sprints und Meilensteine](#sprints-und-meilensteine), Board-Screenshots und Burndown je Sprint |
+| 4 Organisatorische Fähigkeiten | Steuerung und Kontrolle | [Arbeitsweise mit Linear](#arbeitsweise-mit-linear), [Risikomanagement](#risikomanagement-1), drei Retrospektiven |
+| 4 Organisatorische Fähigkeiten | Wöchentlicher Statusbericht | begründet ersetzt durch [Projektjournal](#projektjournal) und die drei Zwischenpräsentationen |
+| 4 Organisatorische Fähigkeiten | Zwischenpräsentationen | [ZP1](#zwischenpräsentation-1), [ZP2](#zwischenpräsentation-2), [ZP3](#zwischenpräsentation-3), je mit Rückmeldung und Massnahmen |
+| 5 Soziale Kompetenzen | Zusammenarbeit | [Kommunikation mit den Experten](#kommunikation-mit-den-experten), Einführung mit drei Fachanwendern, Erhebung der Zeiten beim Kunden |
+| 5 Soziale Kompetenzen | Fleiss und Ausdauer | 165 Story Points über drei Sprints, [Projektjournal](#projektjournal) |
+| 6 Präsentation & Dokumentation | Dokumentation | diese Arbeit, sequentiell lesbar, mit [Quellenverzeichnis und Glossar](#anhang--quellen-und-glossar) |
+| 6 Präsentation & Dokumentation | Management Summary | [Management Summary](#management-summary) mit [Ehrenwort](#ehrenwort) |
+| 6 Präsentation & Dokumentation | Präsentation | [Vorbereitung auf die Schlusspräsentation](#vorbereitung-auf-die-schlusspräsentation), drei durchgeführte ZPs |
+| 7 Zielerreichung | Umsetzung der definierten Ziele | [Zielerreichung](#zielerreichung): alle fünf Ziele mit Zusage, Ergebnis und Nachweis |
 
 ---
 ---
@@ -1896,6 +1905,6 @@ Ich habe die geltenden Verhaltens- und Sicherheitsrichtlinien eingehalten und di
 
 Ort, Datum: Winterthur, 18.12.2026
 
-Unterschrift: ________________________________
+<img src="docs/images/unterschrift.png" alt="Unterschrift David Unterguggenberger" width="180">
 
 David Unterguggenberger
