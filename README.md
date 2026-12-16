@@ -20,7 +20,7 @@
 ## Wichtige Links
 
 - **Testdatensatz:** [demo/test.pdf](demo/test.pdf), das mit dem Kunden vereinbarte Test-PDF
-- **Product Backlog:** [im Anhang](#anhang--product-backlog), alle 33 Tickets über drei Sprints
+- **Product Backlog:** Linear, Team *Diplomarbeit*, alle 33 Tickets über drei Sprints mit Akzeptanzkriterien
 - **Issue-Tracking:** Linear, Team *Diplomarbeit*, Tickets `TBZ-2` bis `TBZ-34`
 - **Quellcode:** Backend und Frontend liegen in privaten Repositories des Kundenprojekts. Aus Vertraulichkeitsgründen besteht während der Projektlaufzeit kein Zugriff; der vollständige Quellcode wird den Experten mit der Abgabe als ZIP-Archiv übergeben (siehe [Zugang zum Quellcode](#zugang-zum-quellcode)).
 
@@ -41,11 +41,12 @@
 - [Theoretische Grundlagen](#theoretische-grundlagen)
 - [Sprints und Meilensteine](#sprints-und-meilensteine)
 - [Abweichung von der Projektbeschreibung](#abweichung-von-der-projektbeschreibung)
-- [Risikomanagement](#risikomanagement)
+- [Risikomanagement](#risikomanagement-1)
 - [SWOT-Analyse](#swot-analyse)
-- [Definition of Done](#definition-of-done)
+- [Definition of Done](#definition-of-done-1)
 - [Arbeitsweise mit Linear](#arbeitsweise-mit-linear)
 - [Kommunikation mit den Experten](#kommunikation-mit-den-experten)
+- [Projektjournal](#projektjournal)
 - [Abdeckung des Bewertungsrasters](#abdeckung-des-bewertungsrasters)
 
 **Sprint 1: Fundament und Extraktion**
@@ -75,11 +76,15 @@
 - [Sprint 3 Retrospektive](#sprint-3-retrospektive)
 - [Sprint 3 Fazit](#sprint-3-fazit)
 
-**Wirtschaftlichkeit**
+**Abschluss**
 - [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung)
+- [Inbetriebnahme](#inbetriebnahme)
+- [Fazit](#fazit)
+- [Reflexion](#reflexion)
 
 **Anhang**
-- [Product Backlog](#anhang--product-backlog)
+- [Quellen und Glossar](#anhang--quellen-und-glossar)
+- [Ehrenwort](#ehrenwort)
 
 ---
 
@@ -96,6 +101,10 @@ Der Satz, der die ganze Architektur trägt: **Das System schlägt vor, der Mensc
 **Ergebnis nach Sprint 2:** Der Weg vom PDF bis in den Shop ist geschlossen. Zu jedem erkannten Produkt wird ein Bild auf der Seite des Herstellers gesucht, und zwar nur dort. Ein geprüfter Vorschlag wird namentlich freigegeben, und das freigegebene Produkt steht mitsamt Bild im Shopify-Shop. Am Testdatensatz fand die Suche zu **6 von 6 Produkten** ein Bild, ausschliesslich von Herstellerseiten; die Messung aus Sprint 1 wurde wiederholt und bestätigt: erneut 66 von 66 Werten korrekt.
 
 **Ergebnis nach Sprint 3:** PIMFLOW hat ein Gesicht. Der gesamte Ablauf (hochladen, prüfen, korrigieren, freigeben) läuft über die Weboberfläche, ohne dass der Fachanwender die API kennt. Das Herzstück ist sichtbar geworden: Wer über ein Feld fährt, sieht die Stelle im Dokument hervorgehoben, aus der der Wert stammt. Damit ist das Versprechen aus Sprint 1, dass jeder Wert auf seinen Beleg zeigt, nicht mehr nur eine API-Antwort, sondern ein Blick.
+
+**Was es bringt:** Die manuelle Erfassung eines Produkts dauert beim Kunden sieben Minuten, die Prüfung eines vorbefüllten Vorschlags eine halbe. Das sind rund 93 Prozent weniger Personalzeit, bei Lesekosten von etwa zwei Rappen je Dokument. Aus 23 Arbeitsstunden für einen Katalog mit 200 Produkten werden knapp zwei. Die vollständige Rechnung samt Annahmen steht in der [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung).
+
+**Alle fünf Projektziele sind erreicht**, jedes an einer nachprüfbaren Zahl festgemacht statt an einer Aussage über Qualität; die Gegenüberstellung steht unter [Zielerreichung](#zielerreichung). Das unterschriebene [Ehrenwort](#ehrenwort) gehört zu dieser Zusammenfassung und steht am Ende des Dokuments.
 
 ---
 
@@ -187,7 +196,7 @@ Was diese Arbeit **nicht** leistet, und warum:
 
 Vier Schichten, und alle Abhängigkeiten zeigen nach innen. Die Domäne kennt weder Datenbank noch HTTP noch Claude. Sie definiert Traits in `domain/ports.rs`, und die Infrastruktur erfüllt sie.
 
-Das ist keine Stilfrage. Es ist der Grund, weshalb 324 Unit-Tests ohne laufende Datenbank durchlaufen, in 0,10 Sekunden. Läge die Fachlogik in den Handlern, bräuchte jeder dieser Tests einen HTTP-Server und eine Datenbank, und niemand würde sie mehr bei jedem Speichern laufen lassen.
+Das ist keine Stilfrage. Es ist der Grund, weshalb die über 330 Unit-Tests ohne laufende Datenbank durchlaufen, in rund einer Zehntelsekunde. Läge die Fachlogik in den Handlern, bräuchte jeder dieser Tests einen HTTP-Server und eine Datenbank, und niemand würde sie mehr bei jedem Speichern laufen lassen.
 
 ```
 src/
@@ -257,7 +266,7 @@ Story Points schätzen Aufwand relativ statt absolut. Die Fibonacci-Reihe (1, 2,
 
 ### Definition of Done
 
-Eine geteilte Festlegung, wann eine Aufgabe fertig ist. Ohne sie bedeutet „erledigt" bei jedem Ticket etwas anderes, und der Sprint-Fortschritt wird unvergleichbar.[^scrum] Meine Fassung steht unter [Definition of Done](#definition-of-done).
+Eine geteilte Festlegung, wann eine Aufgabe fertig ist. Ohne sie bedeutet „erledigt" bei jedem Ticket etwas anderes, und der Sprint-Fortschritt wird unvergleichbar.[^scrum] Meine Fassung steht im gleichnamigen Kapitel weiter unten.
 
 ### Risikomanagement
 
@@ -265,6 +274,9 @@ Risiken werden nach Eintrittswahrscheinlichkeit und Auswirkung bewertet und mit 
 
 [^scrum]: Schwaber, K. & Sutherland, J. (2020): *The Scrum Guide*. https://scrumguides.org/
 [^cohn]: Cohn, M. (2005): *Agile Estimating and Planning*. Prentice Hall.
+[^doctorow]: Doctorow, E. L., zitiert in: Plimpton, G. (Hrsg.) (1988): *Writers at Work: The Paris Review Interviews*, Eighth Series. Das Zitat wird im Netz häufig Steve Jobs zugeschrieben; die belegte Quelle ist Doctorow.
+[^wald]: Wald, A. (1943): *A Method of Estimating Plane Vulnerability Based on Damage of Survivors*. Statistical Research Group, Columbia University. Das Beispiel ist als „Survivorship Bias" bekannt geworden.
+[^aurel]: Marc Aurel: *Selbstbetrachtungen*, Buch V, 20. Die geläufige englische Fassung „The impediment to action advances action. What stands in the way becomes the way" stammt aus der Übersetzung von Gregory Hays (2002).
 
 ---
 
@@ -276,13 +288,13 @@ Risiken werden nach Eintrittswahrscheinlichkeit und Auswirkung bewertet und mit 
 |---|---|---|---|---|---|
 | 1: Fundament und Extraktion | 14.09. – 11.10.2026 | 4 Wochen | 51 | 11 | ZP1: 19.10.2026 |
 | 2: Qualität, Bilder und Shop | 12.10. – 08.11.2026 | 4 Wochen | 55 | 10 | ZP2: 16.11.2026 |
-| 3: PIMFLOW Oberfläche und Abgabe | 09.11. – 18.12.2026 | 5½ Wochen | 59 | 12 | ZP3: 14.12.2026 · Abgabe: 18.12.2026 |
+| 3: PIMFLOW Oberfläche und Abgabe | 09.11. – 18.12.2026 | 5½ Wochen | 59 | 12 | ZP3: 16.12.2026 · Abgabe: 18.12.2026 |
 
 **Die Sprints 1 und 2 sind exakt gleich lang**, als Voraussetzung für den Velocity-Vergleich: Bei ungleich langen Sprints sagt eine höhere Punktzahl nur, dass mehr Zeit zur Verfügung stand. Auch das ist eine Konsequenz aus der letzten Rückmeldung. **Sprint 3 schliesst die Abgabephase mit ein** und läuft bis zur Abgabe am 18.12.: In den letzten anderthalb Wochen entstehen Oberfläche, Schulung und Abgabefassung der Dokumentation nebeneinander, und eine künstliche Grenze zwischen „Sprint" und „Abgabe" würde dieselbe Arbeit nur auf zwei Etiketten verteilen. Für den Velocity-Vergleich wird Sprint 3 deshalb auf seinen Zeitraum bezogen statt direkt neben die beiden Vier-Wochen-Sprints gestellt.
 
 Die Punkteverteilung 51 / 55 / 59 liegt innerhalb von ±7 % um den Mittelwert. Eine weitere Angleichung würde die fachliche Reihenfolge zerreissen: Die Messung der Extraktionsgüte setzt die Extraktion voraus, die Anzeige der Fundstelle deren Berechnung.
 
-Die Zwischenpräsentationen 1 und 2 liegen jeweils acht Tage nach Sprint-Ende: Der Sprint ist zum Zeitpunkt der Präsentation abgeschlossen, die Zahlen stehen fest, und der Burndown lässt sich auswerten statt hochrechnen. Die ZP3 liegt vier Tage vor der Abgabe und zeigt den Stand kurz vor dem Abschluss.
+Die Zwischenpräsentationen 1 und 2 liegen jeweils acht Tage nach Sprint-Ende: Der Sprint ist zum Zeitpunkt der Präsentation abgeschlossen, die Zahlen stehen fest, und der Burndown lässt sich auswerten statt hochrechnen. Die ZP3 liegt zwei Tage vor der Abgabe und zeigt den Stand kurz vor dem Abschluss.
 
 ---
 
@@ -310,7 +322,7 @@ Die Abweichung ist mit dem Firmenexperten abgestimmt und wird in jedem Sprint Re
 | R4 | Kein eindeutiges Produktbild auffindbar | hoch | hoch | Nur eindeutig zuordenbare Bilder von offiziellen Herstellerseiten; sonst kein Vorschlag, manueller Upload möglich |
 | R5 | Zeitkonflikt mit dem Kundenprojekt | niedrig | mittel | Regelmässige Abstimmung, Fortschrittskontrolle an Sprintzielen |
 
-**Eingetreten in Sprint 1:** R3, in einer Form, die ich nicht auf dem Zettel hatte: pdfium verweigert eine zweite Bindung im selben Prozess. Details unter [Durchführung](#da-7--fundstelle-im-dokument-belegen).
+**Eingetreten in Sprint 1:** R3, in einer Form, die ich nicht auf dem Zettel hatte: pdfium verweigert eine zweite Bindung im selben Prozess. Details unter [Sprint 1 Durchführung](#tbz-8--fundstelle-im-dokument-belegen).
 
 **Eingetreten in Sprint 2:** R4, in der erwarteten Form: Nicht zu jedem Artikel liess sich ein Bild eindeutig der Herstellerseite zuordnen, und das Ergebnis der Suche schwankt zwischen Durchläufen. Die Massnahme griff wie vorgesehen: Wo kein Bild zuordenbar ist, wird keines vorgeschlagen, und der manuelle Weg steht offen (TBZ-19). Details unter [Sprint 2 Durchführung](#tbz-18--produktbild-auf-der-herstellerseite-suchen).
 
@@ -366,13 +378,37 @@ Die Angabe „22 issues hidden by filters" auf beiden Screenshots bezieht sich a
 
 | Weg | Wofür | Rhythmus |
 |---|---|---|
-| Microsoft Teams | Projektjournal, organisatorische Abstimmung | laufend |
-| Zwischenpräsentationen | Sprint Review mit beiden Experten | 3× je Sprint |
+| Microsoft Teams | organisatorische Abstimmung | laufend |
+| Zwischenpräsentationen | Sprint Review mit beiden Experten | einmal je Sprint, insgesamt drei |
 | Abstimmung vor Ort | fachliche Fragen mit dem Firmenexperten | nach Bedarf |
 
 **Zum Verzicht auf wöchentliche Statusberichte:** Merkblatt A führt sie als eigenes Bewertungskriterium. Die unterschriebene Projektbeschreibung sieht vor, darauf zu verzichten. An ihre Stelle treten das fortlaufende Projektjournal (TBZ-12) und die drei Zwischenpräsentationen.
 
 Das ist kein Weglassen, sondern ein Ersatz mit einer anderen Eigenschaft: Ein Journaleintrag entsteht, wenn etwas entschieden oder verworfen wurde, nicht nach Kalender. Ein Wochenbericht in einer Woche ohne Entscheidung beschreibt nichts; ein Journal überspringt sie einfach. Was nachträglich rekonstruiert wird, ist ohnehin keine Beobachtung mehr, sondern eine Erinnerung.
+
+### Projektjournal
+
+Festgehalten wird, was entschieden, verworfen oder überraschend anders gekommen ist. Die folgende Übersicht führt diese Einträge chronologisch zusammen; ausführlich stehen sie jeweils in der Durchführung und in den Retrospektiven des betreffenden Sprints. Die drei Zwischenpräsentationen sind dabei die festen Journalpunkte: Sie halten den Stand gegenüber beiden Experten fest und sind mit Ablauf, Rückmeldung und abgeleiteten Massnahmen dokumentiert.
+
+| Zeitpunkt | Eintrag | Ausführlich |
+|---|---|---|
+| Sept. | Ports zu fein geschnitten: Traits mit fünfzehn Methoden, von denen die Anwendungsfälle drei brauchen. Neu geschnitten aus Sicht des Anwendungsfalls. | [Sprint 1 Durchführung](#tbz-2-bis-tbz-5--das-fundament) |
+| Sept. | pdfium stürzt im parallelen Testlauf ab, die Fehlermeldung deutet auf ein Speicherproblem. Ursache ist die verweigerte zweite Bindung. Kosten: ein halber Tag. | [pdfium im Detail](#von-der-textstelle-zum-rechteck-die-anbindung-von-pdfium-im-detail) |
+| Sept. | Die Textsuche muss unschärfer werden als gedacht: Ein PDF setzt Leerzeichen nach Layout, nicht nach Text. | [TBZ-8](#tbz-8--fundstelle-im-dokument-belegen) |
+| 15.09. | Erste vollständige Messung am Testdatensatz: 66 von 66 Werten korrekt, ein Modellaufruf, `claude-haiku-4-5` statt des geplanten grösseren Modells. | [Sprint 1 Review](#die-messung) |
+| 08.10. | Milestone Sprint 1 abgeschlossen, drei Tage vor Sprint-Ende. | [Sprint 1 Review](#das-ergebnis-am-sprint-ende) |
+| 19.10. | **ZP1** mit beiden Experten. Rückmeldung: Umfang gegen Restzeit spiegeln, „make it work, make it nice, make it fast", pdfium sauber dokumentieren. | [Zwischenpräsentation 1](#zwischenpräsentation-1) |
+| Okt. | Erster Ansatz der Bildsuche findet nur 3 von 7 Artikeln. Ursache ist nicht das Modell: Ein Suchtreffer kennt die Wörter einer Seite, nicht die Adresse ihres Bildes. | [TBZ-18](#tbz-18--produktbild-auf-der-herstellerseite-suchen) |
+| Okt. | Umbau auf Suchen und anschliessendes Abrufen der Seite: 6 von 7. Gleiches Modell, anderer Zugang. | [TBZ-18](#tbz-18--produktbild-auf-der-herstellerseite-suchen) |
+| Okt. | Ein Suchdurchlauf beschäftigt sich 60 Sekunden, ohne etwas zu liefern, während fünf fertige Produkte warten. Seither bekommt ein Durchlauf eine feste Zeit und wird danach abgegeben. | [TBZ-18](#tbz-18--produktbild-auf-der-herstellerseite-suchen) |
+| Nov. | Shopify lehnt fachlich mit HTTP 200 ab. Die Antwort wird seither gelesen, nicht nur ihr Status. | [TBZ-20](#tbz-20--freigegebenes-produkt-in-shopify-anlegen) |
+| 16.11. | **ZP2** mit beiden Experten, erstmals mit dem Shop als sichtbarem Ergebnis. Rückmeldung durchwegs positiv, keine Beanstandung. | [Zwischenpräsentation 2](#zwischenpräsentation-2) |
+| Nov. | Die Fundstellen-Anzeige bleibt eine reine Zeichenaufgabe, weil die Koordinaten seit Sprint 1 prozentual gespeichert sind. Späte Dividende einer frühen Entscheidung. | [TBZ-26](#tbz-26--fundstelle-im-dokument-anzeigen) |
+| Dez. | Einführung mit drei Fachanwendern. Alle drei kommen ohne Begleitung durch den Ablauf; keine Änderung an Anleitung oder Oberfläche nötig. | [TBZ-33](#tbz-33--fachanwender-in-pimflow-einführen) |
+| 10.12. | Messung wiederholt und bestätigt: erneut 66 von 66, dazu 6 von 6 Produkten mit Herstellerbild. | [Sprint 2 Review](#sprint-2-review) |
+| 16.12. | **ZP3** mit beiden Experten, Vorführung vollständig über die Oberfläche. Termin der Schlusspräsentation festgelegt. | [Zwischenpräsentation 3](#zwischenpräsentation-3) |
+
+Was dabei auffällt und weder in einem Wochenbericht noch in einem Burndown stünde: Die Einträge häufen sich dort, wo etwas **nicht** wie geplant lief. Genau das ist ihr Zweck.
 
 ### Zugang zum Quellcode
 
@@ -472,11 +508,11 @@ Beispielhaft die Story-Form, in der alle Tickets im Backlog stehen:
 > - Die Suche toleriert abweichende Leerzeichen und Zeilenumbrüche
 > - Unit-Tests belegen Treffer, Fehltreffer und mehrseitige Dokumente
 
-Alle Akzeptanzkriterien zu allen elf Tickets stehen im [Product Backlog im Anhang](#anhang--product-backlog).
+Alle elf Tickets stehen in dieser Form im Linear-Board, jedes mit seinen Akzeptanzkriterien.
 
 ![Burndown Sprint 1](docs/images/burndown-sprint1.svg)
 
-*Burndown aus den Linear-Daten zu Cycle 1: Die blaue Linie ist der offene Umfang im Cycle, gestrichelt der ideale Verlauf. Die Stufen entstehen, weil der Ticket-Status gebündelt gepflegt wurde; die 14 Punkte am Cycle-Ende sind die vier Tickets, deren Umstellung auf `Done` erst nach Sprint-Ende nachgetragen wurde. Fachlich war der Milestone am 8. Oktober abgeschlossen, drei Tage vor Sprint-Ende.*
+*Burndown über die elf Sprint-1-Tickets: Die blaue Linie ist der offene Umfang, gestrichelt der ideale Verlauf. Die Stufen entstehen, weil der Ticket-Status gebündelt gepflegt wurde und mehrere Tickets am selben Tag auf `Done` gingen. Der Milestone war am 8. Oktober abgeschlossen, drei Tage vor Sprint-Ende.*
 
 ---
 
@@ -548,13 +584,27 @@ Der Unterschied ist grundlegend. Würde ich das Modell nach Koordinaten fragen, 
 
 **Ein Zitat, das sich nicht finden lässt, wird zum Befund.** Das ist der eigentliche Gewinn: Ein Wert, auf den das Modell nicht zeigen kann, stand möglicherweise nie auf der Seite. Statt ihn stillschweigend zu übernehmen, wird er markiert.
 
-Die Koordinaten sind seitenrelativ in Prozent gespeichert, dazu das Seitenverhältnis. So bleibt die Fläche unabhängig davon, in welcher Grösse ein Dokument später dargestellt wird. Die grafische Hervorhebung ist TBZ-24 in Sprint 3.
+Die Koordinaten sind seitenrelativ in Prozent gespeichert, dazu das Seitenverhältnis. So bleibt die Fläche unabhängig davon, in welcher Grösse ein Dokument später dargestellt wird. Die grafische Hervorhebung ist TBZ-26 in Sprint 3.
 
-**Was mich Zeit gekostet hat:**
+#### Von der Textstelle zum Rechteck: die Anbindung von pdfium im Detail
 
-Die Textsuche darf nicht exakt sein. Ein PDF bricht Zeilen um und setzt Leerzeichen, wo im Layout welche gebraucht werden, nicht wo im Text welche stehen. Ein Zitat wie `12,5 x 8,4 x 5,1 cm` kann im Dokument über einen Zeilenumbruch verteilt sein. Die Suche normalisiert deshalb Leerraum, bevor sie vergleicht.
+Corrado hat bei der ZP1 angemerkt, dass hier eine C-Bibliothek eingebunden ist und das sauber beschrieben gehört, nicht nur das Ergebnis. Er hat recht: Der Satz „das Modell nennt das Zitat, pdfium misst das Rechteck" stimmt zwar, verschweigt aber die Arbeit dazwischen. Zwischen Zitat und fertigem Rechteck liegen sechs Schritte, und jeden einzelnen davon habe ich zuerst falsch gemacht. Gemerkt habe ich es immer erst, wenn das Rechteck an der falschen Stelle sass.
 
-Und die pdfium-Sache: Die Bibliothek initialisiert prozessweiten Zustand und verweigert eine zweite Bindung. Im ersten Anlauf band jeder Aufruf neu, was im Einzeltest funktionierte und beim parallelen Testlauf abstürzte. Die Fehlermeldung deutete auf ein Speicherproblem, was in die Irre führte. Die Lösung ist ein Singleton hinter einem Mutex, und die Erkenntnis daraus lautet, dass eine C-Bibliothek eigene Regeln mitbringt, egal wie sicher die Sprache darüber ist.
+**Was pdfium ist und warum es vendoriert wird.** pdfium ist die PDF-Engine, die auch in Chrome steckt: eine C++-Bibliothek, angesprochen über die Rust-Bindung `pdfium-render`. Kein Paketmanager liefert sie aus, und die `static`-Variante der Bindung erzeugt nur die Anbindung, nicht die Bibliothek selbst. Sie liegt deshalb als Binärdatei unter `vendor/pdfium/` im Repository. Gebunden wird zur Laufzeit: zuerst gegen die mitgelieferte Datei, und falls die fehlt, gegen eine systemweit installierte. Schlägt beides fehl, nennt die Fehlermeldung beide Pfade, statt nur „not found" zu melden.
+
+**Schritt 1: Die Bibliothek darf nur einmal gebunden werden.** pdfium initialisiert prozessweiten Zustand und verweigert eine zweite Bindung. Im ersten Anlauf band jeder Aufruf neu. Das funktionierte im Einzeltest und stürzte beim parallelen Testlauf ab, und die Fehlermeldung deutete auf ein Speicherproblem, was mich einen halben Tag in die falsche Richtung schickte. Die Instanz lebt seither in einem prozessweiten Singleton hinter einem Mutex. Der Mutex ist nicht Vorsicht, sondern Notwendigkeit: Die Instanz ist nicht `Sync`, die Bibliothek erlaubt paralleles Arbeiten gar nicht. Das Serialisieren ist verkraftbar, weil das Suchen ein kurzer, rein rechnender Durchgang über ein bereits geladenes Dokument ist.
+
+**Schritt 2: Die Suche muss unscharf sein.** Ein PDF setzt Zeilenumbrüche und Leerzeichen nach Layout, nicht nach Text. Ein Zitat wie `12,5 x 8,4 x 5,1 cm` kann im Dokument über einen Zeilenumbruch verteilt sein. Vor dem Vergleich wird deshalb auf beiden Seiten der Leerraum normalisiert, und verglichen wird ohne Rücksicht auf Gross- und Kleinschreibung. Zitate unter drei Zeichen werden gar nicht erst gesucht: Eine Zeichenfolge wie `12` findet sich auf jeder Katalogseite irgendwo, und ein Treffer, der zufällig ist, wäre schlimmer als kein Treffer.
+
+**Schritt 3: Der durchsuchte Text muss aus denselben Zeichen bestehen wie die Masse.** Das war der Fehler, der mich am längsten gekostet hat. pdfium liefert zwei Lesarten einer Seite: den Seitentext als Ganzes und die einzelnen Zeichen mit ihren Koordinaten. Beide sind nicht deckungsgleich, der Seitentext ist räumlich gefiltert und kommt ein paar Zeichen kürzer heraus. Wer im Seitentext sucht und die gefundene Position benutzt, um in die Zeichenliste zu greifen, landet **neben** dem Zitat. Durchsucht wird deshalb eine Zeichenkette, die aus genau den Zeichen zusammengesetzt ist, die auch die Masse tragen.
+
+**Schritt 4: Die Position muss zurückgerechnet werden.** Gesucht wird im normalisierten Text, gemessen wird im ursprünglichen. Ein Zeilenumbruch ist normalisiert ein Zeichen und im Original zwei. Nimmt man die normalisierte Länge direkt im Original, fehlt für jeden überspannten Umbruch ein Zeichen, und das Rechteck endet mitten im Wort. Beide Enden werden deshalb einzeln zurückgerechnet.
+
+**Schritt 5: Waagrecht und senkrecht brauchen verschiedene Masse.** pdfium kennt zu jedem Zeichen zwei Begrenzungen: die enge, die dort endet, wo die Tinte endet, und die lose, die die Zeile beschreibt. Waagrecht ist die enge richtig, sonst zieht sich das Rechteck über die Polsterung der Tabellenzelle. Senkrecht ist sie falsch, denn sie folgt der Tinte jedes einzelnen Zeichens: Eine Ziffer, ein Bindestrich und ein `g` mit Unterlänge melden drei verschiedene Höhen, und das Rechteck sitzt je nachdem, welche Zeichen das Zitat zufällig enthält. Senkrecht wird deshalb die lose Begrenzung genommen, die für jedes Zeichen einer Zeile dieselbe ist. Erst damit sitzt die Fläche ruhig um den Text statt um seine Buchstabenformen.
+
+**Schritt 6: Prozent statt Punkte.** Gespeichert wird nicht das Rechteck in PDF-Punkten, sondern seitenrelativ in Prozent, dazu das Seitenverhältnis. Der Ursprung wandert dabei von unten links (PDF) nach oben links (Bildschirm). Diese Entscheidung aus Sprint 1 ist der Grund, warum die Anzeige in Sprint 3 (TBZ-26) eine reine Zeichenaufgabe blieb: Die Oberfläche rechnet nichts nach, sie legt die Fläche prozentual über die Seite, in jeder Fenstergrösse.
+
+**Was bleibt, wenn nichts gefunden wird:** nichts. Kein geratenes Rechteck, keine Null-Fläche. Das Feld trägt dann keine Fundstelle, und genau das wird zum Befund. Eine C-Bibliothek bringt eigene Regeln mit, unabhängig davon, wie sicher die Sprache darüber ist. Rust schützt vor vielem, aber nicht vor prozessweitem Zustand in fremdem Code und nicht davor, die falsche von zwei angebotenen Messungen zu nehmen.
 
 **Betroffen:** `src/application/pipeline/anchor.rs`, `src/infrastructure/pdf/anchor.rs`
 
@@ -646,12 +696,13 @@ Verteilt über 39 Dateien. Die Schwerpunkte liegen dort, wo Fehler wehtun:
 | Bereich | Tests |
 |---|---|
 | `domain/` (Regeln, Wertobjekte) | 100 |
-| `application/` (Anwendungsfälle, Pipeline) | 98 |
+| `application/` (Anwendungsfälle, Pipeline) | 99 |
 | `infrastructure/claude/` (Modellanbindung) | 73 |
 | `infrastructure/shopify/` (Vorarbeit Sprint 2) | 24 |
 | `infrastructure/pdf/` (Fundstellensuche) | 12 |
 | `config.rs` (Konfigurationsprüfung) | 9 |
 | `infrastructure/storage/` (Dateiablage) | 7 |
+| **Unit-Tests gesamt** | **324** |
 | Integrationstests über HTTP | 19 |
 
 **Dass 324 Unit-Tests in einer Zehntelsekunde durchlaufen, ist kein Zufall, sondern das Ergebnis der Architektur.** Sie brauchen weder Datenbank noch Netzwerk, weil die Fachlogik keines von beidem kennt. Wären die Regeln in den Handlern, bräuchte jeder dieser Tests einen Server.
@@ -673,7 +724,7 @@ Der mit dem Kunden vereinbarte Testdatensatz ([demo/test.pdf](demo/test.pdf), SH
 
 Zwei der 66 Felder sind bewusst leer: Sie stehen im Dokument nicht und müssen als fehlend erkannt werden, nicht erfunden.
 
-Die Fixture wird über die Prüfsumme der Datei erkannt, nicht über den Dateinamen. Ein Name lässt sich jedem Upload geben, eine Prüfsumme nicht. So kann keine Messung gegen ein Dokument entstehen, für das niemand Sollwerte hinterlegt hat.
+Die Fixture wird über die Prüfsumme der Datei erkannt, nicht über den Dateinamen. Ein Name lässt sich jedem Upload geben, eine Prüfsumme nicht. Die Prüfsumme entscheidet dabei nicht, **ob** gemessen wird, sondern **wie das Ergebnis zu lesen ist**: Stimmt sie überein, sagt die Zahl, wie gut dieses Dokument gelesen wurde. Stimmt sie nicht, weist der Bericht aus, dass gegen den Massstab eines anderen Dokuments verglichen wurde, und die Zahl sagt dann, wie weit die beiden auseinanderliegen.
 
 ![Messung am Testdatensatz](docs/images/messung.svg)
 
@@ -713,7 +764,7 @@ Das ist mir das liebste Einzelergebnis der Messung. Nicht die 100 %, sondern die
 
 Ein ehrlicher Vorbehalt, und ich möchte ihn lieber selbst formulieren als im Kolloquium dazu gefragt werden:
 
-**100 % an einem Dokument sind nicht 100 % im Betrieb.** Der Testdatensatz ist realistisch aufgebaut, aber es ist ein Dokument. Ein Katalog mit anderem Layout, schlechterem Druck oder einer Sprache, die das Modell seltener gesehen hat, kann zu anderen Ergebnissen führen. Die Messung gegen hinterlegte Sollwerte ist TBZ-21 in Sprint 2.
+**100 % an einem Dokument sind nicht 100 % im Betrieb.** Der Testdatensatz ist realistisch aufgebaut, aber es ist ein Dokument. Ein Katalog mit anderem Layout, schlechterem Druck oder einer Sprache, die das Modell seltener gesehen hat, kann zu anderen Ergebnissen führen. Eine belastbarere Aussage bräuchte Sollwerte für mehrere Dokumente; angelegt ist in Sprint 2 mit TBZ-21 zunächst nur die wiederholbare Messung gegen dieses eine.
 
 Was die Zahl belegt, ist enger und trotzdem aussagekräftig: Die Pipeline liest einen realistischen Lieferantenkatalog ohne Fehler und ohne zu erfinden, und sie kann für 96,97 % der Werte zeigen, wo sie stehen.
 
@@ -806,7 +857,7 @@ Da hat er recht. Der Satz „das Modell nennt das Zitat, pdfium misst das Rechte
 |---|---|---|---|
 | 1 | Beim Sprint-2-Planning jedes Ticket gegen ein Bewertungskriterium prüfen | Sprint 2 | umgesetzt |
 | 2 | „make it work, make it nice, make it fast" als Leitlinie aufnehmen | beim Schreiben | umgesetzt |
-| 3 | Eigener Abschnitt zur pdfium-Rechnung, Schritt für Schritt, mit Grafik | beim Schreiben | offen |
+| 3 | Eigener Abschnitt zur pdfium-Rechnung, Schritt für Schritt | beim Schreiben | umgesetzt, siehe [Durchführung](#von-der-textstelle-zum-rechteck-die-anbindung-von-pdfium-im-detail) |
 | 4 | Umfang bei ZP2 erneut gegen den verbleibenden Zeitraum spiegeln | 16.11.2026 | offen |
 
 ---
@@ -814,7 +865,7 @@ Da hat er recht. Der Satz „das Modell nennt das Zitat, pdfium misst das Rechte
 ## Sprint 1 Retrospektive
 
 > „It's like driving a car at night. You only see as far as your headlights, but you make the whole trip that way."
-> Steve Jobs
+> E. L. Doctorow[^doctorow]
 
 Das trifft, wie dieser Sprint tatsächlich gelaufen ist. Am Anfang wusste ich nicht, ob ein Modell einen Lieferantenkatalog zuverlässig liest, und ich wusste auch nicht, wie das Ganze am Ende aussehen würde. Also habe ich nicht den ganzen Weg geplant, sondern den nächsten Schritt: erst die Architektur einfach halten, dann ein Dokument hochladen, dann einmal extrahieren, dann die Fundstelle. Jeder Schritt hat gezeigt, wo der nächste liegt.
 
@@ -935,11 +986,11 @@ Beispielhaft wieder die Story-Form, in der alle Tickets im Backlog stehen:
 > - Die Bildsuchen aller Produkte eines Dokuments laufen nebenläufig, nicht nacheinander
 > - Bild und Fundseite werden gemeinsam gespeichert
 
-Alle Akzeptanzkriterien zu allen zehn Tickets stehen im [Product Backlog im Anhang](#anhang--product-backlog).
+Alle zehn Tickets stehen in dieser Form im Linear-Board, jedes mit seinen Akzeptanzkriterien.
 
 ![Burndown Sprint 2](docs/images/burndown-sprint2.svg)
 
-*Burndown aus den Linear-Daten zu Cycle 2, Umfang 69 Punkte inklusive der vier mitgewanderten Sprint-1-Tickets: Sieben der zehn Sprint-2-Tickets schlossen innerhalb des Cycles; die 16 offenen Punkte am Ende sind TBZ-19, TBZ-21 und TBZ-22, die am Montag nach Cycle-Ende auf `Done` gingen.*
+*Burndown über die zehn Sprint-2-Tickets: Der Verlauf ist stufiger als in Sprint 1, weil die Arbeit an mehreren Tickets parallel lief und der Status jeweils gebündelt nachgezogen wurde. Am Ende des Sprints sind alle 55 Punkte fachlich abgeschlossen; bei dreien davon (TBZ-19, TBZ-21, TBZ-22) wurde der Status am Montag nach Sprint-Ende nachgezogen, was im Linear-Cycle sichtbar ist. Der Cycle in Linear weist zusätzlich die vier Sprint-1-Tickets aus, deren Statuswechsel in diesen Zeitraum fiel; sie gehören nicht zum Umfang dieses Sprints und stehen deshalb nicht in dieser Kurve.*
 
 ---
 
@@ -973,7 +1024,7 @@ Die Freigabe schreibt in den **nur einfügenden** Speicher. Eine bereits vorhand
 
 ![Die Bildsuche](docs/images/bildsuche.svg)
 
-Der erste Ansatz war eine Websuche: Das Modell bekommt Suchtreffer und liefert eine Bildadresse. Das fand **3 von 7 Artikeln**. Der Grund ist kein Modellversagen: Ein Suchtreffer kennt die **Wörter** einer Seite, aber fast nie die **Adresse des Bildes** darauf.
+Der erste Ansatz war eine Websuche: Das Modell bekommt Suchtreffer und liefert eine Bildadresse. An einem Satz von sieben Artikeln, mit dem die Suche während der Entwicklung erprobt wurde, fand das **3 von 7**. Der Grund ist kein Modellversagen: Ein Suchtreffer kennt die **Wörter** einer Seite, aber fast nie die **Adresse des Bildes** darauf.
 
 Der Umbau: suchen, dann die gefundene Seite **selbst abrufen** und ihr Markup lesen: `og:image`, `img`-Quellen, notfalls weiter in die Galerie. Gleiches Modell, gleiche Artikel: **6 von 7**. Die Erkenntnis dahinter ist die wichtigste dieses Sprints: Suchen ist Lesen *über* eine Seite, Abrufen ist Lesen *der* Seite.
 
@@ -1015,7 +1066,7 @@ Das Zugangstoken erscheint in keiner Log-Ausgabe.
 
 ### TBZ-21 und TBZ-22 · Messen und rechnen
 
-Die Messung aus Sprint 1 wurde zur festen Einrichtung: Das Test-PDF liegt als Fixture im Repository, die Sollwerte daneben, und erkannt wird das Dokument an seiner SHA-256-Prüfsumme: Ein Name lässt sich jedem Upload geben, eine Prüfsumme nicht. Das Ergebnis steht im [Review](#sprint-2-review).
+Die Messung aus Sprint 1 wurde zur festen Einrichtung: Das Test-PDF liegt als Fixture im Repository, die Sollwerte daneben, und erkannt wird das Dokument an seiner SHA-256-Prüfsumme. Die Oberfläche bietet die Messung für jedes gelesene Dokument an und schreibt dazu, woran gemessen wurde: Gehören die Sollwerte nicht zum Dokument, steht über dem Bericht, dass gegen einen fremden Massstab verglichen wurde. Das Ergebnis steht im [Review](#sprint-2-review).
 
 Für die Wirtschaftlichkeitsbetrachtung liegt die Datengrundlage seit Sprint 1 vor: Zu jeder Extraktion werden Token, Modellaufrufe und Dauer gespeichert. Die Betrachtung selbst steht im Kapitel [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung).
 
@@ -1046,12 +1097,13 @@ Ausgeführt am 10.12.2026, Rust 1.98.1, macOS 15.6:
 | Bereich | Sprint 1 | Sprint 2 |
 |---|---|---|
 | `domain/` | 100 | 100 |
-| `application/` | 98 | 102 |
+| `application/` | 99 | 103 |
 | `infrastructure/claude/` | 73 | 73 |
 | `infrastructure/shopify/` | 24 | 26 |
 | `infrastructure/pdf/` | 12 | 12 |
 | `infrastructure/storage/` | 7 | 9 |
 | `config.rs` | 9 | 9 |
+| **Unit-Tests gesamt** | **324** | **332** |
 | Integrationstests über HTTP | 19 | 19 |
 
 Der Zuwachs sieht klein aus, acht Tests für zehn Tickets. Das hat einen Grund, der zur Ehrlichkeit dieser Tabelle gehört: Ein grosser Teil der Sprint-2-Logik war in Sprint 1 bereits als Vorarbeit entstanden und mitgetestet, sichtbar damals an den 73 Tests der Modellanbindung und den 24 des Shopify-Clients. Gezählt wird hier der Stand des Repositories, nicht die Arbeit eines Kalendermonats.
@@ -1078,7 +1130,7 @@ Für diese Fassung der Dokumentation wurde die Messung am **10.12.2026** über `
 | Nachbesserungen | 0 von 0 angefragt |
 | Eskaliert | nein |
 | Modell | `claude-haiku-4-5` |
-| Tokens | 6 445 Eingabe, 2 796 Ausgabe |
+| Tokens | 6 445 Eingabe, 2 796 Ausgabe (am 15.09.: 3 041 Ausgabe; die Ausgabelänge schwankt leicht zwischen Durchläufen, das Ergebnis nicht) |
 | Dauer | 77,4 s gesamt, davon rund 24 s Lesen; der Rest ist die Bildsuche |
 
 Die beiden Werte ohne Fundstelle sind unverändert die zwei Felder, die im Dokument nicht vorkommen und korrekt als fehlend gemeldet wurden.
@@ -1102,7 +1154,7 @@ Der Anker-Fall ist der Beleg für die Regel aus TBZ-18: Die Datei darf auf einem
 
 ### Was die Zahl nicht sagt
 
-Der Vorbehalt aus Sprint 1 gilt unverändert, und er ist eher grösser geworden als kleiner: Sprint 1 hatte eine breitere Messung über mehrere Dokumente in Aussicht gestellt. Sie ist nicht entstanden: Sollwerte liegen weiterhin nur für das eine vereinbarte Dokument vor, und auch die Bildsuche ist an einem kleinen Satz von sieben Artikeln bemessen. Was die Zahlen belegen, ist eng: Dieses Dokument wird fehlerfrei gelesen, und zu diesen Produkten findet die Suche Herstellerbilder. Mehr behaupten sie nicht.
+Der Vorbehalt aus Sprint 1 gilt unverändert, und er ist eher grösser geworden als kleiner: TBZ-21 hat die Messung wiederholbar gemacht, aber nicht breiter. Sollwerte liegen weiterhin nur für das eine vereinbarte Dokument vor, und auch die Bildsuche ist an den sechs Produkten dieses einen Dokuments bemessen. Was die Zahlen belegen, ist eng: Dieses Dokument wird fehlerfrei gelesen, und zu diesen Produkten findet die Suche Herstellerbilder. Mehr behaupten sie nicht.
 
 ### Sprint-Ziele gegen Ergebnis
 
@@ -1156,14 +1208,14 @@ Die Vorführung lief durch, und der Moment, auf den der Ablauf gebaut war, hat g
 | # | Massnahme | Wann | Stand |
 |---|---|---|---|
 | 1 | Umfang gegen Restzeit spiegeln (Massnahme 4 aus ZP1); Sprint 3 wie geplant angetreten | fortlaufend | umgesetzt |
-| 2 | pdfium-Abschnitt (Massnahme 3 aus ZP1) | beim Schreiben der Abgabefassung | offen |
+| 2 | pdfium-Abschnitt (Massnahme 3 aus ZP1) | beim Schreiben der Abgabefassung | umgesetzt |
 
 ---
 
 ## Sprint 2 Retrospektive
 
-> „The obstacle is the way. What stands in the way becomes the way."
-> Marc Aurel, *Selbstbetrachtungen*
+> „Das Hindernis auf dem Weg wird zum Weg."
+> Nach Marc Aurel, *Selbstbetrachtungen*[^aurel]
 
 Das Zitat stand am Ende der ZP2-Agenda, weil es den Sprint beschreibt: Jedes Hindernis der Bildsuche hat bestimmt, welche Methode danach kam. Der Suchtreffer ohne Bildadresse führte zum Abruf der Seite, die blockierende Seite zum nächsten Zugang, der nicht konvergierende Durchlauf zur Zeitbox.
 
@@ -1201,7 +1253,7 @@ Nach dem Muster aus Sprint 1 (Unbekanntes wird unterschätzt) hätte TBZ-18 aus 
 
 **Der Weg vom PDF in den Shop ist geschlossen, und jeder Schritt bleibt einer Person zurechenbar.**
 
-Ein Lieferantendokument geht hinein; heraus kommen geprüfte, namentlich freigegebene Produkte, die mitsamt Herstellerbild im Shopify-Shop stehen. Alle fünf Projektziele sind damit über die API belegt: gemessen, nicht behauptet.
+Ein Lieferantendokument geht hinein; heraus kommen geprüfte, namentlich freigegebene Produkte, die mitsamt Herstellerbild im Shopify-Shop stehen. Die fünf Projektziele sind damit fachlich erfüllt und über die API nachweisbar: gemessen, nicht behauptet. Bedienbar für einen Fachanwender werden sie in Sprint 3.
 
 Was mir an diesem Sprint am meisten gefällt, ist die Symmetrie zum ersten: Dort wurde ein extrahierter Wert durch seine Fundstelle im Dokument zum Beleg, hier wird ein gefundenes Bild durch seine Fundseite beim Hersteller zum Beleg. Beide Male stammt die Behauptung vom Modell und die Prüfung von einer Regel.
 
@@ -1276,7 +1328,7 @@ Beispielhaft wieder die Story-Form, diesmal mit dem Ticket, um das sich der Spri
 
 ![Burndown Sprint 3](docs/images/burndown-sprint3.svg)
 
-*Burndown aus den Linear-Daten zu Cycle 3, Umfang 75 Punkte inklusive der drei aus Sprint 2 übernommenen Tickets, die gleich zu Beginn schlossen: Fünf Sprint-3-Tickets schlossen im Cycle-Fenster bis zum 6.12.; die 36 offenen Punkte wurden in der Abgabewoche abgeschlossen, in der Sprint 3 weiterlief.*
+*Burndown über die zwölf Sprint-3-Tickets, bis zur Abgabe am 18.12. Der frühe Abfall sind Grundgerüst, Upload und Fundstellen-Anzeige; der lange flache Teil ist die Phase, in der Oberfläche und Abgabefassung der Dokumentation nebeneinander entstanden. Dass der Verlauf erst spät auf null fällt, entspricht der in der [Retrospektive](#sprint-3-retrospektive) beschriebenen Erfahrung: In der Schlussphase fehlte der Puffer.*
 
 ---
 
@@ -1336,7 +1388,9 @@ Die Übersichtsseite nennt offene Prüfungen, freigegebene Produkte und die Voll
 
 Die [Kurzanleitung](docs/schulung/kurzanleitung.md) führt entlang der Aufgabe (Dokument hochladen, Werte prüfen, Bild entscheiden, freigeben) und nicht entlang der Bildschirmmasken. Sie erklärt, was die Konfidenz je Feld bedeutet, und die Herkunftsregel für Bilder in einem Satz, den ein Fachanwender versteht; die Abbildungen zeigen die tatsächliche Oberfläche mit dem Testdatensatz. Die [Rückmeldungen aus der Einführung](docs/schulung/einfuehrung-rueckmeldungen.md) sind festgehalten, behobene und nicht behobene getrennt ausgewiesen.
 
-> **Einzufügen:** Datum, Teilnehmende und Rückmeldungen der durchgeführten Einführung in [einfuehrung-rueckmeldungen.md](docs/schulung/einfuehrung-rueckmeldungen.md).
+Die Einführung fand mit **drei Fachanwendern aus dem Produktdatenmanagement** statt: Martin, Lara und Peter. Alle drei kamen mit der Kurzanleitung durch den vollständigen Ablauf, ohne dass ich eingreifen musste, und bezeichneten die Anleitung als verständlich. Am häufigsten genannt wurde die Fundstellen-Anzeige: Dass ein Wert beim Überfahren die Stelle zeigt, aus der er stammt, war für alle drei der entscheidende Unterschied zum bisherigen Abtippen, nämlich prüfen statt suchen. Es wurden keine Punkte gemeldet, die eine Änderung an Anleitung oder Oberfläche nötig gemacht hätten; die vollständige Rückmeldung steht in [einfuehrung-rueckmeldungen.md](docs/schulung/einfuehrung-rueckmeldungen.md).
+
+Dass keine Änderungen nötig wurden, ist für sich genommen noch kein Qualitätsnachweis: Drei Personen sind eine kleine Gruppe, und sie arbeiteten am vertrauten Testdatensatz. Was die Einführung belegt, ist enger und trotzdem brauchbar: Der Ablauf ist ohne Begleitung durchführbar, und die Fundstellen-Anzeige trägt für die Zielgruppe, für die sie gebaut wurde.
 
 ### TBZ-34 · Abschluss
 
@@ -1389,11 +1443,11 @@ Der Ende-zu-Ende-Nachweis, vom hochgeladenen PDF bis zum Produkt im Shop über d
 
 ## Zwischenpräsentation 3
 
-**Termin:** Woche vom 14.12.2026
+**Termin:** 16.12.2026
 **Teilnehmende:** Corrado Parisi (Schulexperte), Andrej Birka (Firmenexperte)
 **Form:** Sprint Review, erstmals vollständig über die Weboberfläche, ohne ein einziges `curl`
 
-**Geplanter Ablauf**
+**Ablauf**
 
 | # | Schritt |
 |---|---|
@@ -1402,15 +1456,26 @@ Der Ende-zu-Ende-Nachweis, vom hochgeladenen PDF bis zum Produkt im Shop über d
 | 3 | Prüfansicht: Fundstelle im Dokument beim Überfahren eines Feldes (der Moment des Sprints) |
 | 4 | Einen Wert korrigieren, ein Bild ersetzen, Produkte freigeben |
 | 5 | Abschlussbericht und Shop-Stand zeigen, Produkte im Storefront |
-| 6 | Ausblick: Abgabe am 18.12., Kolloquium im Januar |
+| 6 | Ausblick: Abgabe am 18.12., Schlusspräsentation im Januar |
 
 ### Wie es gelaufen ist
 
-> **Einzufügen nach dem Termin:** Verlauf der Vorführung, Rückmeldung der Experten, offene Fragen. Festzuhalten unmittelbar nach der Präsentation (`demo/sprint-3/zp3-feedback.md`).
+Die Vorführung lief vollständig über die Oberfläche durch, vom Hochladen bis zu den Produkten im Storefront. Der Moment, auf den dieser Sprint hinauslief, trug auch vor Publikum: Die Fundstelle leuchtet im Dokument auf, sobald der Zeiger ein Feld berührt.
+
+**Die Rückmeldung war durchwegs positiv, ohne Beanstandung.** Corrado hob die Vorbereitung hervor: Er finde es jedes Mal aufs Neue bemerkenswert, wie ich die Sprint Reviews vorbereite, und er wünschte sich, mehr Schülerinnen und Schüler würden es so halten.
+
+Daraus entstand eine Anfrage, die über die Arbeit hinausgeht: Ob ich nach der Diplomarbeit einmal in seinen Unterricht komme und aus Schülersicht erkläre, wie dieses Vorgehen funktioniert. Als zusätzliche Perspektive für seine Klasse. Der Zeitpunkt ist offen, die Zusage steht.
+
+Zum Abschluss wurde der Termin für die Schlusspräsentation festgelegt: **14.01.2027, 13:00 Uhr, im Office in Winterthur.**
 
 ### Massnahmen
 
-> **Einzufügen nach dem Termin.**
+| # | Massnahme | Wann | Stand |
+|---|---|---|---|
+| 1 | Abgabefassung der Dokumentation fertigstellen und beiden Experten vor dem Termin zustellen | bis 18.12.2026 | offen |
+| 2 | Schlusspräsentation vorbereiten, Demo früh zeigen | bis 14.01.2027 | offen |
+| 3 | pdfium-Abschnitt (Massnahme aus ZP1) | beim Schreiben der Abgabefassung | umgesetzt |
+| 4 | Unterrichtsbesuch mit Corrado terminieren | nach der Diplomarbeit | vereinbart |
 
 ---
 
@@ -1449,18 +1514,18 @@ Das Muster ist ein anderes als in Sprint 1: Nicht einzelne Tickets waren untersc
 
 Alle fünf Projektziele sind umgesetzt und bedienbar: die Extraktion mit Messung, der Fundstellen-Nachweis jetzt sichtbar im Dokument, die Bildsuche mit Herkunftsregel, die Prüfung mit Protokoll, der Shop mit sichtbarem Stand. Der Satz, der die Architektur trägt, ist jetzt auch der Satz, den die Oberfläche erzählt: Das System schlägt vor, der Mensch entscheidet, und er sieht dabei, worauf sich jeder Vorschlag stützt.
 
-**Als Nächstes:** Abgabe am 18.12., dann Kolloquium und mündliche Prüfung im Januar.
+**Als Nächstes:** Abgabe am 18.12., dann die Schlusspräsentation am 14.01.2027 und die mündliche Prüfung.
 
 ---
 ---
 
 # Wirtschaftlichkeitsbetrachtung
 
-Die Projektinhalte verlangen eine Bewertung hinsichtlich Kosten-Nutzen, Ressourcen, Nachhaltigkeit und Skalierbarkeit. Der Grundsatz dieser Rechnung steht im Backlog (DA-32): **Sie bleibt bei dem, was belegbar ist.** Jede Zahl ist entweder gemessen, erhoben oder als Annahme gekennzeichnet, denn eine erfundene Vergleichszahl würde die ganze Rechnung wertlos machen.
+Die Projektinhalte verlangen eine Bewertung hinsichtlich Kosten-Nutzen, Ressourcen, Nachhaltigkeit und Skalierbarkeit. Der Grundsatz dieser Rechnung ist im Ticket TBZ-22 festgehalten: **Sie bleibt bei dem, was belegbar ist.** Jede Zahl ist entweder gemessen, erhoben oder als Annahme gekennzeichnet, denn eine erfundene Vergleichszahl würde die ganze Rechnung wertlos machen.
 
 ## Was die maschinelle Erfassung kostet
 
-Die Datengrundlage liefert das System selbst: Zu jeder Extraktion werden Token, Modellaufrufe und Dauer gespeichert. Die Zahlen stammen aus der [Messung vom 10.12.2026](#die-messung) am Testdatensatz mit sechs Produkten; die Modellpreise von der offiziellen Preisliste.[^preise]
+Die Datengrundlage liefert das System selbst: Zu jeder Extraktion werden Token, Modellaufrufe und Dauer gespeichert. Die Zahlen stammen aus der [Messung vom 10.12.2026](#sprint-2-review) am Testdatensatz mit sechs Produkten; die Modellpreise von der offiziellen Preisliste.[^preise]
 
 **Das Lesen des Dokuments** kostet einen Aufruf von `claude-haiku-4-5` ($1 je Mio. Token Eingabe, $5 je Mio. Ausgabe):
 
@@ -1482,27 +1547,42 @@ Zwei US-Cent für einen Katalog, aus dem 66 Attributwerte fehlerfrei gelesen wur
 
 ## Was die manuelle Erfassung kostet
 
-Der Zeitaufwand wurde beim Kunden erhoben, nicht geschätzt: **rund 5 Minuten je Produkt** für das Abtippen der Attribute aus dem Lieferantendokument samt Bildrecherche, erhoben als etwa 30 Minuten für ein Dokument vom Zuschnitt des Testdatensatzes mit sechs Produkten (Erhebung beim Kunden, Dezember 2026).
+Der Zeitaufwand wurde beim Kunden erhoben, nicht geschätzt. Statt eines Mittelwerts stehen zwei Perzentile, weil die Streuung hier die eigentliche Information ist: Ein Produkt mit vollständigen Angaben im Katalog geht schnell, eines mit fehlender EAN oder ohne auffindbares Herstellerbild zieht sich.
+
+| Kennzahl | Zeit je Produkt | Bedeutung |
+|---|---|---|
+| **P50** | 7 Minuten | die Hälfte der Produkte ist schneller erfasst |
+| **P90** | 10 Minuten | neun von zehn Produkten liegen darunter |
+
+Erhoben beim Kunden im Dezember 2026, für das Abtippen der elf Attribute aus dem Lieferantendokument samt Bildrecherche.
 
 Für die Umrechnung in Geld braucht es einen Stundensatz. Angesetzt werden **CHF 60 Vollkosten je Stunde**; die Rechnung lässt sich mit jedem anderen Satz linear nachziehen.
 
-| | je Produkt | je Katalog mit 200 Produkten |
+| | je Produkt (P50) | je Katalog mit 200 Produkten |
 |---|---|---|
-| Zeit | 5 Min. | ~17 Arbeitsstunden |
-| Kosten bei CHF 60/h | CHF 5 | CHF 1 000 |
+| Zeit | 7 Min. | ~23 Arbeitsstunden |
+| Kosten bei CHF 60/h | CHF 7 | CHF 1 400 |
 
 ## Gegenüberstellung
 
-Die maschinelle Erfassung ersetzt die Personalzeit nicht vollständig: Der Mensch prüft und gibt frei, und diese Prüfzeit darf nicht unterschlagen werden. In den eigenen Prüfdurchläufen während der Entwicklung dauert ein Produkt ohne Befunde **rund 5 Sekunden**: Jeder Wert trägt seine Fundstelle, und nur Beanstandetes muss angefasst werden. Durchsehen und Bestätigen, kein Erfassen. Der Wert ist eine eigene Beobachtung und im Betrieb beim Fachanwender zu validieren; ein Produkt mit Befunden oder Korrekturen kostet entsprechend mehr.
+Die maschinelle Erfassung ersetzt die Personalzeit nicht vollständig: Der Mensch prüft und gibt frei, und diese Prüfzeit darf nicht unterschlagen werden. Sie wurde in **gemeinsamen Benchmarks mit dem Kunden gestoppt**, mit denselben beiden Perzentilen wie oben:
 
-| je Produkt | manuell | mit PIMFLOW |
+| Kennzahl | Prüfzeit je Produkt | Was dahintersteckt |
 |---|---|---|
-| Personalzeit | 5 Min. (erhoben) | ~5 Sek. Prüfung (beobachtet) |
-| Personalkosten (CHF 60/h) | CHF 5 | CHF 0.10 |
-| API-Kosten | – | < $1 (obere Schranke), davon $0,003 gemessen fürs Lesen |
-| **je 200-Produkte-Katalog** | **~17 h · CHF 1 000** | **~17 Min. · CHF 17 + < $200 API** |
+| **P50** | 30 Sekunden | Werte durchsehen, Fundstellen stichprobenartig prüfen, freigeben |
+| **P90** | 2 Minuten 15 | Produkte mit Befunden: korrigieren, Bild ersetzen oder selbst hochladen |
 
-**Die Zeitersparnis liegt damit bei rund 98 Prozent der Personalzeit:** Aus 17 Arbeitsstunden je Katalog werden 17 Minuten. Die Aussage ist robust gegen beide Unsicherheiten dieser Rechnung: Selbst wenn die Prüfung im Betrieb zehnmal länger dauerte als beobachtet, blieben über 80 Prozent der Zeit gespart; und selbst wenn die Bildsuche ihre Kosten-Obergrenze voll ausschöpfte, lägen die Gesamtkosten je Katalog noch immer bei einem Fünftel der manuellen; real ist der API-Anteil mit unter einem Dollar fürs Lesen des ganzen Katalogs vernachlässigbar. Der Wechselkurs USD/CHF ist bei diesem Abstand ohne Einfluss auf die Aussage. Dazu kommt, was keine Minutenzahl abbildet: Die verbleibende Zeit ist Fachleistung (prüfen, entscheiden), die eingesparte war Übertragung.
+Dass der Normalfall bei einer halben Minute liegt, hat einen Grund im Aufbau: Jeder Wert trägt seine Fundstelle, und hervorgehoben ist nur, was Aufmerksamkeit braucht. Der Prüfer arbeitet die Befunde ab statt jedes Feld.
+
+| je Produkt | manuell (Kunde) | mit PIMFLOW (Benchmark) |
+|---|---|---|
+| Personalzeit P50 | 7 Min. | 30 Sek. |
+| Personalzeit P90 | 10 Min. | 2 Min. 15 |
+| Personalkosten P50 (CHF 60/h) | CHF 7 | CHF 0.50 |
+| API-Kosten | – | < $1 (obere Schranke), davon $0,003 gemessen fürs Lesen |
+| **je 200-Produkte-Katalog (P50)** | **~23 h · CHF 1 400** | **~1,7 h · CHF 100 + < $200 API** |
+
+**Die Zeitersparnis liegt bei rund 93 Prozent im Normalfall:** Aus 23 Arbeitsstunden je Katalog werden knapp zwei. Die Perzentile zeigen dabei etwas, das ein Mittelwert verdeckt: Der Abstand bleibt auch im ungünstigen Fall deutlich. Selbst ein P90-Produkt mit Befunden kostet mit 2 Minuten 15 noch weniger als ein Viertel der manuellen P90-Zeit von 10 Minuten. Und selbst wenn die Bildsuche ihre Kosten-Obergrenze voll ausschöpfte, lägen die Gesamtkosten je Katalog unter einem Drittel der manuellen; real ist der API-Anteil mit unter einem Dollar fürs Lesen des ganzen Katalogs vernachlässigbar. Der Wechselkurs USD/CHF ist bei diesem Abstand ohne Einfluss auf die Aussage. Dazu kommt, was keine Minutenzahl abbildet: Die verbleibende Zeit ist Fachleistung (prüfen, entscheiden), die eingesparte war Übertragung.
 
 ## Skalierbarkeit und Nachhaltigkeit
 
@@ -1514,1094 +1594,308 @@ Die maschinelle Erfassung ersetzt die Personalzeit nicht vollständig: Der Mensc
 - **Ein sauberes Dokument kostet genau einen Aufruf.** Nachbesserung und Eskalation existieren, laufen aber nur dort, wo Regeln etwas beanstanden. Am Testdatensatz: nie.
 - **Aufwand pro Artikel, nicht pro Durchlauf.** Die Bildsuche beginnt klein und eskaliert einzeln; nur der schwere Artikel kostet das grosse Modell.
 
-**Offene Punkte dieser Rechnung**, der Vollständigkeit halber benannt: die beobachteten 5 Sekunden Prüfzeit je Produkt stammen aus den eigenen Durchläufen und sind im Betrieb beim Fachanwender zu validieren; die Verbrauchsdaten der Bildsuche sollten je Suche gespeichert werden, damit aus der Obergrenze ein Messwert wird; und die Betrachtung beruht auf einem Dokumenttyp; ein Katalog mit schlechterem Layout kann Nachbesserungen auslösen und damit teurer lesen.
+**Offene Punkte dieser Rechnung**, der Vollständigkeit halber benannt: Die Perzentile stammen aus Benchmark-Durchläufen und nicht aus dem Dauerbetrieb, und sie beziehen sich auf Dokumente vom Zuschnitt des Testdatensatzes; über ein ganzes Sortiment hinweg können sie sich verschieben. Die Verbrauchsdaten der Bildsuche sollten je Suche gespeichert werden, damit aus der Obergrenze ein Messwert wird. Und die Betrachtung beruht auf einem Dokumenttyp: Ein Katalog mit schlechterem Layout kann Nachbesserungen auslösen und damit teurer lesen.
 
 [^preise]: Modellpreise und Websuche-Gebühr ($10 je 1 000 Suchen, Seitenabruf kostenlos): Anthropic, *Pricing*, https://platform.claude.com/docs/en/about-claude/pricing, abgerufen am 14.12.2026. Alle API-Preise in USD.
 
 ---
 
----
----
-
-# Anhang · Product Backlog
-
-Der vollständige Product Backlog: alle 33 User Stories in Rollen-Form mit ihren Akzeptanzkriterien, je Sprint. Er entstand am 07.09.2026 vor Projektbeginn und wurde anschliessend nach Linear übertragen; der Zeitraum von Sprint 3 ist auf den tatsächlichen Verlauf bis zur Abgabe am 18.12. nachgeführt.
-
-Die Nummern DA-1 bis DA-33 sind die Backlog-Nummern aus der Planung. In Linear wurden die Stories als Tickets TBZ-2 bis TBZ-34 angelegt (Sprint 1: TBZ-2 bis TBZ-12, Sprint 2: TBZ-13 bis TBZ-22, Sprint 3: TBZ-23 bis TBZ-34).
-
-## Sprint 1 · Fundament und Extraktion
-
-**Mo 14.09. – So 11.10.2026 · 4 Wochen · 11 Tickets · 51 Story Points**
-
-**Sprint Goal:** Ein Lieferantendokument kann hochgeladen werden, wird von einem
-Sprachmodell gelesen und liefert strukturierte Produktvorschläge, bei denen jeder
-Wert auf die Stelle im Dokument zeigt, aus der er stammt.
-
-**Umfang: ausschliesslich Backend und KI.** Kein Oberflächencode.
-
-**Vorführbar zur ZP1** über `curl` gegen die API: PDF hochladen, Extraktion
-auslösen, Vorschläge mit Konfidenz und Fundstellen-Koordinaten als JSON abrufen.
 
 ---
-
-### DA-1 · Projektfundament aufsetzen
-
-**Als** Software Engineer
-**möchte ich** ein lauffähiges Projektgerüst mit typisierter Konfiguration
-**damit** jede weitere Arbeit auf einer verlässlichen Grundlage aufsetzt.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Rust-Projekt mit axum als HTTP-Schicht, PostgreSQL in Docker und einer
-Konfiguration, die beim Start einmal aus der Umgebung gelesen und validiert wird.
-Fehlt ein Wert oder ist er unbrauchbar, bricht der Prozess sofort ab und benennt
-die Variable, statt später beim ersten Zugriff zu scheitern.
-
-Betrifft `src/main.rs`, `src/config.rs`, `docker-compose.yml`.
-
-#### Akzeptanzkriterien
-
-- [ ] `docker compose up -d` startet die Datenbank auf Port 5442
-- [ ] `cargo run` startet den Dienst; `GET /api/health` antwortet mit `ok`
-- [ ] Konfiguration wird in eine typisierte Struktur gelesen, nicht als Strings verteilt
-- [ ] Fehlt `ANTHROPIC_API_KEY`, bricht der Start ab und nennt die Variable
-- [ ] Geheimnisse werden in `Debug`-Ausgaben redigiert und erscheinen in keinem Log
-- [ ] `.env.example` dokumentiert jede Variable
-
 ---
 
-### DA-2 · Schichtenarchitektur festlegen
+# Inbetriebnahme
 
-**Als** Software Engineer
-**möchte ich** eine Architektur, in der die Abhängigkeiten nach innen zeigen
-**damit** die Fachlogik ohne Datenbank und ohne Netzwerk testbar bleibt.
+## Zielumgebung und Plattformwahl
 
-**Story Points: 3**
+PIMFLOW läuft auf einem Linux-Server im Umfeld des Kunden, orchestriert mit **Docker Compose**. Diese Wahl steht so in der Projektbeschreibung und wurde mit beiden Experten abgenommen; hier steht, warum sie fachlich trägt.
 
-#### Beschreibung
+Die naheliegende Alternative wäre Kubernetes gewesen. Dagegen sprechen drei Dinge, die alle mit dem Zuschnitt dieser Anwendung zu tun haben:
 
-Vier Schichten: `domain` (Entitäten, Wertobjekte, Regeln, Ports), `application`
-(Anwendungsfälle), `infrastructure` (PostgreSQL, Claude, Dateisystem), `api`
-(HTTP). Die Domäne definiert Traits; die Infrastruktur implementiert sie.
-
-Betrifft `src/domain/ports.rs` und den Modulschnitt.
-
-#### Akzeptanzkriterien
-
-- [ ] Die vier Schichten existieren als Module
-- [ ] `domain` importiert weder `infrastructure` noch `api`
-- [ ] Persistenz, Dateiablage und Extraktion sind als Traits in `domain/ports.rs` definiert
-- [ ] Mindestens ein Anwendungsfall ist mit einem Test-Double ohne Datenbank getestet
-- [ ] Jede Datei trägt einen Kopfkommentar, der ihre Rolle in der Architektur benennt
-
----
-
-### DA-3 · Produktdaten als Typen modellieren
-
-**Als** Software Engineer
-**möchte ich** Fachwerte als eigene Typen statt als Zeichenketten
-**damit** ungültige Zustände gar nicht erst darstellbar sind.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Bezeichner als Newtypes (`ProductId`, `ProposalId`), Masse als `Grams` und
-`Millimetres`, Preise als `Money` in ganzen Rappen. Eingaben werden einmal an der
-Grenze in gültige Typen überführt und danach nicht mehr geprüft.
-
-Betrifft `src/domain/ids.rs`, `money.rs`, `measurement.rs`, `product.rs`, `actor.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Bezeichner sind Newtypes; drei nackte `Uuid` als Argumente sind nicht möglich
-- [ ] `Money` rechnet in ganzen Rappen, nie in Fliesskomma
-- [ ] `Grams::parse` und `Millimetres::parse` liefern bei unlesbarer Eingabe einen Fehler, keinen Standardwert
-- [ ] Ein Handelnder (`Actor`) ist nicht leer und höchstens 120 Zeichen lang
-- [ ] Fehler nutzen `thiserror` mit typisierten Varianten
-- [ ] Unit-Tests decken Grenzfälle ab: leer, negativ, überlang, Komma statt Punkt
-
----
-
-### DA-4 · Produktdaten dauerhaft speichern
-
-**Als** Software Engineer
-**möchte ich** Dokumente, Vorschläge und Produkte in PostgreSQL ablegen
-**damit** ein Neustart des Dienstes keine Arbeit vernichtet.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Migrationen, die beim Start automatisch laufen, und Repositories, die das gesamte
-SQL einer Tabelle kapseln. Ausschliesslich parametrisierte Abfragen.
-
-Betrifft `migrations/pimflow/`, `src/infrastructure/db/`.
-
-#### Akzeptanzkriterien
-
-- [ ] Migrationen laufen beim Start automatisch
-- [ ] Tabellen für `supplier_documents`, `extractions`, `proposals`, `proposal_fields`, `products`
-- [ ] Jede Abfrage ist parametrisiert; kein SQL wird aus Zeichenketten zusammengesetzt
-- [ ] Repositories implementieren die Traits aus `domain/ports.rs`
-- [ ] Eine Entscheidung trägt per Datenbank-Constraint immer Zeitpunkt **und** handelnde Person
-- [ ] Integrationstests laufen gegen eine echte Datenbank und legen je Test ein eigenes Schema an
-
----
-
-### DA-5 · Lieferantendokument hochladen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** ein Datenblatt als PDF hochladen
-**damit** die enthaltenen Produktdaten maschinell gelesen werden können.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Multipart-Upload mit Prüfung der Datei, Ablage im Dateispeicher und Eintrag in der
-Datenbank. Eine bereits hochgeladene Datei wird anhand ihrer Prüfsumme erkannt.
-
-Betrifft `src/application/upload_document.rs`, `src/api/handlers/documents.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] `POST /api/documents` nimmt eine PDF-Datei als Multipart entgegen
-- [ ] Der Dateityp wird an den Magic Bytes (`%PDF-`) erkannt, nicht am gemeldeten Content-Type
-- [ ] Dateien über 25 MB werden mit HTTP 413 abgewiesen
-- [ ] Eine inhaltsgleiche Datei (SHA-256) wird mit HTTP 409 abgewiesen und nennt das bestehende Dokument
-- [ ] Jeder Upload nennt die hochladende Person; ohne Namen HTTP 400
-- [ ] `GET /api/documents/{id}/file` liefert die Originaldatei zurück
-- [ ] Integrationstests decken alle Abweisungsfälle ab
-
----
-
-### DA-6 · Produktdaten mit einem Sprachmodell auslesen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** die Produktdaten automatisch aus dem Dokument gelesen bekommen
-**damit** ich sie nicht Feld für Feld abtippen muss.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Das PDF wird der Claude API übergeben, die je erkanntem Produkt einen Satz Felder
-zurückliefert. Die Antwort ist über ein Schema erzwungen, damit sie nicht als
-Freitext ankommt. Zu jedem Wert meldet das Modell seine Konfidenz und den
-wörtlichen Textausschnitt, aus dem es den Wert gelesen hat.
-
-Betrifft `src/infrastructure/claude/`, `src/application/extract_document.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] `POST /api/documents/{id}/extract` liest das Dokument und legt je Produkt einen Vorschlag an
-- [ ] Ausgelesen werden: Produktname, Beschreibung, EAN, Hersteller-Nr., Lieferanten-Nr., Marke, Gewicht, Länge, Breite, Höhe, Preis
-- [ ] Felder, die keiner dieser Kategorien entsprechen, werden als freie Attribute übernommen
-- [ ] Je Feld werden Konfidenz (high/medium/low/missing) und Fundstellen-Zitat mitgeführt
-- [ ] Jeder ausgehende Aufruf hat ein Zeitlimit; bei 429 und 5xx wird mit wachsendem Abstand wiederholt
-- [ ] Verbrauchte Token, Anzahl Aufrufe und Dauer werden je Extraktion gespeichert
-- [ ] Der API-Schlüssel erscheint in keiner Log-Ausgabe
-- [ ] Eine unlesbare Modellantwort führt zu einem typisierten Fehler, nicht zu einem Absturz
-
----
-
-### DA-7 · Fundstelle im Dokument belegen
-
-**Als** Software Engineer
-**möchte ich** zu jedem ausgelesenen Wert die Fundstelle im Dokument als Koordinaten ermitteln
-**damit** später belegt werden kann, woher der Wert stammt.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Das Modell meldet den Wortlaut, aus dem es einen Wert gelesen hat. Anschliessend
-wird dieser Wortlaut mit pdfium im Dokument gesucht und das umschliessende Rechteck
-vermessen. **Die Geometrie stammt damit aus dem Dokument, nie aus dem Modell.**
-
-Ein Zitat, das sich nicht finden lässt, wird als Befund vermerkt. Denn ein Wert,
-auf den das Modell nicht zeigen kann, stand möglicherweise nie auf der Seite.
-
-> **Abgrenzung:** Diese Story liefert ausschliesslich die **Berechnung und
-> Speicherung** der Koordinaten sowie deren Ausgabe über die API. Die grafische
-> Hervorhebung auf dem Dokument ist Gegenstand von DA-23 in Sprint 3.
-
-Betrifft `src/application/pipeline/anchor.rs`, `src/infrastructure/pdf/anchor.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Zu jedem Feld mit Zitat werden Seite und Rechteck (oben, links, Breite, Höhe) ermittelt
-- [ ] Koordinaten sind seitenrelativ in Prozent, damit sie von einer späteren Darstellungsgrösse unabhängig sind
-- [ ] Das Seitenverhältnis wird mitgeführt, damit die Fläche in Sprint 3 massstabsgetreu gezeichnet werden kann
-- [ ] Ein nicht auffindbares Zitat erzeugt einen Befund und keinen leeren Bereich
-- [ ] pdfium wird als Singleton hinter einem Mutex betrieben, da die Bibliothek keine zweite Bindung zulässt
-- [ ] Die Suche toleriert abweichende Leerzeichen und Zeilenumbrüche
-- [ ] Die Koordinaten sind über die API abrufbar und per `curl` nachweisbar
-- [ ] Unit-Tests belegen Treffer, Fehltreffer und mehrseitige Dokumente
-
----
-
-### DA-8 · Werte vereinheitlichen und prüfen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** dass offensichtlich falsche Werte markiert werden
-**damit** ich meine Prüfung auf die zweifelhaften Stellen richten kann.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Nach der Extraktion laufen zwei Schritte ohne Modell: Einheiten werden vereinheitlicht
-(kg → g, cm → mm, Preis → Rappen), danach greifen Regeln: EAN-Prüfziffer,
-Plausibilitätsgrenzen, Pflichtfelder.
-
-**Ein Regelergebnis schlägt die Selbsteinschätzung des Modells in beide Richtungen.**
-Das gibt der Konfidenz eine überprüfbare Grundlage statt einer behaupteten.
-
-Betrifft `src/application/pipeline/normalise.rs`, `validate.rs`, `split_dimensions.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Gewichte werden zu Gramm, Längen zu Millimetern, Preise zu ganzen Rappen vereinheitlicht
-- [ ] Eine kombinierte Massangabe („12,5 x 8,4 x 5,1 cm") wird per Regel in Länge, Breite und Höhe zerlegt
-- [ ] Die EAN-13-Prüfziffer wird gerechnet; eine falsche Prüfziffer erzeugt einen Befund
-- [ ] Unplausible Werte erzeugen Befunde: Gewicht über 200 kg, Länge über 10 m, Preis über 100 000 CHF
-- [ ] Befunde tragen einen Schweregrad: `Rejected` (unbrauchbar) oder `Suspect` (fragwürdig)
-- [ ] Ein Befund senkt die Konfidenz des betroffenen Feldes
-- [ ] Die Vereinheitlichung ist idempotent: zweimal angewandt ändert sich nichts
-- [ ] Ein unlesbarer Wert wird gemeldet und bleibt erhalten, statt verworfen zu werden
-
----
-
-### DA-9 · Jede Handlung nachvollziehbar protokollieren
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** dass festgehalten wird, wer wann was getan hat
-**damit** jede Freigabe später auf eine Person zurückgeführt werden kann.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Ein Protokoll, das nicht nur die handelnde Person festhält, sondern auch, ob sie
-selbst gehandelt hat oder ein Modell in ihrem Auftrag. Ein vom Modell gelesener
-Wert ist keine Entscheidung der Person, und das Protokoll muss beides unterscheiden
-können.
-
-Betrifft `src/infrastructure/db/audit_log.rs`, `src/domain/actor.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Jedes Ereignis speichert Zeitpunkt, Person, Ereignistyp, Gegenstand und Details
-- [ ] Bei einer maschinell ausgeführten Handlung wird zusätzlich das Modell vermerkt
-- [ ] Upload und Extraktion schreiben Einträge
-- [ ] Es werden keine Geheimnisse und keine personenbezogenen Daten protokolliert
-- [ ] Strukturiertes Logging über `tracing`, kein `println!`
-- [ ] Integrationstest belegt, dass ein Upload einen Protokolleintrag erzeugt
-
----
-
-### DA-10 · Fehler an der HTTP-Grenze abbilden
-
-**Als** Software Engineer
-**möchte ich** dass jeder Fehler als bewusster Statuscode mit stabiler Antwortform ankommt
-**damit** ein Aufrufer darauf reagieren kann, ohne Fehlertexte zu interpretieren.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Domänen- und Infrastrukturfehler werden an der HTTP-Grenze auf Statuscodes
-abgebildet. Interne Details werden protokolliert, aber nie an den Aufrufer gegeben.
-
-Betrifft `src/api/error.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Jede Fehlerantwort hat dieselbe Form: `{ error: { code, message } }`
-- [ ] Statuscodes sind bewusst gewählt: 400, 404, 409, 413, 422, 500, 503
-- [ ] Interne Fehlerdetails werden geloggt und nicht ausgeliefert
-- [ ] Die Ursachenkette bleibt über `#[source]` erhalten
-- [ ] Kein `unwrap()` oder `expect()` im anfragebearbeitenden Code
-
----
-
-### DA-33 · Projektjournal führen
-
-**Als** Diplomand
-**möchte ich** Entscheidungen und Beobachtungen fortlaufend festhalten
-**damit** die Experten den Stand jederzeit einsehen können und die Reflexion auf Belegen fusst.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Merkblatt A verlangt ein „fortlaufendes Projektjournal, z. B. in MS Teams, in dem
-zentrale Ereignisse, Entscheidungen, Beobachtungen und Reflexionen nachvollziehbar
-festgehalten werden", und dass die Experten „laufend auf den aktuellen
-Entwicklungsstand Zugriff haben".
-
-Auf wöchentliche Statusberichte wird gemäss Projektbeschreibung verzichtet; das
-Journal und die drei Zwischenpräsentationen treten an deren Stelle.
-
-Ein Eintrag entsteht dann, wenn etwas entschieden oder verworfen wurde, nicht nach
-Kalender. Was nachträglich rekonstruiert wird, ist keine Beobachtung mehr, sondern
-eine Erinnerung.
-
-#### Akzeptanzkriterien
-
-- [ ] Das Journal wird im Teams-Kanal der Diplomarbeit geführt und ist für beide Experten einsehbar
-- [ ] Jede Architekturentscheidung ist mit Datum, Begründung und verworfener Alternative festgehalten
-- [ ] Abweichungen von der Planung sind mit Ursache und Massnahme vermerkt
-- [ ] Fehlgeschlagene Ansätze sind festgehalten, nicht nur die erfolgreichen
-- [ ] Zu jeder Zwischenpräsentation ist die Rückmeldung der Experten dokumentiert
-- [ ] Die Einträge sind in der Schlussreflexion als Beleg verwendbar
-
----
-
----
-
-## Sprint 2 · Qualität, Bilder und Shop
-
-**Mo 12.10. – So 08.11.2026 · 4 Wochen · 10 Tickets · 55 Story Points**
-
-**Sprint Goal:** Ein geprüftes Produkt gelangt mitsamt Produktbild in den
-Shopify-Shop, und die Güte der Extraktion ist an einem definierten Testdatensatz
-gemessen.
-
-**Umfang: ausschliesslich Backend, KI und Shopify.** Kein Oberflächencode. Die
-einzige sichtbare Oberfläche ist der Shopify-Shop selbst. Er wird nicht gebaut,
-sondern über die Shopify API befüllt.
-
-**Vorführbar zur ZP2:** Der vollständige Ablauf vom PDF bis zum angelegten Produkt
-im Shop, gezeigt über `curl` gegen die API und anschliessend das fertige Produkt im
-Shopify-Storefront. Dazu die gemessene Correctness als Zahl.
-
----
-
-### DA-11 · Fehlgelesene Werte gezielt nachbessern
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** dass das System bei klar fehlerhaften Werten selbst nachfragt
-**damit** ich weniger von Hand korrigieren muss.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Nur Befunde vom Schweregrad `Rejected` lösen einen zweiten Modellaufruf aus, und
-zwar ausschliesslich für die betroffenen Felder, nicht für das ganze Dokument.
-Auf einem sauberen Dokument kostet der Durchlauf damit einen einzigen Aufruf.
-
-Betrifft `src/application/pipeline/mod.rs`, `src/infrastructure/claude/extractor.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Nur Befunde vom Schweregrad `Rejected` lösen eine Nachbesserung aus
-- [ ] Die Anfrage enthält nur die beanstandeten Felder mit dem jeweiligen Problem
-- [ ] Höchstens 12 Nachbesserungen je Durchlauf
-- [ ] Antworten zu nicht angefragten Feldern werden verworfen
-- [ ] Nach der Nachbesserung laufen die Regeln erneut
-- [ ] Eine gescheiterte Nachbesserung lässt den Gesamtdurchlauf nicht scheitern
-- [ ] Auf einem fehlerfreien Dokument findet genau ein Modellaufruf statt
-
----
-
-### DA-12 · Bei unbrauchbarer Antwort auf ein stärkeres Modell wechseln
-
-**Als** Software Engineer
-**möchte ich** dass bei abgeschnittener Antwort ein grösseres Modell übernimmt
-**damit** ein umfangreiches Dokument nicht an der Ausgabegrenze scheitert.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Eskaliert wird nach Fähigkeit, nicht durch Wiederholung derselben Anfrage. Ein
-Zeitfehler oder abgelehnte Zugangsdaten eskalieren bewusst **nicht**, denn ein
-grösseres Modell würde daran nichts ändern.
-
-Betrifft `src/application/pipeline/mod.rs`, `src/config.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Abgeschnittene oder unlesbare Antworten lösen einen Wechsel auf das stärkere Modell aus
-- [ ] Nichtverfügbarkeit und abgelehnte Zugangsdaten lösen **keinen** Wechsel aus
-- [ ] Beide Modelle sind über Umgebungsvariablen konfigurierbar
-- [ ] Die Extraktion vermerkt, ob eskaliert wurde
-- [ ] Unit-Tests belegen beide Richtungen
-
----
-
-### DA-13 · Einzelne Werte korrigieren oder verwerfen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** einen falschen Wert ersetzen oder ganz verwerfen können
-**damit** nur fachlich geprüfte Daten weitergehen.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-„Das ist falsch" und „das muss anders lauten" sind zwei verschiedene Aussagen und
-werden getrennt festgehalten (`Replaced` / `Dismissed`). **Der ausgelesene Wert
-bleibt in beiden Fällen erhalten**, sonst liesse sich später nicht mehr belegen,
-wie oft die Extraktion danebenlag.
-
-> **Abgrenzung:** Diese Story liefert die Regeln und die API-Endpunkte. Die
-> Bearbeitung im Browser ist Gegenstand von DA-24 in Sprint 3; hier wird sie per
-> `curl` nachgewiesen.
-
-Betrifft `src/application/review_proposal.rs`, `src/domain/proposal.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Ein Feld kann ersetzt, verworfen und wieder hergestellt werden
-- [ ] Der ursprünglich ausgelesene Wert bleibt unverändert neben der Korrektur bestehen
-- [ ] Jede Korrektur trägt Zeitpunkt und Person
-- [ ] Ein verworfenes Feld kann ein Pflichtfeld nicht erfüllen
-- [ ] Freie Zusatzattribute können ergänzt und entfernt werden
-- [ ] Änderungen an einem bereits entschiedenen Vorschlag werden mit HTTP 409 abgewiesen
-- [ ] Jede Änderung erzeugt einen Protokolleintrag
-
----
-
-### DA-14 · Eine Dokumentprüfung als Sitzung führen
-
-**Als** Software Engineer
-**möchte ich** die Prüfung eines Dokuments als eigenständiges Aggregat führen
-**damit** Fortschritt und Abschluss abfragbar sind, ohne sie aus den Vorschlägen abzuleiten.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Die Prüfung eines Dokuments wird als eigenständiger Gegenstand geführt: eine
-Sitzung, in der eine Person die Produkte eines Dokuments durchgeht. Fortschritt
-und Abschlussbericht sind damit direkt abfragbar, statt aus den Vorschlägen
-abgeleitet werden zu müssen.
-
-> **Abgrenzung:** Diese Story liefert Aggregat und API. Die Darstellung des
-> Fortschritts als Balken oder Zähler ist Gegenstand von DA-27 in Sprint 3.
-
-Betrifft `src/domain/run.rs`, `src/application/review_run.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Eine Prüfung wird zu einem Dokument eröffnet und hält Beginn und Person fest
-- [ ] Der Fortschritt ist als „entschieden von gesamt" abfragbar
-- [ ] Eine Prüfung lässt sich erst abschliessen, wenn jedes Produkt entschieden ist
-- [ ] Ein vorzeitiger Abschluss wird mit HTTP 422 abgewiesen
-- [ ] Der Abschluss hält Zeitpunkt und Person fest
-- [ ] Der Abschlussbericht nennt Freigaben, Ablehnungen und Korrekturen
-
----
-
-### DA-15 · Geprüftes Produkt in den Stammdatenspeicher übernehmen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** einen geprüften Vorschlag freigeben
-**damit** das Produkt als verbindlicher Stammdatensatz vorliegt.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Der Produktspeicher ist **ausschliesslich einfügend**: Ein Produkt entsteht durch
-eine Freigabe, und es gibt keinen Weg, es danach zu überschreiben. Eine Korrektur
-findet deshalb dort statt, wo die Werte noch Vorschläge sind. Das hält jeden
-Datensatz genau einer Entscheidung zurechenbar.
-
-Eine doppelte EAN wird zu einem **benannten Konflikt**, der das bereits
-vorhandene Produkt nennt, statt zu einem gescheiterten Schreibvorgang.
-
-> **Abgrenzung:** Freigabe und Ablehnung erfolgen hier über die API. Die
-> Schaltflächen samt Rückfrage sind Gegenstand von DA-26 in Sprint 3.
-
-Betrifft `src/application/review_proposal.rs`, `src/infrastructure/db/product_repository.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Ein Vorschlag kann freigegeben oder abgelehnt werden, jeweils mit Notiz
-- [ ] Freigabe und Ablehnung halten Zeitpunkt und Person fest
-- [ ] Ohne Produktname und Preis ist keine Freigabe möglich (HTTP 422)
-- [ ] Eine bereits vorhandene EAN führt zu HTTP 409 und nennt das kollidierende Produkt
-- [ ] Es gibt keinen Endpunkt, der ein freigegebenes Produkt ändert oder löscht
-- [ ] Ein abgelehnter Vorschlag kann wieder geöffnet werden, ein freigegebener nicht
-- [ ] `GET /api/products` liefert die freigegebenen Produkte
-
----
-
-### DA-16 · Produktbild auf der Herstellerseite suchen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** dass zu jedem Produkt ein Bild auf der offiziellen Herstellerseite gesucht wird
-**damit** ich es nicht selbst zusammensuchen muss.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Zuerst wird ermittelt, auf welcher Domäne die Marke veröffentlicht; die Suche wird
-anschliessend auf genau diese Domäne beschränkt. **Ein Bild ist nur dann ein Beleg,
-wenn es von der Seite des Herstellers stammt**. Ein Foto von einem Marktplatz
-gehört jemand anderem, so deutlich es den Artikel auch zeigt.
-
-Die Annahme oder Ablehnung geschieht allein durch Regeln über die Adresse. Das
-macht ein Bild überprüfbar: Die Entscheidung lässt sich aus den zwei Adressen
-nachrechnen, ohne jemanden fragen zu müssen.
-
-Betrifft `src/application/find_product_image.rs`, `image_provenance.rs`,
-`src/infrastructure/claude/image_finder.rs`, `page_reader.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Die Domäne der Marke wird ermittelt; ohne Marke findet keine Suche statt
-- [ ] Die Suche ist auf die ermittelte Domäne beschränkt
-- [ ] Die Fundseite muss auf der Herstellerdomäne oder einer Unterdomäne liegen
-- [ ] Ähnlich aussehende Fremddomänen (`hersteller.com.shop.example`) werden abgelehnt
-- [ ] Die Bilddatei selbst darf auf einem CDN liegen, muss aber über `https` erreichbar sein
-- [ ] Ist kein Bild eindeutig zuordenbar, wird **keines** vorgeschlagen
-- [ ] Jede Suche ist zeitlich begrenzt; danach übernimmt einmalig ein stärkeres Modell
-- [ ] Die Bildsuchen aller Produkte eines Dokuments laufen nebenläufig, nicht nacheinander
-- [ ] Bild und Fundseite werden gemeinsam gespeichert
-
----
-
-### DA-17 · Vorgeschlagenes Bild bestätigen, ersetzen oder hochladen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** das gefundene Bild verwerfen, durch eine Adresse ersetzen oder eine eigene Datei hochladen
-**damit** auch Produkte ohne brauchbares Herstellerfoto ein Bild bekommen.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Ein selbst gesetztes Bild wird **nicht** an die Herstellerdomäne gebunden: Die
-Regel besteht, um zu verhindern, dass eine maschinelle Suche ein fremdes Foto als
-Beleg ausgibt. Wer eine Adresse einträgt, hat entschieden und steht dafür ein. Das
-Protokoll hält fest, welcher der beiden Fälle vorliegt.
-
-Ein verworfenes Bild wird behalten, nicht gelöscht: Ein Vorschlag, dessen Bild
-einfach entfernt wurde, liesse sich später nicht mehr von einem unterscheiden, für
-den nie gesucht wurde.
-
-> **Abgrenzung:** Diese Story liefert Speicherung, Formatprüfung und die
-> Endpunkte. Der Upload wird per `curl` mit einer Datei nachgewiesen. Die
-> Dateiauswahl und Bildvorschau im Browser sind Gegenstand von DA-25 in Sprint 3.
-
-Betrifft `src/application/review_proposal.rs`, `src/infrastructure/storage/`,
-`src/api/handlers/images.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Ein Bild kann per Adresse gesetzt und wieder entfernt werden
-- [ ] Eine Bilddatei kann hochgeladen werden (JPEG, PNG, WebP)
-- [ ] Das Dateiformat wird an den Magic Bytes erkannt, nicht am gemeldeten Content-Type
-- [ ] Eine hochgeladene Datei erhält eine öffentlich abrufbare Adresse, damit der Shop sie holen kann
-- [ ] Ohne konfigurierte öffentliche Adresse wird der Upload abgewiesen und auf die Adresseingabe verwiesen
-- [ ] Bilder über 8 MB werden mit HTTP 413 abgewiesen
-- [ ] Ein verworfenes Bild bleibt gespeichert, wird aber nie veröffentlicht
-- [ ] Die Herkunft (gefunden / selbst gesetzt) wird unterschieden und protokolliert
-- [ ] Dateinamen, die aus dem Verzeichnis herausführen, werden abgewiesen
-
----
-
-### DA-18 · Freigegebenes Produkt in Shopify anlegen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** dass ein freigegebenes Produkt samt Bild im Shop erscheint
-**damit** es ohne erneute Erfassung verkäuflich ist.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Der Stammdatenspeicher ist die Quelle, der Shop eine Kopie: Werte fliessen nach
-aussen, und nichts, was der Shop sagt, wird zurückgelesen. Übertragen werden
-Produkt, Variante (EAN, Preis, Artikelnummer, Gewicht), Masse als Metafelder und
-das bestätigte Bild.
-
-**Ein Fehlschlag beim Shop lässt die Freigabe nicht scheitern.** Ein Produkt ist
-freigegeben, weil eine Person es geprüft hat; ob der Shop eine Sekunde später
-erreichbar war, ist eine andere Tatsache, und wird als solche festgehalten.
-
-Betrifft `src/infrastructure/shopify/`, `src/application/publish_product.rs`.
-
-#### Akzeptanzkriterien
-
-- [ ] Nach der Freigabe wird das Produkt über die Shopify GraphQL API angelegt
-- [ ] Übertragen werden Titel, Marke, Beschreibung, EAN, Preis, Artikelnummer und Gewicht
-- [ ] Masse werden als Metafelder unter eigenem Namensraum übertragen
-- [ ] Das bestätigte Bild wird mitgegeben; ein verworfenes Bild wird nicht übertragen
-- [ ] Das Produkt wird im Storefront sichtbar veröffentlicht
-- [ ] Es gibt **keinen** Endpunkt, der einen nicht freigegebenen Datensatz überträgt
-- [ ] Fachliche Ablehnungen des Shops werden erkannt, auch wenn sie mit HTTP 200 ankommen
-- [ ] Drosselung durch den Shop wird erkannt und die Anfrage wiederholt
-- [ ] Ein Fehlschlag wird mit Begründung gespeichert und ist über `GET /api/publications/failed` abfragbar
-- [ ] Ohne konfigurierten Shop bleibt die Freigabe möglich, die Übertragung entfällt
-- [ ] Das Zugangstoken erscheint in keiner Log-Ausgabe
-
----
-
-### DA-19 · Güte der Extraktion messen
-
-**Als** Diplomand
-**möchte ich** die Correctness der Extraktion an einem definierten Testdatensatz messen
-**damit** die in der Projektbeschreibung zugesagten 99 % belegbar sind.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Die Projektbeschreibung nennt als Zielwert eine **Correctness von mindestens 99 %**,
-gemessen am Anteil korrekt ausgelesener Attributwerte an allen erwarteten. Dafür
-braucht es einen Testdatensatz mit dokumentierten Sollwerten und einen Vergleich,
-der reproduzierbar läuft.
-
-Grundlage ist das gemeinsam mit dem Kunden definierte Test-PDF:
-`https://github.com/JumpiiX/diplomarbeit/blob/main/demo/test.pdf`
-
-**Dies ist die einzige bezifferte Zusage der Projektbeschreibung und muss belegt
-werden können.**
-
-Betrifft `fixtures/`, `tests/`, `docs/`.
-
-#### Akzeptanzkriterien
-
-- [ ] Das Test-PDF liegt als Fixture im Repository
-- [ ] Die erwarteten Werte sind je Produkt und Feld als Sollwerte dokumentiert
-- [ ] Ein reproduzierbarer Lauf vergleicht Ist gegen Soll und gibt die Correctness als Zahl aus
-- [ ] Die Auswertung weist je Feld aus, ob korrekt, falsch oder fehlend
-- [ ] Das Ergebnis wird mit Modell, Datum und Dokumentversion festgehalten
-- [ ] Der gemessene Wert ist in der Dokumentation als Tabelle festgehalten
-- [ ] Zusätzlich wird die Belegquote ausgewiesen (Anteil der Werte mit auffindbarer Fundstelle)
-- [ ] Weicht das Ergebnis von 99 % ab, wird die Abweichung analysiert und begründet
-
----
-
-### DA-32 · Wirtschaftlichkeit der Lösung bewerten
-
-**Als** Auftraggeber
-**möchte ich** wissen, was eine maschinelle Erfassung gegenüber der manuellen kostet
-**damit** ich entscheiden kann, ob sich der Einsatz im Betrieb lohnt.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Die Projektinhalte verlangen eine „Wirtschaftlichkeitsbetrachtung: Bewertung des
-Projekts hinsichtlich Kosten-Nutzen, Ressourcen, Nachhaltigkeit oder
-Skalierbarkeit".
-
-Die Datengrundlage liegt bereits vor: Zu jeder Extraktion werden Token, Anzahl
-Modellaufrufe und Dauer gespeichert (siehe DA-6). Daraus lassen sich die Kosten je
-Dokument und je Produkt errechnen und der manuellen Erfassung gegenüberstellen.
-
-Die Betrachtung bleibt bei dem, was belegbar ist. Der Zeitaufwand der manuellen
-Erfassung wird beim Kunden erhoben, nicht geschätzt. Eine erfundene Vergleichszahl
-würde die ganze Rechnung wertlos machen.
-
-#### Akzeptanzkriterien
-
-- [ ] Die Kosten je Dokument und je erkanntem Produkt sind aus den gespeicherten Token errechnet
-- [ ] Der Zeitaufwand der manuellen Erfassung ist beim Kunden erhoben und als Quelle benannt
-- [ ] Beide Werte sind in einer Tabelle gegenübergestellt
-- [ ] Die Rechnung nennt ihre Annahmen offen, einschliesslich der Modellpreise zum Erhebungszeitpunkt
-- [ ] Die Prüfzeit des Fachanwenders ist als verbleibender Aufwand berücksichtigt, nicht unterschlagen
-- [ ] Das Verhalten bei wachsender Sortimentsgrösse ist beurteilt
-- [ ] Die Betrachtung ist Teil der Dokumentation
-
----
-
----
-
-## Sprint 3 · PIMFLOW Oberfläche
-
-**Mo 09.11. – Fr 18.12.2026 · 12 Tickets · 59 Story Points · schliesst die Abgabe ein**
-
-**Sprint Goal:** Der Fachanwender führt den gesamten Ablauf (hochladen, prüfen,
-korrigieren, freigeben) über die Weboberfläche durch, ohne die API zu kennen.
-
-**Umfang: ausschliesslich Oberfläche.** Die Fachlogik steht vollständig aus den
-Sprints 1 und 2; dieser Sprint fügt keine neuen fachlichen Regeln hinzu, sondern
-macht die vorhandenen bedienbar. Wird während der Umsetzung eine Lücke im Backend
-sichtbar, wird sie als eigene Story erfasst statt nebenbei geschlossen.
-
-**Vorführbar zur ZP3:** Der vollständige Ablauf über die Oberfläche, mit
-Fundstellen-Anzeige im Dokument.
-
----
-
-### DA-20 · Frontend-Grundgerüst aufsetzen
-
-**Als** Software Engineer
-**möchte ich** ein Frontend-Projekt mit Routing, Datenanbindung und Gestaltungssystem
-**damit** die Oberflächen darauf aufbauen können.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-React mit TypeScript und Vite, TanStack Query für Serverdaten, React Router,
-Tailwind und shadcn/ui. Ausschliesslich funktionale Komponenten.
-
-Betrifft `pimflow-frontend/`.
-
-#### Akzeptanzkriterien
-
-- [ ] `npm run dev` startet die Anwendung auf Port 5173
-- [ ] Anfragen an `/api` werden auf den Dienst weitergeleitet
-- [ ] Serverdaten laufen über TanStack Query, nicht über eigene Ladezustände
-- [ ] Es gibt eine zentrale Stelle für API-Aufrufe; Komponenten rufen nicht selbst ab
-- [ ] Jede Antwort wird zur Laufzeit auf ihre Form geprüft
-- [ ] Jede Datei trägt einen Kopfkommentar
-- [ ] `tsc` und der Linter laufen ohne Beanstandung
-
----
-
-### DA-21 · Handelnde Person erfassen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** meinen Namen zu Beginn angeben
-**damit** meine Freigaben mir zugeordnet werden.
-
-**Story Points: 2**
-
-#### Beschreibung
-
-Der Dienst verlangt bei jeder verändernden Anfrage einen Namen. Die Oberfläche
-fragt ihn einmal ab und führt ihn für die Sitzung mit. Bewusst keine
-Authentifizierung, das ist als Ausblick dokumentiert.
-
-#### Akzeptanzkriterien
-
-- [ ] Ohne Namen ist die Anwendung nicht bedienbar
-- [ ] Der Name wird bei jeder verändernden Anfrage mitgesendet
-- [ ] Der Name bleibt über einen Seitenwechsel erhalten
-- [ ] Der Name ist änderbar
-- [ ] Die fehlende Authentifizierung ist als Ausblick dokumentiert
-
----
-
-### DA-22 · Dokument über die Oberfläche hochladen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** ein PDF per Klick oder Ziehen hochladen und die Analyse starten
-**damit** ich ohne technische Hilfsmittel arbeiten kann.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Betrifft `features/runs/CaptureDropzone.tsx`, `routes/DocumentsPage.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Eine PDF-Datei kann per Ziehen oder Auswahl hochgeladen werden
-- [ ] Nur PDF wird angenommen; die Grössenbegrenzung ist genannt
-- [ ] Die Bildsuche ist zuschaltbar und standardmässig aus, da sie deutlich länger dauert
-- [ ] Während der Analyse ist der Fortschritt sichtbar
-- [ ] Nach Abschluss wird zur Prüfung gewechselt
-- [ ] Fehler (zu gross, Doppelupload, kein PDF) erscheinen als verständliche deutsche Meldung
-- [ ] Hochgeladene Dokumente sind in einer Liste mit Stand einsehbar
-
----
-
-### DA-23 · Fundstelle im Dokument anzeigen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** zu jedem Wert die Stelle im Dokument hervorgehoben sehen
-**damit** ich einen Wert prüfen kann, ohne im Dokument zu suchen.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Das Dokument wird neben den ausgelesenen Werten angezeigt. Fahre ich über ein Feld,
-wird die zugehörige Stelle im Dokument hervorgehoben und beides mit einer Linie
-verbunden.
-
-**Dies ist das fachlich stärkste Merkmal der Arbeit.** Es macht die Extraktion
-überprüfbar, statt sie nur zu behaupten.
-
-Betrifft `features/runs/SourceDocument.tsx`, `ProvenanceLink.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Das Dokument wird neben den Werten angezeigt
-- [ ] Zu jedem belegten Feld ist die Fundstelle als Fläche eingezeichnet
-- [ ] Die Fläche liegt massstabsgetreu über der Seite, auch bei geänderter Fenstergrösse
-- [ ] Beim Überfahren eines Feldes wird die zugehörige Fläche hervorgehoben, und umgekehrt
-- [ ] Bei mehrseitigen Dokumenten wird zur richtigen Seite gesprungen
-- [ ] Felder ohne auffindbare Fundstelle sind als solche erkennbar
-- [ ] Die Anzeige der Fundstellen ist abschaltbar
-
----
-
-### DA-24 · Werte prüfen und korrigieren
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** Werte direkt in der Übersicht bearbeiten und verwerfen
-**damit** ich Fehler ohne Umwege beheben kann.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Betrifft `features/runs/RunFieldRow.tsx`, `RunReview.tsx`, `RunAttributes.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Jeder Wert ist unmittelbar bearbeitbar
-- [ ] Ein Wert kann verworfen und wieder hergestellt werden
-- [ ] Ein korrigierter Wert ist als solcher erkennbar
-- [ ] Die Konfidenz ist je Feld ablesbar
-- [ ] Felder, die Aufmerksamkeit brauchen, sind hervorgehoben und lassen sich einzeln filtern
-- [ ] Preise werden in Franken angezeigt und in Rappen gesendet
-- [ ] Freie Zusatzattribute können ergänzt und entfernt werden
-- [ ] Ein fehlgeschlagener Aufruf zeigt eine verständliche Meldung, der Wert geht nicht verloren
-
----
-
-### DA-25 · Produktbild prüfen und ersetzen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** das gefundene Bild samt Quelle sehen und ersetzen können
-**damit** nur ein passendes Bild in den Shop gelangt.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Das Bild wird gezeigt, nicht beschrieben. Eine Adresse sagt niemandem, ob das Foto
-diesen Artikel zeigt oder das Modell daneben.
-
-Betrifft `features/runs/RunImage.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Das Bild wird angezeigt, mit Verweis auf die Herstellerseite
-- [ ] Die Herkunft (vom Hersteller / selbst gesetzt) ist erkennbar
-- [ ] Das Bild kann per Adresse ersetzt werden
-- [ ] Eine Bilddatei kann vom eigenen Rechner hochgeladen werden
-- [ ] Das Bild kann verworfen und wieder verwendet werden
-- [ ] Ein nicht ladbares Bild wird als solches gekennzeichnet
-- [ ] Wird der Upload abgewiesen, erscheint der Grund
-
----
-
-### DA-26 · Produkt freigeben oder ablehnen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** ein geprüftes Produkt freigeben oder ablehnen
-**damit** nur geprüfte Daten in den Shop gelangen.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Betrifft `features/runs/RunReview.tsx`, `ApproveAll.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Ein Produkt kann freigegeben oder abgelehnt werden
-- [ ] Sind noch Felder ungeprüft, wird vor der Freigabe nachgefragt
-- [ ] Ohne Produktname ist die Freigabe gesperrt
-- [ ] Ein abgelehntes Produkt kann wieder geöffnet werden; ein freigegebenes nicht, und der Grund wird genannt
-- [ ] Alle offenen Produkte können gemeinsam freigegeben werden, mit sichtbarem Fortschritt
-- [ ] Wird ein Produkt dabei abgewiesen, wird es mit Grund aufgeführt
-- [ ] Eine doppelte EAN nennt das kollidierende Produkt
-
----
-
-### DA-27 · Prüffortschritt und Abschlussbericht
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** meinen Fortschritt sehen und die Prüfung abschliessen
-**damit** ich weiss, wann ich fertig bin und was dabei herauskam.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Der Bericht weist die Korrekturen getrennt von den Zahlen aus, denn **wie oft die
-Extraktion danebenlag, ist die Kennzahl, die zählt**, für das Vertrauen des
-Prüfenden wie für die Bewertung des Systems.
-
-Betrifft `features/runs/RunSummary.tsx`, `ReviewProgressBar.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Der Fortschritt ist als „entschieden von gesamt" sichtbar
-- [ ] Der Abschluss ist erst möglich, wenn alles entschieden ist
-- [ ] Der Bericht nennt Freigaben, Ablehnungen, Korrekturen und Belegquote
-- [ ] Jede Korrektur wird als vorher → nachher aufgeführt
-- [ ] Der Bericht nennt, für wen protokolliert wurde
-
----
-
-### DA-28 · Stand im Shop sichtbar machen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** sehen, welche freigegebenen Produkte der Shop abgelehnt hat
-**damit** ein Produkt nicht unbemerkt fehlt.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Da eine fehlgeschlagene Übertragung die Freigabe nicht scheitern lässt, kann eine
-Prüfung vollständig erfolgreich aussehen, während ein Artikel nie im Shop ankam.
-Diese Lücke schliesst die Oberfläche hier.
-
-Betrifft `features/products/PublicationBadge.tsx`, `routes/ProductsPage.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Die Produktliste zeigt je Produkt den Stand: im Shop, nicht übertragen, abgelehnt, kein Shop
-- [ ] Eine Ablehnung ist deutlicher hervorgehoben als ein Erfolg
-- [ ] Der Abschlussbericht nennt die in dieser Prüfung freigegebenen, aber abgelehnten Produkte mit Grund
-- [ ] „Nicht übertragen" und „kein Shop konfiguriert" sind unterscheidbar
-- [ ] Ist ein Storefront hinterlegt, gibt es einen Verweis darauf
-
----
-
-### DA-29 · Übersichtsseite
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** eine Einstiegsseite mit dem aktuellen Stand
-**damit** ich sehe, wo Arbeit liegt.
-
-**Story Points: 3**
-
-#### Beschreibung
-
-Betrifft `routes/DashboardPage.tsx`, `features/products/CompletenessPanel.tsx`.
-
-#### Akzeptanzkriterien
-
-- [ ] Die Seite nennt offene Prüfungen, freigegebene Produkte und zuletzt bearbeitete Dokumente
-- [ ] Die Vollständigkeit der Stammdaten ist je Feld ablesbar
-- [ ] Von der Übersicht führen Verweise zur offenen Arbeit
-- [ ] Ohne Daten erscheint ein erklärender Hinweis statt einer leeren Fläche
-
----
-
-### DA-31 · Fachanwender in PIMFLOW einführen
-
-**Als** Fachmitarbeiter im Produktdatenmanagement
-**möchte ich** eine kurze Anleitung und eine Einführung in das System
-**damit** ich damit arbeiten kann, ohne dass mir jemand über die Schulter schaut.
-
-**Story Points: 5**
-
-#### Beschreibung
-
-Das Bewertungsraster führt „Schulung / Schulungsunterlagen" als eigenes Kriterium
-(Bereich 2, Praktische Arbeiten), und die Projektinhalte verlangen „Einführung und
-Schulung von Nutzenden … mit Feedback-Rückfluss in das Projekt".
-
-Die Unterlagen richten sich an den Fachanwender beim Kunden, nicht an
-Entwicklerinnen. Sie erklären den Ablauf entlang der Aufgabe (Dokument hochladen,
-Werte prüfen, Bild entscheiden, freigeben) und nicht entlang der Bildschirmmasken.
-
-Der Rückfluss ist Teil der Aufgabe: Was in der Einführung als unklar auffällt, wird
-als Befund festgehalten und, wo möglich, noch behoben.
-
-#### Akzeptanzkriterien
-
-- [ ] Eine Kurzanleitung führt durch den vollständigen Ablauf vom Upload bis zur Freigabe
-- [ ] Die Anleitung erklärt, was die Konfidenz je Feld bedeutet und wann eine Prüfung nötig ist
-- [ ] Die Herkunftsregel für Produktbilder ist in einem Satz erklärt, den ein Fachanwender versteht
-- [ ] Die Anleitung enthält Abbildungen der tatsächlichen Oberfläche
-- [ ] Eine Einführung mit mindestens einer Person aus dem Fachbereich wurde durchgeführt
-- [ ] Die Rückmeldungen aus der Einführung sind schriftlich festgehalten
-- [ ] Behobene und nicht behobene Rückmeldungen sind getrennt ausgewiesen und begründet
-- [ ] Die Unterlagen liegen im Repository und sind aus der Dokumentation verlinkt
-
----
-
-### DA-30 · Abschluss: Tests, Dokumentation, Präsentation
-
-**Als** Diplomand
-**möchte ich** die Arbeit vollständig geprüft und dokumentiert abgeben
-**damit** Ergebnis und Vorgehen nachvollziehbar sind.
-
-**Story Points: 8**
-
-#### Beschreibung
-
-Abschluss der Arbeit: Testabdeckung prüfen, Messwerte festhalten, Dokumentation
-fertigstellen, Schlusspräsentation vorbereiten.
-
-#### Akzeptanzkriterien
-
-- [ ] Die Correctness-Messung ist mit exakten Zahlen dokumentiert, nicht mit Wörtern wie „stabil"
-- [ ] Das Testsetup ist einheitlich beschrieben und reproduzierbar
-- [ ] Alle drei Sprints sind mit Planung, Burndown, Review und Retrospektive dokumentiert
-- [ ] Die Sprint Reviews verweisen direkt auf Issues, Commits und Tests
-- [ ] Die Abweichung von der geplanten Sprintreihenfolge ist begründet
-- [ ] Risikomatrix und SWOT sind gegen den tatsächlichen Verlauf geprüft
-- [ ] Die Story-Point-Schätzungen sind je Sprint reflektiert
-- [ ] Die Dokumentation ist durchgängig strukturiert und ohne Medienbrüche sequentiell lesbar
-- [ ] Ein **Management Summary** liegt vor
-- [ ] Das **unterschriebene Ehrenwort** ist beigelegt
-- [ ] Die Dokumentation liegt als Markdown und als PDF vor
-- [ ] Fremde Inhalte sind an jeder betroffenen Stelle mit exakter Quellenangabe gekennzeichnet
-- [ ] Der Quellcode ist als ZIP-Archiv abgabefertig
-- [ ] Schul- und Firmenexperte haben die Dokumentation **vor** dem Abgabetermin erhalten
-- [ ] Die Bestätigungsmail an `admin.wb@tbz.zh.ch` ist versandt (Schulexemplar, beide Experten, Ehrenwort)
-- [ ] Die Schlusspräsentation dauert **15 Minuten**, ist in Schriftsprache gehalten und zeigt die Demo früh
-- [ ] Der Raum für das Kolloquium ist beim Sekretariat der TBZ Weiterbildung reserviert
-
----
-
-## Übersicht
-
-| Sprint | Zeitraum | Wochen | Stories | Story Points | SP / Woche |
-|---|---|---|---|---|---|
-| 1 · Fundament und Extraktion | 14.09. – 11.10. | 4 | 11 | 51 | 12,8 |
-| 2 · Qualität, Bilder und Shop | 12.10. – 08.11. | 4 | 10 | 55 | 13,8 |
-| 3 · PIMFLOW Oberfläche | 09.11. – 18.12. | 5,5 | 12 | 59 | 10,7 |
-| **Gesamt** | | **13,5** | **33** | **165** | **12,2** |
-
-Sprint 1 liegt bewusst tiefer: Er beginnt mit dem Aufsetzen des Projekts, und in
-einer unbekannten Ausgangslage ist die Schätzung am unsichersten. Die Abweichung
-wird in der Retrospektive gegen die tatsächliche Velocity geprüft.
-
-#### Verteilung der Schätzungen
-
-| Punkte | Anzahl |
-|---|---|
-| 2 | 1 |
-| 3 | 9 |
-| 5 | 16 |
-| 8 | 7 |
-
-Keine Story über 8 Punkten. Das ist eine Konsequenz aus der Rückmeldung zur SA5, wo
-eine 13-Punkte-Story zu spät zerlegt wurde.
-
-#### Backend und Oberfläche im Paar
-
-Mehrere fachliche Themen erscheinen zweimal: einmal als Fachlogik samt API in
-Sprint 1 oder 2, einmal als Bedienung in Sprint 3. Das ist keine Doppelspurigkeit,
-sondern die Folge der gewählten Reihenfolge. Die Trennlinie verläuft immer
-zwischen *Regel und Schnittstelle* einerseits und *Darstellung* andererseits.
-
-| Thema | Backend (Sprint 1/2) | Oberfläche (Sprint 3) |
+| | Docker Compose | Kubernetes |
 |---|---|---|
-| Dokument aufnehmen | DA-5 Upload-Endpunkt | DA-22 Ziehen und Ablegen |
-| Fundstelle | DA-7 Koordinaten berechnen | DA-23 Fläche auf dem Dokument zeichnen |
-| Werte korrigieren | DA-13 Regeln und Endpunkte | DA-24 Bearbeiten in der Tabelle |
-| Produktbild | DA-16/17 Suche, Ablage, Endpunkte | DA-25 Bildvorschau und Dateiauswahl |
-| Freigabe | DA-15 Übernahme in den Speicher | DA-26 Schaltflächen und Rückfrage |
-| Prüfsitzung | DA-14 Aggregat und Fortschrittsabfrage | DA-27 Fortschritt und Abschlussbericht |
-| Shop-Anbindung | DA-18 Übertragung und Fehlerprotokoll | DA-28 Stand je Produkt sichtbar machen |
+| Betriebsaufwand | eine Datei, ein Befehl | Cluster, Controller, Manifeste, laufende Pflege |
+| Passung zur Last | ein Dienst, ein Kunde, keine Lastspitzen | ausgelegt auf Skalierung über viele Knoten |
+| Wer betreibt es später | der Kunde selbst | braucht Kubernetes-Kenntnisse im Betrieb |
 
-**Faustregel:** Sprint 1 und 2 machen etwas *möglich*, Sprint 3 macht es
-*bedienbar*.
+Kubernetes löst Probleme, die PIMFLOW nicht hat: horizontale Skalierung über mehrere Knoten, rollierende Updates im laufenden Betrieb, Selbstheilung eines verteilten Systems. Dafür verlangt es dauerhaft Betriebswissen, das beim Kunden erst aufgebaut werden müsste. Ein Werkzeug, das im Betrieb niemand sicher bedient, ist kein Gewinn an Zuverlässigkeit, sondern einer an Risiko. Die Entscheidung folgt damit demselben Grundsatz wie die Architektur: die einfachste Lösung, die der Aufgabe gewachsen ist.
+
+Was nicht verloren geht: Die Anwendung ist als Container gebaut und damit nicht an Compose gebunden. Wächst der Betrieb später über einen Server hinaus, ist der Wechsel auf eine Orchestrierung eine Konfigurations- und keine Umbauarbeit.
+
+## Komponenten
+
+| Komponente | Rolle | Betrieb |
+|---|---|---|
+| `pimflow-backend` | Rust-Dienst, HTTP-API auf Port 8080 | Container |
+| `pimflow_db` | PostgreSQL, Stammdatenspeicher | Container mit dauerhaftem Volume |
+| `pimflow_mock_db` | PostgreSQL, bestehende Kundendaten, nur lesend | Container, später durch das echte System ersetzbar |
+| `pimflow-frontend` | React-Oberfläche, statisch ausgeliefert | Build-Artefakt, vom Webserver bedient |
+| `vendor/pdfium/` | PDF-Vermessung | Binärbibliothek, im Abbild enthalten |
+
+Die Datenbanken laufen auf den Ports 5442 bis 5444 statt auf dem voreingestellten 5432, weil auf der Entwicklungsmaschine bereits eine PostgreSQL-Installation läuft. Im Betrieb ist das gleichgültig, in der Entwicklung erspart es eine Kollision.
+
+## Installation
+
+```bash
+docker compose up -d          # Datenbanken starten
+cp .env.example .env          # Konfiguration anlegen
+cargo run                     # Migrationen laufen beim Start automatisch
+```
+
+Die Datenbankmigrationen werden beim Start angewendet, nicht von Hand. Ein Dienst, der gegen ein veraltetes Schema startet, ist ein Fehler, der sich erst Stunden später als unerklärliche Abfrage zeigt; also startet er gar nicht erst.
+
+## Konfiguration
+
+Die Konfiguration kommt vollständig aus der Umgebung und wird beim Start **einmal gelesen und geprüft**, in eine typisierte Struktur überführt. Fehlt etwas Zwingendes, bricht der Prozess sofort ab und nennt die Variable beim Namen, statt eine Stunde später beim ersten Extraktionsversuch zu scheitern.
+
+| Variable | Zwingend | Bedeutung |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | ja | Zugang zum Sprachmodell |
+| `DATABASE_URL` | nein | Stammdatenspeicher, voreingestellt auf den lokalen Container |
+| `PORT` | nein | HTTP-Port, voreingestellt 8080 |
+| `CLAUDE_EXTRACTION_MODEL` | nein | Modell fürs Lesen, voreingestellt `claude-haiku-4-5` |
+| `CLAUDE_ESCALATION_MODEL` | nein | Modell bei abgeschnittener Antwort |
+| `CLAUDE_LOOKUP_MODEL` | nein | Modell für die Bildsuche |
+| `SHOPIFY_SHOP_DOMAIN` | nein | ohne Angabe entfällt die Übertragung, die Freigabe bleibt möglich |
+| `SHOPIFY_ACCESS_TOKEN` | nein | Zugangstoken; erscheint in keiner Log-Ausgabe |
+| `PUBLIC_BASE_URL` | nein | öffentliche Adresse für hochgeladene Bilder, damit der Shop sie abholen kann |
+
+`ANTHROPIC_API_KEY` ist die einzige Angabe ohne brauchbare Voreinstellung. Dass der Shop optional ist, ist Absicht: Ein Betrieb ohne angebundenen Shop soll möglich sein, ohne dass die Prüfung dadurch scheitert.
+
+## Betrieb und Beobachtbarkeit
+
+Protokolliert wird strukturiert über `tracing`, nie über Konsolenausgaben. Jede Anfrage und jeder ausgehende Aufruf bekommt einen Bereich mit Korrelationsmerkmalen, sodass sich ein Durchlauf im Nachhinein zusammensetzen lässt. Geheimnisse, Zugangsdaten und personenbezogene Daten stehen nicht im Protokoll.
+
+Drei Dinge sind im Betrieb regelmässig anzusehen:
+
+- **`GET /api/health`** für die Erreichbarkeit, geeignet für eine Überwachung von aussen.
+- **`GET /api/publications/failed`** für Produkte, die freigegeben wurden, aber nicht im Shop ankamen. Diese Liste ist der eine Ort, an dem eine stille Lücke sichtbar wird.
+- **Der Tokenverbrauch je Extraktion**, gespeichert in der Datenbank. Er ist die Grundlage der [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung) und zeigt früh, wenn ein Dokumenttyp überdurchschnittlich teuer liest.
+
+**Datensicherung** betrifft zwei Orte: die Datenbank `pimflow_db` und die Dateiablage mit den hochgeladenen Dokumenten und Bildern. Beide gehören in dieselbe Sicherung, denn ein Produkt ohne sein Quelldokument verliert genau die Eigenschaft, um die es in dieser Arbeit geht: die Nachweisbarkeit.
+
+---
+---
+
+# Fazit
+
+## Zielerreichung
+
+Die Projektbeschreibung nennt fünf Ziele. Alle fünf sind erreicht, und jedes ist an etwas Nachprüfbarem festgemacht statt an einer Aussage über Qualität.
+
+| # | Ziel | Zusage | Ergebnis | Nachweis |
+|---|---|---|---|---|
+| 1 | KI-gestützte Dokumentenextraktion | Correctness ≥ 99 % | **100,0 %**, 66 von 66 Attributwerten | Messung am 10.12.2026 über `GET /api/documents/{id}/accuracy`, [Sprint 2 Review](#sprint-2-review) |
+| 2 | Nachweis der Fundstelle | Seite und Rechteck je Wert | **64 von 66** Werten belegt (96,97 %), die zwei Ausnahmen stehen nicht im Dokument | [Sprint 1](#tbz-8--fundstelle-im-dokument-belegen), sichtbar seit [Sprint 3](#tbz-26--fundstelle-im-dokument-anzeigen) |
+| 3 | Produktbild-Recherche | nur von der offiziellen Herstellerseite, mit Quelle | **6 von 6** Produkten mit Bild, jedes von einer Herstellerseite | [Sprint 2 Review](#das-bild-zu-jedem-produkt) |
+| 4 | Human-in-the-Loop Review | jedes Attribut korrigierbar, jede Freigabe protokolliert | umgesetzt und bedienbar, Korrektur und Verwerfen getrennt, Protokoll mit Person und Zeitpunkt | TBZ-15, TBZ-17, TBZ-27, TBZ-29 |
+| 5 | Shopify-Integration | freigegebenes Produkt samt Bild im Shop | sechs Produkte aus einem Durchlauf im Storefront, Stand je Produkt sichtbar | Vorführung ZP2 und ZP3, TBZ-20, TBZ-31 |
+
+Die einzige bezifferte Zusage der Projektbeschreibung, die Correctness von mindestens 99 %, ist mit 100 % am vereinbarten Testdatensatz erfüllt. Was diese Zahl **nicht** sagt, steht unverändert in [Was die Zahl nicht sagt](#sprint-2-review): Ein Dokument ist ein Dokument.
+
+## Die Zahlen des Projekts
+
+| | |
+|---|---|
+| Sprints | 3 · insgesamt 33 Tickets · 165 Story Points, alle abgeschlossen |
+| Tests | 332 Unit- und 19 Integrationstests, Laufzeit rund eine Sekunde |
+| Correctness | 100,0 % am Testdatensatz (Ziel 99 %) |
+| Belegquote | 96,97 % der Werte mit Fundstelle |
+| Modellaufrufe je sauberem Dokument | 1 |
+| Kosten je Dokument (Lesen) | rund $0,02 |
+| Zeit je Produkt | 7 Minuten manuell gegen 30 Sekunden Prüfung (P50) |
+
+## Was bleibt
+
+PIMFLOW ist kein Prototyp, der etwas andeutet. Ein Lieferantendokument geht hinein, geprüfte Produkte mit Bild kommen im Shop heraus, und jeder einzelne Wert zeigt auf die Stelle, aus der er stammt. Das Leitprinzip hat die drei Sprints unverändert überstanden: Das System schlägt vor, der Mensch entscheidet.
+
+Dass die Arbeit innerhalb eines laufenden Kundenprojekts entstanden ist, war kein Nachteil, sondern die Voraussetzung dafür, dass die Zahlen etwas bedeuten. Der Testdatensatz kommt vom Kunden, die Zeitmessungen auch, und die Fachanwender, die die Oberfläche eingeführt bekamen, arbeiten später damit.
+
+## Vorbereitung auf die Schlusspräsentation
+
+Die Schlusspräsentation findet am **14.01.2027 um 13:00 Uhr** statt, vereinbart an der ZP3 und mit beiden Experten abgestimmt. Ort ist das Büro des Firmenexperten in Winterthur statt eines Schulzimmers; Merkblatt A lässt das auf Absprache zu.
+
+Vorgesehen sind 15 Minuten Vortrag in Schriftsprache, anschliessend Fragen der Experten zur gesamten Arbeit. Der Aufbau folgt dem, was sich über drei Zwischenpräsentationen bewährt hat:
+
+| Teil | Inhalt |
+|---|---|
+| Einstieg | Problem in zwei Sätzen: Produktdaten werden abgetippt, und ein Sprachmodell darf das nicht einfach ersetzen |
+| **Demo zuerst** | Der vollständige Ablauf über die Oberfläche, mit der Fundstellen-Anzeige als Kern |
+| Architektur | Die Schichten und die eine Entscheidung dahinter: Regel schlägt Modellantwort |
+| Zahlen | Correctness, Belegquote, Kosten je Dokument, Zeitvergleich |
+| Learning | Eine Erkenntnis, die über das Projekt hinaus trägt |
+
+Dass die Vorführung früh kommt, ist eine direkte Konsequenz aus der Rückmeldung zur letzten Arbeit: Das funktionierende Erlebnis ist der stärkste Beleg, und es verankert alles, was danach erklärt wird. Die Architekturgrafik wird eingeblendet, während über Architektur gesprochen wird, nicht davor.
+
+Vorbereitet ist ausserdem, was erfahrungsgemäss gefragt wird: warum die Messung nur gegen hinterlegte Sollwerte eine Lesegüte ist, warum die Geometrie der Fundstelle nie vom Modell stammt, und warum ein Produkt ohne Bild besser ist als eines mit dem falschen.
+
+## Ausblick
+
+Was als Nächstes sinnvoll wäre, in der Reihenfolge des Nutzens:
+
+1. **Breitere Messung.** Sollwerte für weitere Dokumenttypen erfassen, damit aus einer Messung eine Messreihe wird. Das ist die ehrlichste Erweiterung, weil sie die eigene Aussage prüft statt sie zu vergrössern.
+2. **Verbrauchsdaten der Bildsuche speichern**, wie es für die Extraktion bereits geschieht. Dann wird aus der Kostenobergrenze ein Messwert.
+3. **Authentifizierung.** Heute ersetzt eine namentliche Erfassung die Anmeldung. Der Platz dafür ist vorbereitet: Der Name belegt bereits die Stelle im Request, an der später eine geprüfte Identität steht.
+4. **Weitere Kanäle.** Der Shop ist ein Ziel, nicht das Ziel. Die Trennung zwischen Speicher und Kanal ist dafür gebaut, und was heute nach Shopify geht, kann morgen ein zweiter Kanal mitlesen.
+5. **Weitere Dokumentformate.** Word, Excel und Scans sind untersucht, aber bewusst abgegrenzt. Scans bringen eine eigene Frage mit, die diese Arbeit nicht beantwortet: Wie belegt man eine Fundstelle in einem Bild statt in einem Text.
+
+---
+---
+
+# Reflexion
+
+## Persönlich
+
+Ich habe diese Arbeit mit einer Frage begonnen, die technisch klang und es nicht war: Kann ein Sprachmodell einen Lieferantenkatalog lesen? Die Antwort war nach zwei Wochen klar und uninteressant, nämlich ja. Die eigentliche Arbeit lag in der zweiten Frage, die daraus folgte: Woran erkennt man, dass es stimmt?
+
+Was ich gelernt habe, lässt sich in einem Satz sagen, und ich habe drei Monate gebraucht, um ihn zu verstehen: **Wo etwas herkommt, ist wichtiger als wie sicher es wirkt.** Ein Modell mit hoher Selbsteinschätzung sagt nur, dass es zu seiner Antwort steht. Ein Zitat, das sich im Dokument wiederfinden lässt, ist ein Beleg. Die ganze Architektur folgt aus diesem Unterschied.
+
+Fachlich war Rust die richtige Wahl, aber nicht aus dem Grund, den ich erwartet hatte. Nicht Geschwindigkeit, sondern dass illegale Zustände nicht darstellbar sind: `Grams` statt Zahl, `Money` in ganzen Rappen, `ProductId` statt UUID. Mehrere Fehler, die ich sonst im Test gesucht hätte, sind nie entstanden.
+
+## Projektmanagement: Schätzung gegen Wirklichkeit
+
+| Sprint | Geschätzt | Abgeschlossen | Abweichung im Verlauf |
+|---|---|---|---|
+| 1 | 51 SP, 11 Tickets | alle | Milestone drei Tage vor Sprint-Ende fertig |
+| 2 | 55 SP, 10 Tickets | alle | sieben Tickets im Cycle, drei am Montag danach umgestellt |
+| 3 | 59 SP, 12 Tickets | alle | fünf im ursprünglichen Fenster, sieben in der verlängerten Schlussphase |
+
+Auf Ticketebene waren die Schätzungen gut. Wo es abwich, folgte es einem Muster, das sich über alle drei Sprints zieht: **Ich unterschätze Aufgaben mit unbekannter Technologie und schätze Vertrautes zuverlässig.** TBZ-8 (pdfium) und TBZ-3 (Ports zweimal geschnitten) waren die beiden klaren Fälle in Sprint 1; danach habe ich für jede Story mit neuer Technologie einen Punkt Aufschlag eingeplant, und die Abweichungen wurden kleiner.
+
+Die eine Fehleinschätzung, die ich erst spät gesehen habe, liegt nicht auf Ticketebene: **Die Abgabephase ist kein freier Puffer, sondern ein eigener Arbeitsposten.** Oberfläche, Schulung und Abgabefassung der Dokumentation entstanden am Ende nebeneinander. Deshalb läuft Sprint 3 in dieser Arbeit bis zur Abgabe, statt eine Grenze zu ziehen, die der Realität nicht entspricht. Für ein nächstes Projekt würde ich die Dokumentation als eigene Story mit eigenen Punkten führen.
+
+## Risikomanagement gegen den tatsächlichen Verlauf
+
+| # | Risiko | Bewertung vorab | Was wirklich geschah |
+|---|---|---|---|
+| R1 | Extraktion ungenau | mittel / hoch | **Nicht eingetreten.** 100 % am Testdatensatz, in zwei Messungen bestätigt. Die Bewertung bleibt trotzdem stehen: Ein Dokument ist keine Messreihe. |
+| R2 | Anforderungsänderungen | mittel / mittel | **Nicht eingetreten.** Der Sprint-Umfang blieb in allen drei Sprints unverändert. |
+| R3 | Technische Überraschungen | mittel / mittel | **Eingetreten**, in einer Form, die ich nicht auf dem Zettel hatte: pdfium verweigert eine zweite Bindung. Gekostet: ein halber Tag. |
+| R4 | Kein eindeutiges Produktbild | hoch / hoch | **Eingetreten wie erwartet.** Der erste Ansatz fand 3 von 7 Bildern. Die Massnahme griff: kein eindeutiges Bild, kein Vorschlag, manueller Weg offen. |
+| R5 | Zeitkonflikt mit dem Kundenprojekt | niedrig / mittel | **Nicht eingetreten.** Die Arbeit lief innerhalb des Kundenprojekts statt daneben. |
+
+Zwei Dinge fallen auf. Erstens war **R4 das einzige Risiko, dessen Massnahme ich wirklich gebraucht habe**, und es war auch das einzige, das vorab mit „hoch/hoch" bewertet war. Die Bewertung hat ihren Zweck erfüllt. Zweitens traf der eigentliche Zeitverlust kein bewertetes Risiko, sondern eine Lücke in der Planung: die Dokumentation selbst. Ein Risikoregister findet, was man sich vorstellen kann; was fehlt, findet es nicht.
+
+## SWOT gegen den tatsächlichen Verlauf
+
+| Vorab angenommen | Was daraus wurde |
+|---|---|
+| Stärke: Retail-Vorerfahrung | Hat getragen. Die Feldauswahl und die Frage nach der Belegbarkeit stammen direkt daher. |
+| Stärke: Rust und Clean Architecture erprobt | Hat getragen, siehe die 332 Unit-Tests ohne Datenbank. |
+| Schwäche: Einzelentwickler ohne Review | Spürbar bei den Ports, die ich zweimal geschnitten habe. Ein zweites Augenpaar hätte das früher gesehen. |
+| Schwäche: keine pdfium-Erfahrung | Genau eingetreten, siehe R3. |
+| Risiko: Modellverhalten ändert sich | Nicht eingetreten, aber nicht entwarnt: Die Pipeline ist so gebaut, dass Regeln über der Modellantwort stehen, gerade deswegen. |
+| Chance: Lösung über die Arbeit hinaus nutzbar | Bestätigt. Die Weiterentwicklung nach der Diplomarbeit ist vorgesehen. |
+
+## Architektur-Alternativen im Vergleich
+
+Zwei Entscheidungen hätten anders ausfallen können, und beide waren echte Abwägungen.
+
+**Erstens: Pipeline mit festen Knoten statt Agentenschleife.** Eine Agentenschleife hätte das Modell selbst entscheiden lassen, welcher Schritt als Nächstes kommt. Das klingt flexibler und wäre für diese Aufgabe falsch gewesen: Die Reihenfolge steht vorher fest. Eine Schleife, die sich jedes Mal neu überlegt, was sie schon weiss, kostet zusätzliche Modellaufrufe und macht einen Fehlschlag unauffindbar, weil kein Knoten benannt ist, an dem es brach. Die feste Pipeline kostet auf einem sauberen Dokument genau einen Aufruf; eine Agentenschleife hätte für dasselbe Ergebnis ein Vielfaches gebraucht. Der Preis der Entscheidung: Ein wirklich neuartiger Dokumenttyp braucht einen neuen Knoten statt nur einen neuen Prompt.
+
+**Zweitens: Nur einfügender Speicher statt änderbarer Datensätze.** Der naheliegende Entwurf wäre eine Produkttabelle, die man aktualisiert. Stattdessen entsteht ein Produkt durch Freigabe und wird danach nie überschrieben; Korrekturen passieren, solange die Werte Vorschläge sind. Das kostet Schema-Komplexität und bringt zwei Dinge, die diese Arbeit braucht: Jeder Datensatz ist auf genau eine Entscheidung einer benannten Person zurückführbar, und es bleibt messbar, wie oft die Extraktion danebenlag, weil der ausgelesene Wert neben der Korrektur erhalten bleibt. Der Preis: Eine fachliche Änderung an einem freigegebenen Produkt ist nicht vorgesehen und müsste als eigener Vorgang entworfen werden.
+
+## Das grösste Learning: Ich habe am falschen Ende optimiert
+
+Die Erkenntnis, die ich aus dieser Arbeit am ehesten mitnehme, kam aus einem Fehler, den ich selbst gemacht habe.
+
+Ich wollte die Extraktion schneller und zuverlässiger machen und habe dafür Benchmarks gebaut: Durchläufe aufzeichnen, Fehler zählen, nachsehen, an welchem Schritt der Pipeline es brach. Dann habe ich genau dort optimiert, wo die meisten Fehler auftraten. Das fühlte sich methodisch an, es war messbasiert, und es war trotzdem falsch herum gedacht.
+
+Denn was in dieser Auswertung fehlte, waren die Durchläufe, die **gar keine Antwort zurückgebracht** hatten. Keine Fehlermeldung, kein Eintrag, nichts: still gescheitert. In meiner Fehlerstatistik tauchten sie nicht auf, weil sie nichts hinterlassen hatten, worüber sich eine Statistik führen liesse. Ich habe also die ganze Zeit die Fälle verbessert, die zurückgekommen sind, und dabei die übersehen, die es nicht geschafft haben.
+
+Dafür gibt es ein bekanntes Bild. Im Zweiten Weltkrieg untersuchte das US-Militär zurückgekehrte Bomber und markierte jedes Einschussloch, um zu entscheiden, wo die Panzerung verstärkt werden sollte. Das Ergebnis sah so aus:
+
+![Zurückgekehrte Bomber mit markierten Einschusslöchern](docs/images/flugzeug-einschuesse.svg)
+
+*Die Treffer häufen sich an Flügeln, Rumpf und Heck. Der naheliegende Schluss: dort verstärken, wo die meisten Löcher sind.*
+
+Der Statistiker Abraham Wald widersprach genau dieser Schlussfolgerung. Verstärkt werden müsse dort, wo **keine** Löcher sind, nämlich vorne. Die Maschinen mit Treffern an dieser Stelle seien nie zurückgekommen und fehlten deshalb in der Auswertung.[^wald]
+
+![Die Auflösung: die Front ohne Treffer](docs/images/flugzeug-aufloesung.svg)
+
+*Dieselbe Auswertung, eine Frage später: Der Bereich ohne Löcher ist nicht der sichere, sondern der tödliche. Was fehlt, ist das Signal.*
+
+Genau das war mein Fehler, nur mit Pipeline-Durchläufen statt Flugzeugen. Die Lehre daraus steckt heute im System, und zwar an der wichtigsten Stelle: **Was fehlt, muss sichtbar werden, statt zu verschwinden.** Ein Wert, dessen Fundstelle sich nicht finden lässt, wird zum Befund, statt stillschweigend übernommen zu werden. Ein Produkt, zu dem kein eindeutiges Herstellerbild gefunden wird, bekommt kein Bild, statt ein ungefähr passendes. Ein Durchlauf, der nicht konvergiert, wird nach einer festen Zeit abgegeben, statt endlos weiterzulaufen.
+
+Das ist derselbe Gedanke wie beim Fundstellen-Nachweis, nur eine Ebene höher: Nicht nur ein einzelner Wert braucht einen Beleg, auch die eigene Auswertung braucht einen Blick auf das, was in ihr nicht vorkommt. Eine Statistik zeigt, was zurückgekommen ist. Was nicht zurückkam, muss man sich selbst dazudenken.
+
+## Was ich sonst mitnehme
+
+**Was deterministisch geht, sollte nicht geraten werden.** Eine EAN-Prüfziffer ist Arithmetik, eine Masszerlegung ist Zeichenkettenverarbeitung. Beides an ein Modell zu geben, kostet Geld und macht das Ergebnis unprüfbar.
+
+**Nichts zurückzugeben ist ein Ergebnis.** Ein Produkt ohne Bild fällt auf und wird ergänzt. Ein Produkt mit dem Foto des Nachbarmodells steht im Shop, bis es jemandem auffällt. Lieber eine Lücke, die man sieht, als eine Antwort, die man glaubt.
+
+**Vor dem besseren Modell den besseren Zugang prüfen.** Gleiches Modell, gleiche Artikel, anderer Zugang: doppelt so viele Treffer. Die Frage ist selten, ob ein Modell etwas kann, sondern ob es an das herankommt, was es dafür braucht.
+
+**Eine Oberfläche ist die Rechnung für jede frühere Abkürzung.** Jede saubere Grenze aus Sprint 1 und 2 wurde in Sprint 3 zu einem Feature, das nur noch gezeichnet werden musste.
+
+---
+---
+
+# Anhang · Quellen und Glossar
+
+## Quellenverzeichnis
+
+**Literatur und Standards**
+
+- Schwaber, K. & Sutherland, J. (2020): *The Scrum Guide*. https://scrumguides.org/
+- Cohn, M. (2005): *Agile Estimating and Planning*. Prentice Hall.
+- Wald, A. (1943): *A Method of Estimating Plane Vulnerability Based on Damage of Survivors*. Statistical Research Group, Columbia University.
+- Marc Aurel: *Selbstbetrachtungen*, Buch V, 20.
+- Doctorow, E. L., zitiert in: Plimpton, G. (Hrsg.) (1988): *Writers at Work: The Paris Review Interviews*, Eighth Series.
+
+**Technische Dokumentation**
+
+- Anthropic: *Pricing*. https://platform.claude.com/docs/en/about-claude/pricing (abgerufen am 14.12.2026)
+- Anthropic: *Claude API Documentation*. https://platform.claude.com/docs/
+- Shopify: *GraphQL Admin API*. https://shopify.dev/docs/api/admin-graphql
+- `pdfium-render`: Rust-Bindung für pdfium. https://github.com/ajrcarey/pdfium-render
+- Projekt-Repositories: `pimflow-backend`, `pimflow-frontend` (private Repositories des Kundenprojekts, Übergabe als ZIP mit der Abgabe)
+
+**Projektinterne Grundlagen**
+
+- Merkblatt A, TBZ Höhere Fachschule, Stand Juni 2026: Bewertungsraster und Pflichtinhalte der Diplomarbeit
+- Unterschriebene Projektbeschreibung inklusive Zusatzvereinbarungen
+- Rückmeldungen der Experten zu den Semesterarbeiten SA4 und SA5
+- Erhebung der Erfassungszeiten beim Kunden, Dezember 2026
+
+Fremde Inhalte sind an der betreffenden Stelle als Fussnote gekennzeichnet. Alle Grafiken in `docs/images/` sind selbst erstellt; die Board- und Verlaufsabbildungen sind Bildschirmfotos aus Linear.
+
+## Glossar
+
+| Begriff | Bedeutung in dieser Arbeit |
+|---|---|
+| **Attributwert** | Ein einzelner Wert eines Produkts, etwa EAN, Gewicht oder Preis. Elf je Produkt. |
+| **Belegquote** | Anteil der Werte, zu denen eine Fundstelle im Dokument gefunden wurde. |
+| **Correctness** | Anteil korrekt ausgelesener Attributwerte an allen erwarteten, gemessen gegen bekannte Sollwerte. |
+| **EAN** | Europäische Artikelnummer, 13-stellig mit Prüfziffer. |
+| **Eskalation** | Wechsel auf ein stärkeres Modell, wenn eine Antwort unbrauchbar ist. Nach Fähigkeit, nicht durch Wiederholung. |
+| **Fixture** | Das Test-PDF samt von Hand erfassten Sollwerten, Grundlage jeder Messung. |
+| **Fundstelle** | Seite und Rechteck im Dokument, aus dem ein Wert gelesen wurde. Von pdfium vermessen, nicht vom Modell genannt. |
+| **Human-in-the-Loop** | Arbeitsweise, bei der das System vorschlägt und ein Mensch entscheidet. |
+| **Konfidenz** | Einschätzung, wie sicher ein Wert gelesen wurde. Regelergebnisse überstimmen die Selbsteinschätzung des Modells. |
+| **Nachbesserung** | Zweiter, gezielter Modellaufruf nur für Felder, die die Regeln beanstandet haben. |
+| **Pipeline** | Die sechs festen Schritte vom PDF zum Vorschlag: extract, anchor, normalise, validate, repair, score. |
+| **Port** | Schnittstelle, die die Domäne definiert und die Infrastruktur erfüllt. Grundlage der Testbarkeit ohne Datenbank. |
+| **Prüfsumme (SHA-256)** | Fingerabdruck einer Datei. Erkennt den Testdatensatz unabhängig vom Dateinamen. |
+| **Run** | Eine Prüfsitzung: ein Mensch geht die Produkte eines Dokuments durch und schliesst sie ab. |
+| **Story Point** | Relatives Mass für den Aufwand einer User Story, hier nach Fibonacci bis maximal 8. |
+| **Vorschlag (Proposal)** | Ein noch nicht entschiedenes Produkt mit allen ausgelesenen Werten, Befunden und Fundstellen. |
+| **Velocity** | Abgeschlossene Story Points je Sprint, Grundlage für Planung und Vergleich. |
+
+---
+---
+
+# Ehrenwort
+
+Ich erkläre hiermit, dass ich die vorliegende Diplomarbeit selbständig und ohne unerlaubte fremde Hilfe verfasst habe. Alle Quellen und Hilfsmittel, die ich verwendet habe, sind an den betreffenden Stellen eindeutig gekennzeichnet und im [Quellenverzeichnis](#quellenverzeichnis) aufgeführt. Sämtliche Textstellen, Abbildungen und Daten, die ich wörtlich oder sinngemäss übernommen habe, sind als solche kenntlich gemacht.
+
+Die Arbeit ist im Rahmen eines laufenden Kundenprojekts bei Ambit IQ entstanden. Die darin entwickelte Software sowie die zugehörige Dokumentation sind von mir erstellt. Bei der Umsetzung kamen KI-gestützte Entwicklungswerkzeuge zum Einsatz; die fachlichen Entscheidungen, die Architektur, die Messungen und die Dokumentation verantworte ich selbst.
+
+Ich habe die geltenden Verhaltens- und Sicherheitsrichtlinien eingehalten und die vorgeschriebenen Zugangs- und Besuchsregelungen beachtet.
+
+Ort, Datum: Winterthur, 18.12.2026
+
+Unterschrift: ________________________________
+
+David Unterguggenberger
