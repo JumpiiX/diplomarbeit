@@ -29,7 +29,7 @@
 ## Inhaltsverzeichnis
 
 **Projekt-Übersicht**
-- [Management Summary](#management-summary)
+- [Management Summary](#management-summary) mit [ehrenwörtlicher Erklärung](#ehrenwörtliche-erklärung)
 - [Einführung](#einführung)
 - [Problemstellung](#problemstellung)
 - [Projektziele](#projektziele)
@@ -84,27 +84,97 @@
 
 **Anhang**
 - [Quellen und Glossar](#anhang--quellen-und-glossar)
-- [Ehrenwort](#ehrenwort)
 
 ---
 
 ## Management Summary
 
-Im Schweizer Retail werden Produktstammdaten bis heute überwiegend von Hand erfasst. Lieferanten schicken Datenblätter und Kataloge als PDF, Mitarbeitende tippen Produktname, EAN, Gewicht und Masse Feld für Feld ab. Bei grossen Händlern ist das keine Nebentätigkeit, sondern eine eigene Abteilung. Der Aufwand wächst mit dem Sortiment, die Fehlerquote bleibt, und die investierte Zeit erzeugt keinen Wert über die reine Übertragung hinaus.
+### Stammdaten
 
-PIMFLOW automatisiert diesen Schritt, ohne die Verantwortung dafür abzugeben. Ein Sprachmodell liest das Lieferantendokument und schlägt die enthaltenen Produktdaten strukturiert vor. Zu jedem Wert wird die Stelle im Dokument mitgeliefert, aus der er stammt. Ein Fachanwender prüft, korrigiert und gibt frei. Erst dann entsteht ein Produkt.
+| | |
+|---|---|
+| Diplomand | David Unterguggenberger |
+| Klasse | ITCNE24, dipl. Informatiker HF, Cloud-native Engineer |
+| Schulexperte | Corrado Parisi, TBZ |
+| Firmenexperte | Andrej Birka, CTO Ambit IQ |
+| Firma | Ambit IQ |
+| Projekttitel | PIMFLOW: KI-gestütztes Produkt-Onboarding mit nachweisbarer Herkunft |
 
-Der Satz, der die ganze Architektur trägt: **Das System schlägt vor, der Mensch entscheidet.** Nichts erreicht den Stammdatenspeicher ohne ausdrückliche Freigabe einer namentlich erfassten Person. Das ist zugleich die Antwort auf die Schwäche jedes Sprachmodells: Es kann sich irren, und deshalb darf es nicht das letzte Wort haben.
+### Ausgangslage und Problemstellung
 
-**Ergebnis nach Sprint 1:** Ein Lieferantendokument kann über die API hochgeladen und ausgelesen werden. Am gemeinsam mit dem Kunden definierten Testdatensatz wurden **66 von 66 erwarteten Attributwerten korrekt erkannt**, das sind 100 % bei einem Zielwert von 99 %. Kein Wert wurde erfunden. Zu 96,97 % der Werte konnte die Fundstelle im Dokument nachgewiesen werden; die beiden Ausnahmen sind genau die zwei Felder, die im Dokument nicht vorkommen und korrekt als fehlend gemeldet wurden.
+Im Schweizer Retail werden Produktstammdaten bis heute überwiegend von Hand erfasst. Lieferanten schicken Datenblätter und Kataloge als PDF, Mitarbeitende tippen Produktname, EAN, Gewicht und Masse Feld für Feld ab. Bei grossen Händlern ist das keine Nebentätigkeit, sondern eine eigene Abteilung.
 
-**Ergebnis nach Sprint 2:** Der Weg vom PDF bis in den Shop ist geschlossen. Zu jedem erkannten Produkt wird ein Bild auf der Seite des Herstellers gesucht, und zwar nur dort. Ein geprüfter Vorschlag wird namentlich freigegeben, und das freigegebene Produkt steht mitsamt Bild im Shopify-Shop. Am Testdatensatz fand die Suche zu **6 von 6 Produkten** ein Bild, ausschliesslich von Herstellerseiten; die Messung aus Sprint 1 wurde wiederholt und bestätigt: erneut 66 von 66 Werten korrekt.
+Der Aufwand wächst mit dem Sortiment, die Fehlerquote bleibt, und die investierte Zeit erzeugt keinen Wert über die reine Übertragung hinaus. Ein Sprachmodell kann solche Dokumente lesen, bringt aber ein neues Problem mit: Es kann etwas behaupten, das nicht dasteht. Die eigentliche Aufgabe ist deshalb nicht die Extraktion, sondern deren Überprüfbarkeit.
 
-**Ergebnis nach Sprint 3:** PIMFLOW hat ein Gesicht. Der gesamte Ablauf (hochladen, prüfen, korrigieren, freigeben) läuft über die Weboberfläche, ohne dass der Fachanwender die API kennt. Das Herzstück ist sichtbar geworden: Wer über ein Feld fährt, sieht die Stelle im Dokument hervorgehoben, aus der der Wert stammt. Damit ist das Versprechen aus Sprint 1, dass jeder Wert auf seinen Beleg zeigt, nicht mehr nur eine API-Antwort, sondern ein Blick.
+### Zielsetzung
 
-**Was es bringt:** Die manuelle Erfassung eines Produkts dauert beim Kunden sieben Minuten, die Prüfung eines vorbefüllten Vorschlags eine halbe. Das sind rund 93 Prozent weniger Personalzeit, bei Lesekosten von etwa zwei Rappen je Dokument. Aus 23 Arbeitsstunden für einen Katalog mit 200 Produkten werden knapp zwei. Die vollständige Rechnung samt Annahmen steht in der [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung).
+| # | Ziel | Messbar woran |
+|---|---|---|
+| 1 | KI-gestützte Dokumentenextraktion | Correctness von mindestens 99 % am definierten Testdatensatz |
+| 2 | Nachweis der Fundstelle | Zu jedem Wert Seite und Rechteck im Dokument |
+| 3 | Produktbild-Recherche | Bild ausschliesslich von der offiziellen Herstellerseite, mit Quellenangabe |
+| 4 | Human-in-the-Loop Review | Jedes Attribut korrigierbar, jede Freigabe protokolliert |
+| 5 | Shopify-Integration | Freigegebenes Produkt inklusive Bild im Shop angelegt |
 
-**Alle fünf Projektziele sind erreicht**, jedes an einer nachprüfbaren Zahl festgemacht statt an einer Aussage über Qualität; die Gegenüberstellung steht unter [Zielerreichung](#zielerreichung). Das unterschriebene [Ehrenwort](#ehrenwort) gehört zu dieser Zusammenfassung und steht am Ende des Dokuments.
+### Projektumfang
+
+**In-Scope:** Lieferantendokumente im PDF-Format auslesen, die Fundstelle jedes Werts im Dokument nachweisen, Produktbilder auf Herstellerseiten suchen, Prüfung und Freigabe durch einen Fachanwender mit vollständigem Protokoll, Übertragung freigegebener Produkte nach Shopify, Weboberfläche für den gesamten Ablauf, Messung der Extraktionsgüte gegen hinterlegte Sollwerte.
+
+**Out-of-Scope:** Authentifizierung und Rollenverwaltung, ersetzt durch eine namentliche Erfassung an derselben Stelle im Request. Mandantenfähigkeit, da ein Kunde. Ein Rückkanal aus Shopify, denn der Stammdatenspeicher ist die Quelle und der Shop ein Ziel. Andere Dokumentformate als PDF: Word, Excel und Scans sind als Ausbaustufe untersucht, aber nicht umgesetzt.
+
+### Vorgehen und Methodik
+
+Scrum mit drei Sprints à vier Wochen, abgebildet als Cycles in Linear mit Burndown und Velocity je Sprint. Die drei Zwischenpräsentationen dienten als Sprint Reviews mit beiden Experten.
+
+Technisch: Rust mit axum und PostgreSQL im Backend, React mit TypeScript im Frontend, Clean Architecture mit nach innen zeigenden Abhängigkeiten. Die Extraktion läuft als Pipeline mit festen Schritten statt als Agentenschleife; nur der erste Schritt ruft ein Sprachmodell, alles Weitere sind Regeln. Die Vermessung der Fundstellen übernimmt pdfium, dieselbe Bibliothek, die Chrome verwendet. Gemessen wird gegen einen mit dem Kunden vereinbarten Testdatensatz, dessen Sollwerte von Hand abgelesen wurden.
+
+### Zentrale Ergebnisse
+
+- **Die Extraktion ist belegt statt behauptet.** Am Testdatensatz wurden 66 von 66 erwarteten Attributwerten korrekt erkannt, also 100 % bei einem Zielwert von 99 %. Kein Wert wurde erfunden. Zu 96,97 % der Werte liess sich die Fundstelle im Dokument nachweisen; die beiden Ausnahmen sind genau die zwei Felder, die im Dokument nicht vorkommen und korrekt als fehlend gemeldet wurden.
+- **Der Weg vom PDF bis in den Shop ist geschlossen.** Zu jedem erkannten Produkt wird ein Bild auf der Seite des Herstellers gesucht, und nur dort: 6 von 6 Produkten am Testdatensatz. Ein geprüfter Vorschlag wird namentlich freigegeben und steht mitsamt Bild im Shopify-Shop.
+- **Die Oberfläche macht die Belege sichtbar.** Wer über ein Feld fährt, sieht die Stelle im Dokument hervorgehoben, aus der der Wert stammt. Alle 33 Tickets über drei Sprints sind abgeschlossen, 351 Tests laufen grün.
+
+### Nutzen für die Organisation
+
+Die manuelle Erfassung eines Produkts dauert beim Kunden sieben Minuten (P50), die Prüfung eines vorbefüllten Vorschlags eine halbe. Das sind rund 93 Prozent weniger Personalzeit, bei Lesekosten von etwa zwei Rappen je Dokument. Aus 23 Arbeitsstunden für einen Katalog mit 200 Produkten werden knapp zwei.
+
+Wichtiger als die Zahl ist die Verschiebung dahinter: Der Aufwand skaliert mit den Dokumenten statt mit dem Personal, und die verbleibende Zeit ist Fachleistung. Prüfen und entscheiden bleibt beim Menschen, das Abtippen entfällt. Die vollständige Rechnung samt Annahmen steht in der [Wirtschaftlichkeitsbetrachtung](#wirtschaftlichkeitsbetrachtung).
+
+### Herausforderungen und Learnings
+
+Die grösste Herausforderung war die Bildsuche. Der erste Ansatz fand nur 3 von 7 Artikeln, und der Fehler lag nicht im Modell, sondern im Zugang: Ein Suchtreffer kennt die Wörter einer Seite, aber fast nie die Adresse des Bildes darauf. Erst das Abrufen der gefundenen Seite brachte 6 von 7. Daraus wurde ein Grundsatz: vor dem besseren Modell den besseren Zugang prüfen.
+
+Das wichtigste Learning kam aus einem eigenen Fehler. Bei der Optimierung der Extraktion habe ich Benchmarks gebaut, Fehler gezählt und dort verbessert, wo die meisten auftraten. Was in dieser Auswertung fehlte, waren die Durchläufe, die gar keine Antwort zurückgebracht hatten: still gescheitert, ohne Eintrag. Genau dort hätte ich zuerst ansetzen müssen. Die Lehre steckt heute im System: Was fehlt, wird sichtbar gemacht statt übergangen. Ein Wert ohne Fundstelle wird zum Befund, und kein eindeutiges Bild heisst kein Bild.
+
+### Schlussfolgerung
+
+Alle fünf Projektziele sind erreicht, jedes an einer nachprüfbaren Zahl festgemacht statt an einer Aussage über Qualität. PIMFLOW ist kein Prototyp, der etwas andeutet: Ein Lieferantendokument geht hinein, geprüfte Produkte mit Bild kommen im Shop heraus, und jeder einzelne Wert zeigt auf die Stelle, aus der er stammt.
+
+Der Satz, der die Architektur trägt, hat alle drei Sprints unverändert überstanden: **Das System schlägt vor, der Mensch entscheidet.** Nichts erreicht den Stammdatenspeicher ohne ausdrückliche Freigabe einer namentlich erfassten Person. Das ist zugleich die Antwort auf die Schwäche jedes Sprachmodells: Es kann sich irren, und deshalb darf es nicht das letzte Wort haben.
+
+### Empfehlungen und nächste Schritte
+
+1. **Breitere Messung.** Sollwerte für weitere Dokumenttypen erfassen, damit aus einer Messung eine Messreihe wird. Das prüft die eigene Aussage, statt sie zu vergrössern.
+2. **Verbrauchsdaten der Bildsuche speichern**, wie es für die Extraktion bereits geschieht. Dann wird aus der heutigen Kostenobergrenze ein Messwert.
+3. **Authentifizierung einführen.** Die namentliche Erfassung belegt bereits die Stelle im Request, an der später eine geprüfte Identität steht.
+4. **Weitere Kanäle anbinden.** Die Trennung zwischen Speicher und Kanal ist dafür gebaut; was heute nach Shopify geht, kann ein zweiter Kanal mitlesen.
+5. **Prüfzeiten im Betrieb messen** statt im Benchmark, damit die Wirtschaftlichkeitsrechnung auf Betriebsdaten steht.
+
+### Ehrenwörtliche Erklärung
+
+Hiermit erkläre ich:
+
+- Ich habe die vorliegende Diplomarbeit selbstständig und ohne unzulässige Hilfe Dritter verfasst.
+- Alle verwendeten Quellen, Zitate und Hilfsmittel sind vollständig angegeben.
+- Die Arbeit wurde in dieser Form keiner anderen Prüfungsinstanz vorgelegt.
+
+Die Arbeit ist im Rahmen eines laufenden Kundenprojekts bei Ambit IQ entstanden. Die darin entwickelte Software sowie die zugehörige Dokumentation sind von mir erstellt. Bei der Umsetzung kamen KI-gestützte Entwicklungswerkzeuge zum Einsatz; die fachlichen Entscheidungen, die Architektur, die Messungen und die Dokumentation verantworte ich selbst. Ich habe die geltenden Verhaltens- und Sicherheitsrichtlinien eingehalten und die vorgeschriebenen Zugangs- und Besuchsregelungen beachtet.
+
+Winterthur, den 18.12.2026
+
+<img src="docs/images/unterschrift.png" alt="Unterschrift David Unterguggenberger" width="180">
+
+David Unterguggenberger
 
 ---
 
@@ -447,7 +517,7 @@ Merkblatt A bewertet in sieben Bereichen. Diese Zuordnung nennt zu jedem Kriteri
 | 5 Soziale Kompetenzen | Zusammenarbeit | [Kommunikation mit den Experten](#kommunikation-mit-den-experten), Einführung mit drei Fachanwendern, Erhebung der Zeiten beim Kunden |
 | 5 Soziale Kompetenzen | Fleiss und Ausdauer | 165 Story Points über drei Sprints, [Projektjournal](#projektjournal) |
 | 6 Präsentation & Dokumentation | Dokumentation | diese Arbeit, sequentiell lesbar, mit [Quellenverzeichnis und Glossar](#anhang--quellen-und-glossar) |
-| 6 Präsentation & Dokumentation | Management Summary | [Management Summary](#management-summary) mit [Ehrenwort](#ehrenwort) |
+| 6 Präsentation & Dokumentation | Management Summary | [Management Summary](#management-summary) nach TBZ-Vorlage, mit ehrenwörtlicher Erklärung und Unterschrift |
 | 6 Präsentation & Dokumentation | Präsentation | [Vorbereitung auf die Schlusspräsentation](#vorbereitung-auf-die-schlusspräsentation), drei durchgeführte ZPs |
 | 7 Zielerreichung | Umsetzung der definierten Ziele | [Zielerreichung](#zielerreichung): alle fünf Ziele mit Zusage, Ergebnis und Nachweis |
 
@@ -1891,20 +1961,3 @@ Fremde Inhalte sind an der betreffenden Stelle als Fussnote gekennzeichnet. Alle
 | **Story Point** | Relatives Mass für den Aufwand einer User Story, hier nach Fibonacci bis maximal 8. |
 | **Vorschlag (Proposal)** | Ein noch nicht entschiedenes Produkt mit allen ausgelesenen Werten, Befunden und Fundstellen. |
 | **Velocity** | Abgeschlossene Story Points je Sprint, Grundlage für Planung und Vergleich. |
-
----
----
-
-# Ehrenwort
-
-Ich erkläre hiermit, dass ich die vorliegende Diplomarbeit selbständig und ohne unerlaubte fremde Hilfe verfasst habe. Alle Quellen und Hilfsmittel, die ich verwendet habe, sind an den betreffenden Stellen eindeutig gekennzeichnet und im [Quellenverzeichnis](#quellenverzeichnis) aufgeführt. Sämtliche Textstellen, Abbildungen und Daten, die ich wörtlich oder sinngemäss übernommen habe, sind als solche kenntlich gemacht.
-
-Die Arbeit ist im Rahmen eines laufenden Kundenprojekts bei Ambit IQ entstanden. Die darin entwickelte Software sowie die zugehörige Dokumentation sind von mir erstellt. Bei der Umsetzung kamen KI-gestützte Entwicklungswerkzeuge zum Einsatz; die fachlichen Entscheidungen, die Architektur, die Messungen und die Dokumentation verantworte ich selbst.
-
-Ich habe die geltenden Verhaltens- und Sicherheitsrichtlinien eingehalten und die vorgeschriebenen Zugangs- und Besuchsregelungen beachtet.
-
-Ort, Datum: Winterthur, 18.12.2026
-
-<img src="docs/images/unterschrift.png" alt="Unterschrift David Unterguggenberger" width="180">
-
-David Unterguggenberger
