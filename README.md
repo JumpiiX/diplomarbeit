@@ -480,17 +480,17 @@ Die dritte Frage ist der Kern. Ohne sie wäre PIMFLOW ein Werkzeug, das plausibl
 
 | Ticket | Story | Priorität | SP | Status |
 |---|---|---|---|---|
-| TBZ-2 | Projektfundament aufsetzen | Must | 3 | Erledigt |
-| TBZ-3 | Schichtenarchitektur festlegen | Must | 3 | Erledigt |
-| TBZ-4 | Produktdaten als Typen modellieren | Must | 5 | Erledigt |
-| TBZ-5 | Produktdaten dauerhaft speichern | Must | 5 | Erledigt |
-| TBZ-6 | Lieferantendokument hochladen | Must | 5 | Erledigt |
-| TBZ-7 | Produktdaten mit einem Sprachmodell auslesen | Must | 8 | Erledigt |
-| TBZ-8 | Fundstelle im Dokument belegen | Must | 8 | Erledigt |
-| TBZ-9 | Werte vereinheitlichen und prüfen | Must | 5 | Erledigt |
-| TBZ-10 | Jede Handlung nachvollziehbar protokollieren | Must | 3 | Erledigt |
-| TBZ-11 | Fehler an der HTTP-Grenze abbilden | Must | 3 | Erledigt |
-| TBZ-12 | Projektjournal führen | Must | 3 | Erledigt |
+| [TBZ-2](https://linear.app/ambit-iq/issue/TBZ-2) | Projektfundament aufsetzen | Must | 3 | Erledigt |
+| [TBZ-3](https://linear.app/ambit-iq/issue/TBZ-3) | Schichtenarchitektur festlegen | Must | 3 | Erledigt |
+| [TBZ-4](https://linear.app/ambit-iq/issue/TBZ-4) | Produktdaten als Typen modellieren | Must | 5 | Erledigt |
+| [TBZ-5](https://linear.app/ambit-iq/issue/TBZ-5) | Produktdaten dauerhaft speichern | Must | 5 | Erledigt |
+| [TBZ-6](https://linear.app/ambit-iq/issue/TBZ-6) | Lieferantendokument hochladen | Must | 5 | Erledigt |
+| [TBZ-7](https://linear.app/ambit-iq/issue/TBZ-7) | Produktdaten mit einem Sprachmodell auslesen | Must | 8 | Erledigt |
+| [TBZ-8](https://linear.app/ambit-iq/issue/TBZ-8) | Fundstelle im Dokument belegen | Must | 8 | Erledigt |
+| [TBZ-9](https://linear.app/ambit-iq/issue/TBZ-9) | Werte vereinheitlichen und prüfen | Must | 5 | Erledigt |
+| [TBZ-10](https://linear.app/ambit-iq/issue/TBZ-10) | Jede Handlung nachvollziehbar protokollieren | Must | 3 | Erledigt |
+| [TBZ-11](https://linear.app/ambit-iq/issue/TBZ-11) | Fehler an der HTTP-Grenze abbilden | Must | 3 | Erledigt |
+| [TBZ-12](https://linear.app/ambit-iq/issue/TBZ-12) | Projektjournal führen | Must | 3 | Erledigt |
 
 **Total: 51 Story Points**
 
